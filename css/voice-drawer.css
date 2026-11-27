@@ -227,27 +227,27 @@
   display: flex;
   gap: 8px;
 }
-.btn-perigo {
-  background: #ef4444;
+.card-alerta-risco .btn-perigo {
+  background: var(--tijolo-hover, #dc2626);
   color: #fff;
-  border: none;
+  border: 1px solid #b91c1c;
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
-.btn-perigo:hover { background: #dc2626; }
-.btn-neutro {
-  background: #e2e8f0;
-  color: #334155;
-  border: none;
+.card-alerta-risco .btn-perigo:hover { background: #b91c1c; }
+.card-alerta-risco .btn-neutro {
+  background: var(--aco-200, #e2e8f0);
+  color: var(--aco-700, #334155);
+  border: 1px solid var(--borda-media, #cbd5e1);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
 }
-.btn-neutro:hover { background: #cbd5e1; }
+.card-alerta-risco .btn-neutro:hover { background: var(--aco-300, #cbd5e1); }
 
 .voz-historico-lista {
   border-top: 1px solid #f1f5f9;
@@ -283,8 +283,8 @@
 .voz-hist-resposta {
   color: #1e293b;
 }
-.mt-4 { margin-top: 4px; }
-.btn-pequeno {
+.gaveta-voz .mt-4 { margin-top: 4px; }
+.gaveta-voz .btn-pequeno {
   padding: 3px 8px;
   font-size: 11px;
 }

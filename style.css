@@ -5,6 +5,7 @@
 @import url('css/variables.css');
 @import url('css/base-layout.css');
 @import url('css/components.css');
+@import url('css/compat-bridge.css');
 @import url('css/voice-drawer.css');
 @import url('css/voice-modal.css');
 @import url('css/financeiro.css');

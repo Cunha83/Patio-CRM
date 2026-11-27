@@ -2,9 +2,9 @@
   "projeto": "Patio-CRM",
   "versao": "2.1.0",
   "fase": "Fase 3 — Piloto Controlado em Ambiente Operacional",
-  "dataGeracao": "2026-11-27T13:41:58.640Z",
+  "dataGeracao": "2026-11-27T14:24:30.081Z",
   "git": {
-    "commit": "384a35d24fc0c2b38935c0878bae8d76bb8b62ea",
+    "commit": "a70eb40b0d5398bd4ff64419765732f43e706823",
     "branch": "main"
   },
   "ambienteExecucao": {
@@ -22,22 +22,23 @@
       "credenciais e certificados SEFAZ A1"
     ]
   },
-  "totalArquivosAuditados": 576,
+  "totalArquivosAuditados": 577,
   "arquivos": {
     "css/automations-modal.css": "2b38b55b99835d237daa04bab807ecf2a491d5a323c912a8425ba5d3480e59d1",
     "css/base-layout.css": "72b4972aca6f981d8fef1ce5406c184ca7fca2374991053667f0675022d72a9e",
-    "css/components.css": "ae8cf00ce069a8383c1ebb61155077eeef3925f128979ffb885d47aa01a48cdf",
+    "css/compat-bridge.css": "23dfbfb0a61f663971a3cf0e25904a9a723f358c9b4ad3e120f704cafef72072",
+    "css/components.css": "2621961e43f6514e91515562dd119a581a5b8d7b53b1dcb912b62e7e3d40e314",
     "css/dashboard-operacional.css": "1ee1b305093a247d2c488b7a6c14cad15a601a11e5c97f1798b89dd551ccfe7f",
     "css/enterprise-nav.css": "6db263ff7191dc32201e7b7e45860684e676b43d82bc9314cdf9025e64602e03",
     "css/financeiro.css": "f829d453f2a3245fb4794e5cda4f43312960ad5dc91bdf406e85d08df34edbbe",
     "css/patio-monday-cells.css": "1588de1cab760143a9621fa57c612bb57b3a00ea0408adc3bba370a91bbd223b",
     "css/patio-monday.css": "e644f0d830698c7e181db891db223abeef1cd7792bcfc29f557976258d17c0ac",
     "css/responsive.css": "eb031544c055e972d8274efce4961f6fcb2f14a48bb10e42497978fd7779e5f8",
-    "css/variables.css": "408fe2ca95359d1b53af41bf9ac58fe2c6edfba7f3740253a38f9b4d025078af",
-    "css/voice-drawer.css": "e23f1da831b5bb4e30d1f4c2ba888387b7dfe1bb15712b94d779835ff0c889bd",
+    "css/variables.css": "f36094f42603190872fe56950eb5476a8359b020a984f540600eaf2efc7d25c3",
+    "css/voice-drawer.css": "c1458455a9d4387fbb01d6bbffd765d0fc959aa06f578b70aa03a461e290ebc1",
     "css/voice-modal.css": "8d39b98ce292b541cbe89e5662e9c30f4513789e3ba75d7a354f681bac5f3b96",
     "db.js": "51d190c392d33a5608cdec65091c851ff82656f7b3c6f58b8150e2517eeb59ea",
-    "index.html": "638aca7a2f06e9089cd34e93ea8000fc138a1bf6928918018e97482602020f3d",
+    "index.html": "c1fcb0fb16983d619da0811f8f98bd4f898033d519b75f8594d720382af5837b",
     "js/.eslintrc.json": "836f600602e4b1e54d0800bd6f6c28e9252532c10c0893790bfa63688aa473b4",
     "js/app.js": "eb8c71ce17a8b9c1173e98a1987c62fdcb2f5a1b6ad52244321d14b1aa1f6ab6",
     "js/cadastros.js": "1204f0b4ebeeea7919abff5262df0d6fc549d3a6770f7683d519a3b1ce076e4b",
@@ -599,6 +600,6 @@
     "services/whatsapp/whatsappState.js": "f8fcc6613b16bf71ee8084e3732bf009bccf2fa71cbc2d8fbf4f6fd9fac2a46e",
     "services/whatsapp/whatsappSupplierQuotationSkill.js": "d32d3e22ecc430e497abae729331a283ae7ccd5b6a478c9dae71f07454563a3f",
     "services/whatsapp/whatsappTechnicalQuotationSkill.js": "0f30d081f13b2444148021e960d37b2a4ff66d0833d6c887b1b143717fe1d94f",
-    "style.css": "7f4cf4be67e04b35abd1ece558e1c41a54807560bae903694b9eb9d9f459c825"
+    "style.css": "8333d543277e960ae37983b507713d85245711c5e07bb5252adf933392b797f4"
   }
 }

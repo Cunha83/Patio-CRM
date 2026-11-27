@@ -1,17 +1,28 @@
 /* =====================================================================
-   PÁTIO CRM — DESIGN SYSTEM: VARIÁVEIS, TEMA & RESET
+   PÁTIO CRM — DESIGN SYSTEM: VARIÁVEIS, TEMA, SUPERFÍCIES & RESET
+   Direction: Precision Industrial Command OS
 ===================================================================== */
 
 :root {
-  /* Fundo de trabalho claro e superfícies de alto contraste */
-  --bg-canvas: #f1f5f9;
+  /* Superfícies & Profundidade */
+  --bg-canvas: #f4f6f9;
   --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-chrome: #0b1220;
+
+  /* Hierarquia Tipográfica (WCAG AA >= 4.5:1) */
   --texto-principal: #0f172a;
   --texto-secundario: #334155;
-  --texto-suave: #64748b;
-  --borda-suave: #e2e8f0;
-  --borda-forte: #cbd5e1;
+  --texto-suave: #475569;
+  --texto-mutado: #64748b;
 
+  /* Bordas Estruturais */
+  --borda-suave: #e2e8f0;
+  --borda-media: #cbd5e1;
+  --borda-forte: #94a3b8;
+
+  /* Escala Aço Industrial */
   --aco-900: #0f172a;
   --aco-800: #1e293b;
   --aco-700: #334155;
@@ -31,49 +42,88 @@
   --brand-primary-light: #eff6ff;
   --brand-accent: #f59e0b;
 
-  /* Mapeamento para compatibilidade total com módulos existentes */
+  /* Retrocompatibilidade Camaleão */
   --petroleo: var(--brand-primary);
   --petroleo-hover: var(--brand-primary-hover);
   --petroleo-fraco: var(--brand-primary-light);
-  
-  /* Cores Semânticas Vívidas (Sem opacidade lavada) */
+
+  /* Semântica Industrial com Pares Acessíveis (texto >= 4.5:1) */
   --verde: #10b981;
   --verde-hover: #059669;
   --verde-fraco: #ecfdf5;
+  --verde-texto: #047857;
+  --verde-borda: #a7f3d0;
 
   --sinal: #f59e0b;
   --sinal-hover: #d97706;
   --sinal-fraco: #fffbeb;
+  --sinal-texto: #92400e;
+  --sinal-borda: #fde68a;
 
   --tijolo: #ef4444;
   --tijolo-hover: #dc2626;
   --tijolo-fraco: #fef2f2;
+  --tijolo-texto: #b91c1c;
+  --tijolo-borda: #fecaca;
 
   --azul: #3b82f6;
   --azul-hover: #2563eb;
   --azul-fraco: #eff6ff;
+  --azul-texto: #1d4ed8;
+  --azul-borda: #bfdbfe;
 
   --ardosia: #8b5cf6;
   --ardosia-fraco: #f5f3ff;
+  --ardosia-texto: #6d28d9;
+  --ardosia-borda: #ddd6fe;
 
-  --sombra: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
-  --sombra-md: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
-  --sombra-hover: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
-  
-  --raio: 12px;
+  /* Elevação & Geometria */
+  --sombra-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --sombra: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  --sombra-md: 0 6px 14px -3px rgba(15, 23, 42, 0.09), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --sombra-hover: 0 12px 24px -6px rgba(15, 23, 42, 0.12), 0 4px 8px -4px rgba(15, 23, 42, 0.06);
+
+  --raio: 10px;
   --raio-sm: 6px;
+  --raio-lg: 14px;
+  --raio-pill: 999px;
+
+  /* Ritmo Espacial & Escala Tipográfica */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --text-xs: 11.5px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  /* Foco & Tipografia Técnica */
+  --focus-ring: #2563eb;
+  --focus-ring-soft: rgba(37, 99, 235, 0.22);
   --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
   --ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --safe-b: env(safe-area-inset-bottom, 0px);
+  accent-color: var(--brand-primary);
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* Superfícies Nativas do Navegador */
+::selection { background: var(--brand-primary-light); color: var(--texto-principal); }
+input, textarea { caret-color: var(--brand-primary); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: thin; scrollbar-color: var(--aco-300) transparent; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: var(--aco-300); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--aco-400); }
+
 html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--ui);
   background: var(--bg-canvas);
   color: var(--texto-principal);
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   padding-left: 240px;
@@ -86,6 +136,41 @@ body {
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; font-weight: 700; color: var(--texto-principal); }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Utilitários & Primitivos Nativos do Pátio-CRM */
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.mini { font-size: var(--text-xs); color: var(--texto-suave); line-height: 1.45; }
+.rotulo { display: block; font-size: 12px; font-weight: 600; color: var(--texto-secundario); margin-bottom: 4px; }
+.ico { display: inline-block; flex: none; vertical-align: middle; }
+
+.campo {
+  display: block; width: 100%; padding: 8px 11px; border-radius: var(--raio-sm);
+  border: 1px solid var(--aco-300); background: var(--bg-surface);
+  color: var(--texto-principal); font-size: 13.5px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+  width: 1px !important; height: 1px !important; margin: -1px !important;
+  padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed; top: 8px; left: 8px; z-index: 9999;
+  background: var(--aco-900); color: #fff; padding: 8px 14px; border-radius: var(--raio-sm);
+}
