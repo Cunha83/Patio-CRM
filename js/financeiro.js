@@ -28,7 +28,8 @@ function viewFinanceiro() {
     ['recebimentos', 'Cobrança Pix, Boletos & Cartão 💳'],
     ['bordero', 'Faturamento de Frotas 🚛']
   ];
-  const a = S.ui?.abaFin || 'dashboard';
+  const rawAba = S.ui?.abaFin || 'dashboard';
+  const a = rawAba === 'extrato' ? 'banco' : rawAba;
 
   let corpo = '';
   if (a === 'dashboard' && typeof blocoDashboardFin === 'function') corpo = blocoDashboardFin();

@@ -218,6 +218,31 @@ function tratarEventosEstoqueCompras(a, b, e, o) {
 function tratarChangeEstoqueCompras(a, el, e, o) {
   if (a === 'campo-peca') { renderFolha(); render(); return true; }
   if (a === 'arquivo-xml') { lerArquivosXML(el.files); return true; }
+  if (a === 'arquivo-ocr') {
+    const file = el.files && el.files[0];
+    if (!file) return true;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+      if (typeof abrirTelaRetornoOperacao === 'function') {
+        abrirTelaRetornoOperacao({
+          titulo: `Leitor OCR DANFE — ${file.name}`,
+          status: 'pendente',
+          statusLabel: 'OCR Multimodal',
+          mensagem: `Arquivo "${file.name}" (${Math.round(file.size / 1024)} KB) carregado. A leitura automática por IA requer GEMINI_API_KEY ativa no servidor ou importação do XML oficial.`,
+          requisitos: [
+            { label: 'Arquivo selecionado para leitura', ok: true, detalhe: file.name },
+            { label: 'Importação exata via XML SEFAZ', ok: diag.cnpjValido, detalhe: 'Disponível via aba XML ou botão Carregar XML (NF-e)' }
+          ],
+          acoes: [
+            { label: 'Carregar Exemplo OCR', onclick: "fecharModalGenerico();abrirFolha(folhaSimulacaoOCR)", estilo: 'btn-secundario' }
+          ]
+        });
+      }
+    };
+    fr.readAsDataURL(file);
+    return true;
+  }
   return false;
 }
 

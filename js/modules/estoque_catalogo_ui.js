@@ -247,7 +247,7 @@
                     </span>
                   </td>
                   <td style="padding:10px 14px;text-align:center">
-                    <button class="btn btn-neutro btn-pequeno" onclick="S.ui.pecaAberta='${p.id}';folhaPeca()" style="padding:4px 8px" title="Editar Peça">
+                    <button class="btn btn-neutro btn-pequeno" onclick="S.ui.pecaAberta='${p.id}';abrirFolha(folhaPeca)" style="padding:4px 8px" title="Editar Peça">
                       ✏️ Editar
                     </button>
                   </td>
@@ -304,7 +304,7 @@
           <div style="background:#f8fafc;padding:16px;border-radius:8px;border:1px solid #e2e8f0">
             <div style="font-weight:700;font-size:14px;color:#0f172a;margin-bottom:6px">Inventário / Balanço Geral</div>
             <div style="font-size:12px;color:#64748b;margin-bottom:12px">Importe planilha CSV ou faça contagem física guiada</div>
-            <button class="btn btn-neutro" onclick="torrar('Planilha de inventário disponível para download.','neutro')" style="font-size:12px">📋 Baixar Planilha</button>
+            <button class="btn btn-neutro" onclick="if(typeof exportarCSV==='function'){exportarCSV('pecas')}else if(typeof abrirTelaRetornoOperacao==='function'){abrirTelaRetornoOperacao({titulo:'Exportação de Inventário',status:'alerta',mensagem:'Módulo de exportação CSV não carregado.'})}" style="font-size:12px">📋 Baixar Planilha</button>
           </div>
         </div>
       </div>

@@ -300,7 +300,7 @@
               <span>${v.label}</span>
             </button>
           `).join('')}
-          <button class="monday-view-tab" style="color:#94a3b8" title="Nova visualização">+</button>
+          <button type="button" class="monday-view-tab" style="color:#94a3b8" title="Nova visualização" onclick="if(typeof abrirAcaoQuadroPatio==='function')abrirAcaoQuadroPatio('nova-visao')">+</button>
         </div>
 
         <!-- Toolbar de Ações & Filtros -->
@@ -319,12 +319,12 @@
                      oninput="${onSearch ? `${onSearch}(this.value)` : ''}">
             </div>
 
-            <button class="monday-tool-btn" title="Filtrar registros">
+            <button type="button" class="monday-tool-btn" title="Filtrar registros" onclick="if(typeof abrirAcaoQuadroPatio==='function')abrirAcaoQuadroPatio('filtrar')">
               <span>⚡</span>
               <span>Filtrar</span>
             </button>
 
-            <button class="monday-tool-btn" title="Agrupar colunas">
+            <button type="button" class="monday-tool-btn" title="Agrupar colunas" onclick="if(typeof abrirAcaoQuadroPatio==='function')abrirAcaoQuadroPatio('agrupar')">
               <span>🔀</span>
               <span>Agrupar</span>
             </button>

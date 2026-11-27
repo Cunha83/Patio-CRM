@@ -1,23 +1,146 @@
 /**
  * Módulo Orquestrador e Roteador DOM: events.js
  * Pátio-CRM — Roteamento Centralizado de Eventos (Click, Input, Change, Keydown)
- * Arquitetura Modular (< 150 linhas).
- *
- * Delegações para submódulos de domínio:
- * - events_patio_os.js: ordens de serviço, itens, faturamento e veículos
- * - events_patio_boxes.js: boxes físicos, alocação, gargalos e apontamento
- * - events_estoque_compras.js: peças, compras, XML de fornecedores e OCR
- * - events_financeiro_caixa.js: títulos, cobrança, extrato e fechamento de caixa
- * - events_whatsapp_voz.js: réguas de cobrança, relatórios gerenciais e voz
- * - events_cadastros.js: CRUD de cadastros gerais e matriz tributária
- * - events_sistema_config.js: onboarding, preferências, logos, backups e migração
+ * Arquitetura Modular (< 350 linhas).
  */
+
+function aplicarRascunhoGenerico(a, el, isChange) {
+  if (a === 'rp') {
+    S.ui.rascPeca = S.ui.rascPeca || {};
+    S.ui.rascPeca[el.dataset.c] = el.value;
+    return true;
+  }
+  if (a === 'rmv') {
+    S.ui.rascMov = S.ui.rascMov || {};
+    S.ui.rascMov[el.dataset.c] = el.value;
+    if (isChange && el.dataset.c === 'tipo' && typeof renderFolha === 'function') renderFolha();
+    return true;
+  }
+  if (a === 'rct') {
+    S.ui.rascConta = S.ui.rascConta || {};
+    S.ui.rascConta[el.dataset.c] = el.value;
+    return true;
+  }
+  if (a === 'rasc-fat') {
+    S.ui.rascFaturar = S.ui.rascFaturar || {};
+    S.ui.rascFaturar[el.dataset.c] = el.value;
+    return true;
+  }
+  if (a === 'busca-picker') {
+    S.ui.busca = el.value;
+    if (typeof renderFolha === 'function') renderFolha();
+    return true;
+  }
+  if (a === 'camp') {
+    S.ui.camp = S.ui.camp || {};
+    S.ui.camp[el.dataset.c] = el.value;
+    if (isChange && el.dataset.c === 'seg' && typeof render === 'function') render();
+    return true;
+  }
+  if (a === 'regra') {
+    const r = (S.zap && S.zap.regua ? S.zap.regua : []).find(x => String(x.id) === String(el.dataset.i));
+    if (r) {
+      r[el.dataset.c] = el.dataset.c === 'quando' ? (+el.value || 0) : el.value;
+      if (isChange && typeof salvar === 'function') salvar();
+    }
+    return true;
+  }
+  if (a === 'api-cfg') {
+    S.zap = S.zap || {};
+    S.zap.api = S.zap.api || {};
+    S.zap.api[el.dataset.c] = el.value;
+    if (isChange && typeof salvar === 'function') salvar();
+    return true;
+  }
+  return false;
+}
+
+function tratarBridgeBootstrapDOM(e) {
+  const dismissBtn = e.target.closest && e.target.closest('[data-bs-dismiss="modal"]');
+  if (dismissBtn) {
+    const modal = dismissBtn.closest('.modal');
+    if (modal) {
+      modal.classList.remove('show', 'd-block');
+      modal.style.display = 'none';
+    } else if (typeof fecharModalGenerico === 'function') {
+      fecharModalGenerico();
+    }
+    return true;
+  }
+
+  const tabLink = e.target.closest && e.target.closest('[data-bs-toggle="tab"]');
+  if (tabLink) {
+    e.preventDefault();
+    const sel = tabLink.getAttribute('href') || tabLink.getAttribute('data-bs-target') || '';
+    const navTabs = tabLink.closest('.nav-tabs');
+    if (navTabs) {
+      navTabs.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      tabLink.classList.add('active');
+    }
+    if (sel.startsWith('#')) {
+      const targetPane = document.getElementById(sel.slice(1));
+      const parentContent = targetPane && targetPane.closest('.tab-content');
+      if (parentContent) {
+        parentContent.querySelectorAll(':scope > .tab-pane').forEach(p => p.classList.remove('show', 'active'));
+      }
+      if (targetPane) targetPane.classList.add('show', 'active');
+    }
+    return true;
+  }
+  return false;
+}
+
+function tratarAcoesUiAvulsas(a, b) {
+  if (a === 'fechar-modal-generico-btn') {
+    const modal = b.closest && b.closest('.modal');
+    if (modal) {
+      modal.classList.remove('show', 'd-block');
+      modal.style.display = 'none';
+    } else if (typeof fecharModalGenerico === 'function') {
+      fecharModalGenerico();
+    }
+    return true;
+  }
+  if (a === 'filtro-patio') {
+    S.ui.filtro = b.dataset.filtro || b.dataset.f || 'todos';
+    if (typeof render === 'function') render();
+    return true;
+  }
+  if (a === 'ver-rentabilidade-detalhe') {
+    S.ui.view = 'financeiro';
+    S.ui.abaFin = 'dre';
+    if (typeof render === 'function') render();
+    return true;
+  }
+  if (a === 'abrir-modal-despacho-inteligente') {
+    const boxId = (b.dataset && b.dataset.boxId) || '';
+    const osId = (b.dataset && b.dataset.osId) || '';
+    const mecs = (typeof S !== 'undefined' && Array.isArray(S.mecanicos)) ? S.mecanicos : [];
+    const fnEsc = typeof esc === 'function' ? esc : (x => String(x || ''));
+    const tabelaHtml = mecs.length === 0
+      ? '<div class="alert alert-warning">Nenhum mecânico cadastrado em Cadastros &gt; Colaboradores.</div>'
+      : `<div class="tabela-responsiva"><table class="tabela-densa"><thead><tr><th>Mecânico</th><th>Função / Especialidade</th><th style="text-align:center">Ação</th></tr></thead><tbody>${mecs.map(m => `<tr><td><b>${fnEsc(m.nome)}</b></td><td>${fnEsc(m.funcao || m.cargo || 'Mecânico')}</td><td style="text-align:center"><button type="button" class="btn btn-primario btn-pequeno" onclick="fecharModalGenerico();if(typeof executarDespachoInteligenteAction==='function')executarDespachoInteligenteAction('${fnEsc(m.id)}','${fnEsc(boxId)}','${fnEsc(osId)}')">Despachar</button></td></tr>`).join('')}</tbody></table></div>`;
+    if (typeof abrirTelaRetornoOperacao === 'function') {
+      abrirTelaRetornoOperacao({
+        titulo: `Despacho Inteligente — Box ${boxId || 'Selecionado'}`,
+        status: 'info',
+        statusLabel: 'Alocação por Especialidade',
+        mensagem: osId ? `Selecione o mecânico para assumir a OS vinculada ao box:` : 'Nenhuma OS vinculada a este box no momento; selecione um mecânico para pré-alocação:',
+        tabelaHtml
+      });
+    }
+    return true;
+  }
+  return false;
+}
 
 // 1. ROTEAMENTO DE CLIQUES
 document.addEventListener('click', e => {
+  if (tratarBridgeBootstrapDOM(e)) return;
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const a = b.dataset.act;
+  if (tratarAcoesUiAvulsas(a, b)) return;
   const o = typeof OSatual === 'function' ? OSatual() : null;
 
   if (typeof tratarEventosPatioOS === 'function' && tratarEventosPatioOS(a, b, e, o)) return;
@@ -35,6 +158,7 @@ document.addEventListener('input', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const a = el.dataset.act, o = typeof OSatual === 'function' ? OSatual() : null;
+  if (aplicarRascunhoGenerico(a, el, false)) return;
   const deb = typeof debounceSearch === 'function' ? debounceSearch : (fn => fn());
 
   if (a === 'busca') { S.ui.busca = el.value; renderFolha(); }
@@ -71,6 +195,7 @@ document.addEventListener('change', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const a = el.dataset.act;
+  if (aplicarRascunhoGenerico(a, el, true)) return;
   const o = typeof OSatual === 'function' ? OSatual() : null;
 
   if (typeof tratarChangePatioOS === 'function' && tratarChangePatioOS(a, el, e, o)) return;
