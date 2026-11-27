@@ -7,7 +7,7 @@ const {
   requirePermission,
   enqueueWrite
 } = require('../lib/serverContext');
-const { filterStateByRole, persistState } = require('../lib/repository/stateRepository');
+const { filterStateByRole, persistState, getStateVersionSummary } = require('../lib/repository/stateRepository');
 const { migrarSchemaEstado } = require('../lib/repository/migration');
 const { metrics } = require('../lib/metrics');
 
@@ -50,12 +50,8 @@ router.get('/api/estado', async (req, res) => {
 
 router.get('/api/versao', async (req, res) => {
   await enqueueWrite(async () => {});
-  const state = await getOrLoadState(req);
-  res.json({
-    versao: state?.versao || 1,
-    totalOS: (state?.os || []).length,
-    totalVei: (state?.veiculos || []).length
-  });
+  const summary = await getStateVersionSummary(extractTenantId(req));
+  res.json(summary);
 });
 
 router.post('/api/estado', async (req, res) => {

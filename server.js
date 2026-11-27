@@ -188,7 +188,7 @@ mountRoutes(app);
 const PORT = parseInt(process.env.PORT, 10) || 3000;
 const ROOT_DIR = __dirname;
 
-initDB().then(async () => {
+serverInitializationPromise.then(() => initDB()).then(async () => {
   const rows = await all("SELECT key, value FROM kv WHERE key LIKE 'tenant:%:state' OR key = 'state'");
   if (rows && rows.length > 0) {
     const toUpdate = [];
@@ -228,31 +228,33 @@ initDB().then(async () => {
   }
 
   const host = process.env.HOST || '127.0.0.1';
-  app.listen(PORT, host, () => {
-    const interfaces = os.networkInterfaces();
-    const ips = [];
-    for (const ifaceName in interfaces) {
-      for (const iface of interfaces[ifaceName]) {
-        if (iface.family === 'IPv4' && !iface.internal) {
-          ips.push(iface.address);
+  if (process.env.NO_AUTO_LISTEN !== 'true') {
+    app.listen(PORT, host, () => {
+      const interfaces = os.networkInterfaces();
+      const ips = [];
+      for (const ifaceName in interfaces) {
+        for (const iface of interfaces[ifaceName]) {
+          if (iface.family === 'IPv4' && !iface.internal) {
+            ips.push(iface.address);
+          }
         }
       }
-    }
 
-    console.log('\n======================================================');
-    console.log(`🚀 [Pátio CRM] Servidor no ar!`);
-    console.log(`💻 Acesso Local:         http://localhost:${PORT}/`);
-    (process.env.HOST === '127.0.0.1' ? [] : ips).forEach(ip => {
-      console.log(`📱 Acesso na Rede Local: http://${ip}:${PORT}/`);
+      console.log('\n======================================================');
+      console.log(`🚀 [Pátio CRM] Servidor no ar!`);
+      console.log(`💻 Acesso Local:         http://localhost:${PORT}/`);
+      (process.env.HOST === '127.0.0.1' ? [] : ips).forEach(ip => {
+        console.log(`📱 Acesso na Rede Local: http://${ip}:${PORT}/`);
+      });
+      console.log('======================================================\n');
     });
-    console.log('======================================================\n');
-  });
 
-  if (process.env.DISABLE_INTEGRATIONS !== 'true') {
-    if (process.env.DISABLE_WHATSAPP !== 'true') {
-      iniciarWhatsApp();
+    if (process.env.DISABLE_INTEGRATIONS !== 'true') {
+      if (process.env.DISABLE_WHATSAPP !== 'true') {
+        iniciarWhatsApp();
+      }
+      iniciarAgendadorRelatorioDiario();
     }
-    iniciarAgendadorRelatorioDiario();
   }
 }).catch(err => {
   console.error('[FATAL] Erro ao inicializar banco de dados SQLite:', err);
