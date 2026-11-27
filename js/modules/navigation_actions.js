@@ -3,24 +3,29 @@
 
 function toggleDropdownNovo() {
   const el = document.getElementById('dropdown-novo-menu');
+  const btn = document.getElementById('btn-dropdown-novo');
   if (el) {
     const aberto = el.classList.contains('aberto') || el.style.display === 'block';
     if (aberto) {
       el.classList.remove('aberto');
       el.style.display = 'none';
+      if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', 'false');
     } else {
       el.classList.add('aberto');
       el.style.display = 'block';
+      if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', 'true');
     }
   }
 }
 
 function fecharDropdownNovo() {
   const el = document.getElementById('dropdown-novo-menu');
+  const btn = document.getElementById('btn-dropdown-novo');
   if (el) {
     el.classList.remove('aberto');
     el.style.display = 'none';
   }
+  if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', 'false');
 }
 
 function abrirModalNovaOS(boxId = null) {
@@ -69,7 +74,7 @@ if (typeof document !== 'undefined') {
     }
   });
 
-  // Atalho global Ctrl+K para busca
+  // Atalho global Ctrl+K para busca e Esc para fechar menus abertos
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -78,6 +83,16 @@ if (typeof document !== 'undefined') {
         input.focus();
         input.select();
       }
+      return;
+    }
+    if (e.key === 'Escape') {
+      fecharDropdownNovo();
+      const userMenu = document.getElementById('dropdown-usuario-menu');
+      const userBtn = document.getElementById('btn-dropdown-usuario');
+      if (userMenu) userMenu.style.display = 'none';
+      if (userBtn && userBtn.setAttribute) userBtn.setAttribute('aria-expanded', 'false');
+      const popover = document.getElementById('busca-global-popover');
+      if (popover) popover.style.display = 'none';
     }
   });
 }
@@ -97,7 +112,6 @@ function abrirTutorialModulo(view) {
   if (typeof torrar === 'function') torrar(msg);
   else alert(msg);
 }
-
 
 if (typeof window !== 'undefined') {
   window.toggleDropdownNovo = toggleDropdownNovo;

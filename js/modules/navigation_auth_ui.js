@@ -77,8 +77,11 @@ function renderOnboardingBanner() {
 /* ---------------- Gestão de Sessão, RBAC & Login White-Label ---------------- */
 function toggleDropdownUsuario() {
   const el = document.getElementById('dropdown-usuario-menu');
+  const btn = document.getElementById('btn-dropdown-usuario');
   if (el) {
-    el.style.display = el.style.display === 'none' || !el.style.display ? 'block' : 'none';
+    const abrir = el.style.display === 'none' || !el.style.display;
+    el.style.display = abrir ? 'block' : 'none';
+    if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
   }
 }
 
@@ -86,7 +89,9 @@ if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.user-dropdown-wrap')) {
       const el = document.getElementById('dropdown-usuario-menu');
+      const btn = document.getElementById('btn-dropdown-usuario');
       if (el) el.style.display = 'none';
+      if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', 'false');
     }
   });
 }
@@ -268,7 +273,6 @@ function fazerLogout() {
   if (typeof torrar === 'function') torrar('Sessão encerrada com sucesso.', 'neutro');
   abrirModalLogin();
 }
-
 
 if (typeof window !== 'undefined') {
   window.renderOnboardingBanner = renderOnboardingBanner;

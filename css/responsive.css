@@ -2,14 +2,45 @@
    PÁTIO CRM — RESPONSIVIDADE & MOBILE FIRST PARA CHÃO DE OFICINA
 ===================================================================== */
 
-@media (max-width: 480px) {
-  .topo {
+@media (max-width: 840px) {
+  .topbar-enterprise {
+    flex-wrap: wrap;
     padding: 8px 12px;
+    gap: 8px;
   }
-  .topo .sub,
-  .topo-titulo-desktop {
+  .topbar-mobile-brand {
+    display: flex;
+    max-width: 48%;
+  }
+  .busca-global-wrap {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .topbar-acoes {
+    margin-left: auto;
+    gap: 6px;
+  }
+  .topbar-btn-automations .label-auto,
+  .user-meta {
     display: none;
   }
+  .sub-header-contextual {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .breadcrumb-grupo,
+  .breadcrumb-sep {
+    display: none;
+  }
+  .wrap {
+    padding: 14px 12px 28px;
+  }
+}
+
+@media (max-width: 480px) {
   .pill-topo {
     font-size: 11px;
     padding: 2px 8px;
@@ -20,8 +51,11 @@
   .card {
     padding: 12px;
   }
+  .sub-header-titulo,
+  .sub-header-contextual h1 {
+    font-size: 14px;
+  }
   .grid-2, .grid-3, .grid-4 {
     grid-template-columns: 1fr !important;
   }
 }
-
