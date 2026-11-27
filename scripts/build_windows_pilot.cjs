@@ -11,7 +11,7 @@ const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).d
 
 function allowed(file) {
   if (/(^|\/)(?:\.env[^/]*|uploads|backups|logs|node_modules)(\/|$)/i.test(file) || /\.(?:db|sqlite|pem|key|pfx|p12)(?:-|$)/i.test(file)) return false;
-  return ['server.js', 'db.js', 'index.html', 'style.css', 'package.json', 'package-lock.json', 'scripts/supervise_patio.cjs'].includes(file) || /^(?:lib|services|js|public)\//.test(file);
+  return ['server.js', 'db.js', 'index.html', 'style.css', 'package.json', 'package-lock.json', 'scripts/supervise_patio.cjs'].includes(file) || /^(?:lib|services|routes|js|css|public)\//.test(file);
 }
 
 async function build(output) {

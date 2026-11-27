@@ -79,7 +79,7 @@ function viewPainelInicial() {
   const recAtrasados = rec.filter(c => diasEntre(dH, c.venc) < 0);
   const pagAtrasados = pag.filter(c => diasEntre(dH, c.venc) < 0);
   const osOrcamento = (S.os || []).filter(o => o.st === 'diagnostico' || o.st === 'fila' || !o.st);
-  const conciliacoesPendentes = (S.extrato || []).filter(e => !e.conciliado).length || 2;
+  const conciliacoesPendentes = (S.extrato || []).filter(e => !e.conciliado).length;
 
   const totalVendasDiretas = (S.vendas || []).reduce((acc, v) => acc + (Number(v.total) || 0), 0);
   const totalOSFaturadas = (S.os || []).filter(o => o.st === 'finalizada').reduce((acc, o) => acc + totOS(o), 0);
@@ -87,10 +87,6 @@ function viewPainelInicial() {
   const custosPecas = (S.compras || []).reduce((acc, c) => acc + (Number(c.total) || 0), 0);
   const despesasOperacionais = soma(pag.filter(c => c.st === 'paga'), c => c.valor);
   const lucroLiquido = receitaBruta - custosPecas - despesasOperacionais;
-
-  const totalBoxes = (S.boxes || []).length || 6;
-  const boxesOcupados = (S.os || []).filter(o => o.box && o.st !== 'finalizada').length;
-  const taxaOcupacao = Math.min(100, Math.round((boxesOcupados / totalBoxes) * 100)) || 72;
 
   return `
   <div class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:14px;margin-bottom:18px">

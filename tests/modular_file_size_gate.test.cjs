@@ -305,6 +305,16 @@ test('Quality Gate de Tamanho Modular de Arquivo (Teto <= 350 Linhas)', async (t
       }
     }
 
+    for (const rootFile of ['server.js', 'db.js']) {
+      const fullPath = path.join(rootDir, rootFile);
+      if (fs.existsSync(fullPath)) {
+        const lines = countLines(fullPath);
+        if (lines > MAX_LINES) {
+          violacoes.push({ file: rootFile, lines });
+        }
+      }
+    }
+
     assert.equal(
       violacoes.length,
       0,
