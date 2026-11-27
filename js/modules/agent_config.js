@@ -122,10 +122,25 @@ function renderConteudoAbaConfiguracoes(aba) {
   if (aba === 'plano_contas' && typeof renderAbaPlanoContas === 'function') return renderAbaPlanoContas();
   if (aba === 'contas_caixa' && typeof renderAbaContasCaixa === 'function') return renderAbaContasCaixa();
   if (aba === 'operacoes' && typeof renderAbaOperacoes === 'function') return renderAbaOperacoes();
+  if (aba === 'formas_pgto' && typeof viewFormasPgto === 'function') return viewFormasPgto();
+  if (aba === 'boletos' && typeof viewBoletos === 'function') return viewBoletos();
+  if (aba === 'cobrancas' && typeof viewCobrancas === 'function') return viewCobrancas();
   if (aba === 'fiscal' && typeof renderAbaFiscalConfig === 'function') return renderAbaFiscalConfig();
+  if (aba === 'dados_tributarios') {
+    const sub = (typeof S !== 'undefined' && S.ui && S.ui.subAbaTributario) || 'geral';
+    const nav = `<div class="folder-tabs" style="margin-bottom:12px">
+      <button type="button" class="folder-tab ${sub === 'geral' ? 'ativo' : ''}" onclick="S.ui.subAbaTributario='geral';render()">Dados Tributários & IVA Dual</button>
+      <button type="button" class="folder-tab ${sub === 'regras' ? 'ativo' : ''}" onclick="S.ui.subAbaTributario='regras';render()">Matriz de Regras CFOP</button>
+      <button type="button" class="folder-tab ${sub === 'simulador' ? 'ativo' : ''}" onclick="S.ui.subAbaTributario='simulador';render()">Simulador Reforma</button>
+    </div>`;
+    if (sub === 'regras' && typeof viewRegrasTributarias === 'function') return nav + viewRegrasTributarias();
+    if (sub === 'simulador' && typeof viewSimuladorFiscal === 'function') return nav + viewSimuladorFiscal();
+    if (typeof viewTributario === 'function') return nav + viewTributario();
+  }
+  if (aba === 'contabil' && typeof viewContabil === 'function') return viewContabil();
   if (aba === 'usuarios') return renderAbaUsuarios();
   if (aba === 'api' && typeof renderAbaIntegracoesApi === 'function') return renderAbaIntegracoesApi();
-  return '<div class="card card-p">Aba em desenvolvimento.</div>';
+  return '<div class="card card-p">Módulo de configuração não carregado.</div>';
 }
 
 function viewSuperMenuConfiguracoes() {
@@ -307,6 +322,7 @@ if (typeof window !== 'undefined') {
   window.salvarConfigAssistenteModal = salvarConfigAssistenteModal;
   window.gerarEVisualizarBriefing = gerarEVisualizarBriefing;
   window.viewSuperMenuConfiguracoes = viewSuperMenuConfiguracoes;
+  window.renderConteudoAbaConfiguracoes = renderConteudoAbaConfiguracoes;
   window.setAbaConfiguracoes = setAbaConfiguracoes;
   window.processarUploadLogoCamaleao = processarUploadLogoCamaleao;
   window.atualizarCorManual = atualizarCorManual;

@@ -77,6 +77,13 @@ function viewTributario() {
       <div><label class="mini">COFINS (%)</label><input type="number" class="campo-texto" data-act="cfg" data-c="aliqCOFINS" data-tipo="number" value="${c.aliqCOFINS||0}" step="0.01" style="width:100%"></div>
       <div><label class="mini">CSLL (%)</label><input type="number" class="campo-texto" data-act="cfg" data-c="aliqCSLL" data-tipo="number" value="${c.aliqCSLL||0}" step="0.01" style="width:100%"></div>
     </div>
+    <div class="entre" style="margin-top:16px;border-top:1px solid var(--borda-suave);padding-top:12px;gap:8px;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-neutro btn-pequeno" onclick="S.ui.subAbaTributario='regras';if(S.ui.view!=='configuracoes')S.ui.abaCad='regras-tributarias';render()">Matriz de Regras CFOP</button>
+        <button type="button" class="btn btn-secundario btn-pequeno" onclick="S.ui.subAbaTributario='simulador';if(S.ui.view!=='configuracoes')S.ui.abaCad='simulador-fiscal';render()">Simulador IVA Dual</button>
+      </div>
+      <button type="button" class="btn btn-primario" onclick="salvarConfigTributarioForm()">Salvar Dados Tributários</button>
+    </div>
   </div>`;
 }
 
@@ -227,52 +234,30 @@ function viewSimuladorFiscal() {
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
       <div style="border:1px solid var(--aco-200);border-radius:10px;padding:16px;background:#fff">
-        <div class="entre" style="border-bottom:1px solid var(--aco-150);padding-bottom:8px;margin-bottom:12px">
-          <b style="font-size:14px;color:var(--aco-800)">Regime Vigente Atual (Legado)</b>
-          <span class="selo" style="background:var(--aco-200)">ICMS / ISS / PIS / COFINS</span>
-        </div>
+        <div class="entre" style="border-bottom:1px solid var(--aco-150);padding-bottom:8px;margin-bottom:12px"><b style="font-size:14px;color:var(--aco-800)">Regime Vigente Atual (Legado)</b><span class="selo" style="background:var(--aco-200)">ICMS / ISS / PIS / COFINS</span></div>
         <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
           <div class="entre"><span>${icmsLabel} (${regra.tipo==='servico'?(regra.aliqISS||0):(regra.aliqICMS||0)}%):</span><b class="num">${brl(icmsOuIss)}</b></div>
           <div class="entre"><span>PIS (${regra.aliqPIS||0}%):</span><b class="num">${brl(pis)}</b></div>
           <div class="entre"><span>COFINS (${regra.aliqCOFINS||0}%):</span><b class="num">${brl(cofins)}</b></div>
           ${regra.tipo !== 'servico' && regra.aliqIPI ? `<div class="entre"><span>IPI (${regra.aliqIPI}%):</span><b class="num">${brl(ipi)}</b></div>` : ''}
-          <div class="entre" style="border-top:1px solid var(--aco-200);padding-top:8px;margin-top:4px;font-size:14px">
-            <b>Carga Tributária Direta:</b>
-            <b class="num" style="color:var(--aco-900)">${brl(totAtual)} (${v > 0 ? ((totAtual/v)*100).toFixed(2) : '0.00'}%)</b>
-          </div>
+          <div class="entre" style="border-top:1px solid var(--aco-200);padding-top:8px;margin-top:4px;font-size:14px"><b>Carga Tributária Direta:</b><b class="num" style="color:var(--aco-900)">${brl(totAtual)} (${v > 0 ? ((totAtual/v)*100).toFixed(2) : '0.00'}%)</b></div>
         </div>
       </div>
-
       <div style="border:2px solid var(--petroleo);border-radius:10px;padding:16px;background:var(--petroleo-fraco)">
-        <div class="entre" style="border-bottom:1px solid var(--petroleo);padding-bottom:8px;margin-bottom:12px">
-          <b style="font-size:14px;color:var(--petroleo)">Fase de Teste 2026 (EC 132/2023)</b>
-          <span class="selo selo-finalizada">IVA Dual: 1,0%</span>
-        </div>
+        <div class="entre" style="border-bottom:1px solid var(--petroleo);padding-bottom:8px;margin-bottom:12px"><b style="font-size:14px;color:var(--petroleo)">Fase de Teste 2026 (EC 132/2023)</b><span class="selo selo-finalizada">IVA Dual: 1,0%</span></div>
         <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
           <div class="entre"><span>CBS Federal (${aliqCBS}%):</span><b class="num">${brl(vCBS)}</b></div>
           <div class="entre"><span>IBS Estadual (${aliqIBSEst}%):</span><b class="num">${brl(vIBSEst)}</b></div>
           <div class="entre"><span>IBS Municipal (${aliqIBSMun}%):</span><b class="num">${brl(vIBSMun)}</b></div>
           ${aliqIS > 0 ? `<div class="entre"><span>Imposto Seletivo (${aliqIS}%):</span><b class="num">${brl(vIS)}</b></div>` : ''}
-          <div class="entre" style="border-top:1px dashed var(--petroleo);padding-top:6px;font-size:12px;color:var(--petroleo)">
-            <span>Total IVA Reforma (CBS + IBS):</span><b>${brl(totReforma2026)} (${(aliqCBS+aliqIBS).toFixed(2)}%)</b>
-          </div>
-          <div class="entre" style="border-top:1px solid var(--petroleo);padding-top:8px;margin-top:2px;font-size:14px">
-            <b>Compensação PIS/COFINS (Líquido):</b>
-            <b class="num" style="color:var(--verde)">−${brl(compensacao)}</b>
-          </div>
+          <div class="entre" style="border-top:1px dashed var(--petroleo);padding-top:6px;font-size:12px;color:var(--petroleo)"><span>Total IVA Reforma (CBS + IBS):</span><b>${brl(totReforma2026)} (${(aliqCBS+aliqIBS).toFixed(2)}%)</b></div>
+          <div class="entre" style="border-top:1px solid var(--petroleo);padding-top:8px;margin-top:2px;font-size:14px"><b>Compensação PIS/COFINS (Líquido):</b><b class="num" style="color:var(--verde)">−${brl(compensacao)}</b></div>
         </div>
       </div>
     </div>
-
     <div style="background:var(--verde-fraco);border:1px solid var(--verde);border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:space-between">
-      <div>
-        <div style="font-weight:700;color:var(--verde);font-size:13.5px">Crédito Tributário Imediato Gerado para Transportadoras / Frotistas PJ:</div>
-        <div class="mini" style="margin-top:2px;color:var(--aco-700)">Baseado na opção configurada: <b>${opcaoSimples==='simples_hibrido'?'Recolhimento Regular IBS/CBS (Gera 100% de Crédito)':'Recolhimento DAS Simples'}</b>.</div>
-      </div>
-      <div style="text-align:right">
-        <div style="font-size:22px;font-weight:800;color:var(--verde)">${brl(creditoCliente2026)}</div>
-        <span class="selo selo-finalizada" style="font-size:10px">100% Auditado</span>
-      </div>
+      <div><div style="font-weight:700;color:var(--verde);font-size:13.5px">Crédito Tributário Imediato Gerado para Transportadoras / Frotistas PJ:</div><div class="mini" style="margin-top:2px;color:var(--aco-700)">Baseado na opção configurada: <b>${opcaoSimples==='simples_hibrido'?'Recolhimento Regular IBS/CBS (Gera 100% de Crédito)':'Recolhimento DAS Simples'}</b>.</div></div>
+      <div style="text-align:right"><div style="font-size:22px;font-weight:800;color:var(--verde)">${brl(creditoCliente2026)}</div><span class="selo selo-finalizada" style="font-size:10px">100% Auditado</span></div>
     </div>
 
     <div style="margin-top:16px;padding:12px;background:#fff;border-radius:8px;border:1px solid var(--aco-200);font-size:12px">
@@ -288,33 +273,69 @@ function viewSimuladorFiscal() {
 }
 
 function viewContabil() {
-  const c = (S.cfg || {}).contabil || {};
+  if (typeof S !== 'undefined' && S) { S.cfg = S.cfg || {}; S.cfg.contabil = S.cfg.contabil || {}; }
+  const c = ((typeof S !== 'undefined' && S && S.cfg) ? S.cfg.contabil : {}) || {};
   return `
-  <div class="card card-p" style="max-width:800px;margin:0 auto">
-    <div style="margin-bottom:16px;border-bottom:1px solid var(--aco-150);padding-bottom:12px">
-      <h3 style="font-weight:600;font-size:16px;margin:0">Escritório de Contabilidade</h3>
+  <div class="card card-p" style="max-width:860px;margin:0 auto">
+    <div style="margin-bottom:16px;border-bottom:1px solid var(--borda-suave);padding-bottom:12px">
+      <h3 style="font-weight:700;font-size:16px;margin:0">Escritório de Contabilidade & Exportação Contábil</h3>
+      <div class="mini">Dados do contador responsável para envio mensal de XMLs fiscais, SPED e balancetes.</div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div><label class="mini">Nome do Escritório</label><input type="text" class="campo-texto" oninput="S.cfg.contabil.escritorio=this.value" value="${esc(c.escritorio||'')}" style="width:100%"></div>
-      <div><label class="mini">CRC</label><input type="text" class="campo-texto" oninput="S.cfg.contabil.crc=this.value" value="${esc(c.crc||'')}" style="width:100%"></div>
-      <div><label class="mini">Telefone</label><input type="text" class="campo-texto" oninput="S.cfg.contabil.fone=this.value" value="${esc(c.fone||'')}" style="width:100%"></div>
-      <div><label class="mini">E-mail</label><input type="text" class="campo-texto" oninput="S.cfg.contabil.email=this.value" value="${esc(c.email||'')}" style="width:100%"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div><label class="mini">Nome do Escritório / Contador</label><input type="text" id="cfg_cont_escritorio" class="campo-texto" oninput="S.cfg.contabil.escritorio=this.value" value="${esc(c.escritorio || '')}" style="width:100%"></div>
+      <div><label class="mini">Registro CRC</label><input type="text" id="cfg_cont_crc" class="campo-texto" oninput="S.cfg.contabil.crc=this.value" value="${esc(c.crc || '')}" style="width:100%"></div>
+      <div><label class="mini">CNPJ / CPF do Escritório</label><input type="text" id="cfg_cont_cnpj" class="campo-texto" oninput="S.cfg.contabil.cnpj=this.value" value="${esc(c.cnpj || '')}" style="width:100%"></div>
+      <div><label class="mini">Telefone / WhatsApp</label><input type="text" id="cfg_cont_fone" class="campo-texto" oninput="S.cfg.contabil.fone=this.value" value="${esc(c.fone || '')}" style="width:100%"></div>
+      <div style="grid-column:span 2"><label class="mini">E-mail para Fechamento Mensal</label><input type="email" id="cfg_cont_email" class="campo-texto" oninput="S.cfg.contabil.email=this.value" value="${esc(c.email || '')}" style="width:100%"></div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="cfg_cont_envio_auto" ${c.envioAutomatico ? 'checked' : ''} onchange="S.cfg.contabil.envioAutomatico=this.checked">
+        <span style="font-size:13px;font-weight:600">Habilitar fechamento mensal com pacote de XMLs/NF-e para a contabilidade</span>
+      </label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--borda-suave);padding-top:12px">
+      <button type="button" class="btn btn-primario" onclick="salvarConfigContabilForm()">Salvar Dados Contábeis</button>
     </div>
   </div>`;
 }
 
-if (typeof window !== 'undefined') {
-  window.viewTributario = viewTributario;
-  window.viewOperacoes = viewOperacoes;
-  window.viewRegrasTributarias = viewRegrasTributarias;
-  window.viewSimuladorFiscal = viewSimuladorFiscal;
-  window.viewContabil = viewContabil;
+function salvarConfigTributarioForm() {
+  if (typeof salvar === 'function') salvar();
+  const c = (typeof S !== 'undefined' && S && S.cfg) ? S.cfg : {};
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: 'Dados Tributários Salvos', status: 'sucesso',
+      mensagem: `Regime "${c.regimeTributario || 'Simples Nacional'}" e parâmetros da Reforma Tributária (CBS ${c.aliqPadraoCBS ?? 0.9}% / IBS ${c.aliqPadraoIBS ?? 0.1}%) salvos.`
+    });
+  }
+  if (typeof torrar === 'function') torrar('Dados tributários salvos!', 'sucesso');
 }
-if (typeof globalThis !== 'undefined') {
-  globalThis.viewTributario = viewTributario;
-  globalThis.viewOperacoes = viewOperacoes;
-  globalThis.viewRegrasTributarias = viewRegrasTributarias;
-  globalThis.viewSimuladorFiscal = viewSimuladorFiscal;
-  globalThis.viewContabil = viewContabil;
+
+function salvarConfigContabilForm() {
+  S.cfg = S.cfg || {};
+  S.cfg.contabil = S.cfg.contabil || {};
+  const g = id => typeof document !== 'undefined' ? document.getElementById(id) : null;
+  if (g('cfg_cont_escritorio')) S.cfg.contabil.escritorio = g('cfg_cont_escritorio').value.trim();
+  if (g('cfg_cont_crc')) S.cfg.contabil.crc = g('cfg_cont_crc').value.trim();
+  if (g('cfg_cont_cnpj')) S.cfg.contabil.cnpj = g('cfg_cont_cnpj').value.trim();
+  if (g('cfg_cont_fone')) S.cfg.contabil.fone = g('cfg_cont_fone').value.trim();
+  if (g('cfg_cont_email')) S.cfg.contabil.email = g('cfg_cont_email').value.trim();
+  if (g('cfg_cont_envio_auto')) S.cfg.contabil.envioAutomatico = Boolean(g('cfg_cont_envio_auto').checked);
+  if (typeof salvar === 'function') salvar();
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: 'Dados Contábeis Salvos', status: 'sucesso',
+      mensagem: `Contabilidade "${S.cfg.contabil.escritorio || 'Não informada'}" (CRC ${S.cfg.contabil.crc || '—'}) vinculada para fechamento fiscal.`
+    });
+  }
+  if (typeof torrar === 'function') torrar('Dados contábeis salvos!', 'sucesso');
 }
+
+const exportsCadRegras = {
+  viewTributario, viewOperacoes, viewRegrasTributarias, viewSimuladorFiscal, viewContabil,
+  salvarConfigTributarioForm, salvarConfigContabilForm
+};
+if (typeof window !== 'undefined') Object.assign(window, exportsCadRegras);
+if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsCadRegras);
 

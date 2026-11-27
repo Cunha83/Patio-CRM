@@ -190,6 +190,18 @@ function renderAbaOperacoes() {
             <span style="font-size:13px;font-weight:600;color:#0f172a">Bloquear saída do veículo sem liquidação ou faturamento aprovado pelo Financeiro</span>
           </label>
         </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Garantia Padrão na OS (Meses):</label>
+          <input type="number" id="cfg_op_garantia_meses" class="campo-texto" value="${Number(cfg.garantiaMeses || 3)}" min="0" max="60" style="width:100%;height:36px;font-size:13px">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Prazo Padrão Faturamento (Dias):</label>
+          <input type="number" id="cfg_op_prazo_padrao" class="campo-texto" value="${Number(cfg.prazoPadrao || 28)}" min="0" max="180" style="width:100%;height:36px;font-size:13px">
+        </div>
+        <div style="grid-column:span 2">
+          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Termo de Garantia Padrão Impresso na OS:</label>
+          <textarea id="cfg_op_termo_garantia" class="campo-texto" rows="2" style="width:100%;font-size:13px">${esc(cfg.termoGarantia || '')}</textarea>
+        </div>
       </div>
       <div style="margin-top:16px;display:flex;justify-content:flex-end">
         <button type="button" class="btn btn-primario" onclick="salvarConfigOperacoesForm()">Salvar Parâmetros</button>
@@ -199,14 +211,14 @@ function renderAbaOperacoes() {
 
 function salvarConfigOperacoesForm() {
   S.cfg = S.cfg || {};
-  const boxesEl = document.getElementById('cfg_op_qtd_boxes');
-  const comEl = document.getElementById('cfg_op_comissao_padrao');
-  const chkEl = document.getElementById('cfg_op_exigir_checklist');
-  const bloqEl = document.getElementById('cfg_op_bloquear_saida');
-  if (boxesEl) S.cfg.qtdBoxes = Math.max(1, Math.min(30, Number(boxesEl.value) || 8));
-  if (comEl) S.cfg.comissaoPadrao = Math.max(0, Math.min(100, Number(comEl.value) || 0));
-  if (chkEl) S.cfg.exigirChecklist = Boolean(chkEl.checked);
-  if (bloqEl) S.cfg.bloquearSaidaSemFinanceiro = Boolean(bloqEl.checked);
+  const g = id => typeof document !== 'undefined' ? document.getElementById(id) : null;
+  if (g('cfg_op_qtd_boxes')) S.cfg.qtdBoxes = Math.max(1, Math.min(30, Number(g('cfg_op_qtd_boxes').value) || 8));
+  if (g('cfg_op_comissao_padrao')) S.cfg.comissaoPadrao = Math.max(0, Math.min(100, Number(g('cfg_op_comissao_padrao').value) || 0));
+  if (g('cfg_op_exigir_checklist')) S.cfg.exigirChecklist = Boolean(g('cfg_op_exigir_checklist').checked);
+  if (g('cfg_op_bloquear_saida')) S.cfg.bloquearSaidaSemFinanceiro = Boolean(g('cfg_op_bloquear_saida').checked);
+  if (g('cfg_op_garantia_meses')) S.cfg.garantiaMeses = Math.max(0, Number(g('cfg_op_garantia_meses').value) || 0);
+  if (g('cfg_op_prazo_padrao')) S.cfg.prazoPadrao = Math.max(0, Number(g('cfg_op_prazo_padrao').value) || 0);
+  if (g('cfg_op_termo_garantia')) S.cfg.termoGarantia = g('cfg_op_termo_garantia').value;
   if (typeof salvar === 'function') salvar();
   if (typeof abrirTelaRetornoOperacao === 'function') {
     return abrirTelaRetornoOperacao({
@@ -216,8 +228,8 @@ function salvarConfigOperacoesForm() {
       detalhes: [
         `Boxes ativos no pátio: ${S.cfg.qtdBoxes || 8}`,
         `Comissão padrão de mecânicos: ${S.cfg.comissaoPadrao ?? 20}%`,
-        `Checklist obrigatório na entrada: ${S.cfg.exigirChecklist !== false ? 'Sim' : 'Não'}`,
-        `Bloqueio financeiro na saída: ${S.cfg.bloquearSaidaSemFinanceiro !== false ? 'Ativo' : 'Desativado'}`
+        `Garantia padrão OS: ${S.cfg.garantiaMeses ?? 3} meses · Prazo: ${S.cfg.prazoPadrao ?? 28}d`,
+        `Checklist entrada: ${S.cfg.exigirChecklist !== false ? 'Sim' : 'Não'} · Bloqueio saída: ${S.cfg.bloquearSaidaSemFinanceiro !== false ? 'Ativo' : 'Desativado'}`
       ]
     });
   }
@@ -228,32 +240,36 @@ function renderAbaFiscalConfig() {
   const cfg = S.cfg || {};
   const amb = cfg.ambienteNfe || 'Homologação (Teste)';
   const certNome = cfg.certificadoA1Nome || '';
+  const tokenAtual = (cfg.integracoes && cfg.integracoes.fiscal && cfg.integracoes.fiscal.apiKey) || cfg.provedorFiscalToken || '';
   return `
     <div class="card" style="padding:20px;border:1px solid #cbd5e1;background:#ffffff;border-radius:10px">
-      <h3 style="margin:0 0 14px 0;font-size:16px;font-weight:700;color:#0f172a">Configuração Fiscal & Certificado Digital A1</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="entre" style="margin-bottom:14px;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0;font-size:16px;font-weight:700;color:#0f172a">Configuração Fiscal & Certificado Digital A1</h3>
+        <button type="button" class="btn btn-neutro btn-pequeno" onclick="irParaConfiguracaoModulo('fiscal','subAbaFiscal','xml_destinatario')">Abrir Central Fiscal / XMLs</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div>
-          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Ambiente de Emissão:</label>
+          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Ambiente de Emissão SEFAZ:</label>
           <select id="cfg_fisc_ambiente" class="campo" style="width:100%;height:36px;font-size:13px">
             <option value="Produção" ${amb === 'Produção' ? 'selected' : ''}>1 - Produção (Notas Oficiais com Valor Jurídico)</option>
             <option value="Homologação (Teste)" ${amb !== 'Produção' ? 'selected' : ''}>2 - Homologação / Testes</option>
           </select>
         </div>
         <div>
-          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Certificado Digital A1 (.pfx):</label>
+          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Certificado Digital A1 (.pfx / .p12):</label>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <input type="file" id="input-cfg-cert-a1" accept=".pfx,.p12" style="font-size:12px" onchange="if(typeof selecionarCertificadoA1==='function')selecionarCertificadoA1(this)">
             <span class="selo ${certNome ? 'selo-bom' : 'selo-alerta'}">${certNome ? 'Anexado: ' + esc(certNome) : 'Certificado A1 Pendente (.pfx)'}</span>
           </div>
         </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Série NF-e:</label>
-          <input type="text" id="cfg_fisc_serie" class="campo-texto" value="${esc(cfg.serieNfe || '1')}" style="width:100%;height:36px;font-size:13px">
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Próximo Número NF-e:</label>
-          <input type="number" id="cfg_fisc_numero" class="campo-texto" value="${Number(cfg.numeroNfe || 1)}" style="width:100%;height:36px;font-size:13px">
-        </div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Senha do Certificado A1:</label><input type="password" id="cfg_fisc_senha_cert" class="campo-texto" value="${esc(cfg.senhaCertificado || '')}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Token Provedor Fiscal (Focus NF-e / SEFAZ):</label><input type="password" id="cfg_fisc_token" class="campo-texto" value="${esc(tokenAtual)}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Série NF-e (Mod. 55):</label><input type="text" id="cfg_fisc_serie" class="campo-texto" value="${esc(cfg.serieNfe || '1')}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Próximo Número NF-e:</label><input type="number" id="cfg_fisc_numero" class="campo-texto" value="${Number(cfg.numeroNfe || 1)}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Série NFC-e (Mod. 65):</label><input type="text" id="cfg_fisc_serie_nfce" class="campo-texto" value="${esc(cfg.serieNfce || '1')}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Próximo Número NFC-e:</label><input type="number" id="cfg_fisc_numero_nfce" class="campo-texto" value="${Number(cfg.numeroNfce || 1)}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">CFOP Padrão Venda (Peças):</label><input type="text" id="cfg_fisc_cfop" class="campo-texto" value="${esc(cfg.cfopPadrao || '5102')}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">CFOP Padrão Serviço (ISS):</label><input type="text" id="cfg_fisc_cfop_serv" class="campo-texto" value="${esc(cfg.cfopServico || '5933')}" style="width:100%;height:36px;font-size:13px"></div>
       </div>
       <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
         <button type="button" class="btn btn-secundario" onclick="if(typeof consultarStatusSefazReal==='function')consultarStatusSefazReal()">Diagnosticar SEFAZ</button>
@@ -264,23 +280,28 @@ function renderAbaFiscalConfig() {
 
 function salvarConfigFiscalForm() {
   S.cfg = S.cfg || {};
-  const ambEl = document.getElementById('cfg_fisc_ambiente');
-  const serEl = document.getElementById('cfg_fisc_serie');
-  const numEl = document.getElementById('cfg_fisc_numero');
-  if (ambEl) S.cfg.ambienteNfe = ambEl.value;
-  if (serEl) S.cfg.serieNfe = String(serEl.value || '1').trim();
-  if (numEl) S.cfg.numeroNfe = Math.max(1, Number(numEl.value) || 1);
+  S.cfg.integracoes = S.cfg.integracoes || {};
+  S.cfg.integracoes.fiscal = S.cfg.integracoes.fiscal || {};
+  const g = id => typeof document !== 'undefined' ? document.getElementById(id) : null;
+  if (g('cfg_fisc_ambiente')) S.cfg.ambienteNfe = g('cfg_fisc_ambiente').value;
+  if (g('cfg_fisc_serie')) S.cfg.serieNfe = String(g('cfg_fisc_serie').value || '1').trim();
+  if (g('cfg_fisc_numero')) S.cfg.numeroNfe = Math.max(1, Number(g('cfg_fisc_numero').value) || 1);
+  if (g('cfg_fisc_serie_nfce')) S.cfg.serieNfce = String(g('cfg_fisc_serie_nfce').value || '1').trim();
+  if (g('cfg_fisc_numero_nfce')) S.cfg.numeroNfce = Math.max(1, Number(g('cfg_fisc_numero_nfce').value) || 1);
+  if (g('cfg_fisc_senha_cert')) S.cfg.senhaCertificado = g('cfg_fisc_senha_cert').value;
+  if (g('cfg_fisc_cfop')) S.cfg.cfopPadrao = String(g('cfg_fisc_cfop').value || '5102').trim();
+  if (g('cfg_fisc_cfop_serv')) S.cfg.cfopServico = String(g('cfg_fisc_cfop_serv').value || '5933').trim();
+  if (g('cfg_fisc_token')) { S.cfg.provedorFiscalToken = g('cfg_fisc_token').value.trim(); S.cfg.integracoes.fiscal.apiKey = S.cfg.provedorFiscalToken; }
   if (typeof salvar === 'function') salvar();
   const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
   if (typeof abrirTelaRetornoOperacao === 'function') {
     return abrirTelaRetornoOperacao({
-      titulo: 'Parâmetros Fiscais Salvos',
-      status: (diag.certificadoA1 && diag.provedorFiscal) ? 'sucesso' : 'alerta',
-      mensagem: `Ambiente "${S.cfg.ambienteNfe}" gravado (Série ${S.cfg.serieNfe}, Próx. Nº ${S.cfg.numeroNfe}). Confira abaixo o status do Certificado A1 e integrador SEFAZ.`,
+      titulo: 'Parâmetros Fiscais Salvos', status: (diag.certificadoA1 && diag.provedorFiscal) ? 'sucesso' : 'alerta',
+      mensagem: `Ambiente "${S.cfg.ambienteNfe}" gravado (NF-e Série ${S.cfg.serieNfe} Nº ${S.cfg.numeroNfe}, CFOP ${S.cfg.cfopPadrao}).`,
       requisitos: [
         { label: 'CNPJ do Emitente', ok: Boolean(diag.cnpjValido), detalhe: diag.cnpj || 'Pendente nos dados da empresa' },
         { label: 'Certificado Digital A1 (.pfx)', ok: Boolean(diag.certificadoA1), detalhe: diag.certificadoNome || 'Anexe o arquivo .pfx acima' },
-        { label: 'Provedor Fiscal SEFAZ (Focus NF-e)', ok: Boolean(diag.provedorFiscal), detalhe: diag.provedorFiscal ? 'Token configurado' : 'Token pendente em Cadastros > APIs' }
+        { label: 'Provedor Fiscal SEFAZ (Focus NF-e)', ok: Boolean(diag.provedorFiscal), detalhe: diag.provedorFiscal ? 'Token configurado' : 'Token pendente acima ou em APIs' }
       ]
     });
   }
@@ -294,10 +315,3 @@ const exportsAgentCfgTabs = {
 };
 if (typeof window !== 'undefined') Object.assign(window, exportsAgentCfgTabs);
 if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsAgentCfgTabs);
-if (typeof globalThis !== 'undefined') {
-  globalThis.renderAbaGeral = renderAbaGeral;
-  globalThis.renderAbaPlanoContas = renderAbaPlanoContas;
-  globalThis.renderAbaContasCaixa = renderAbaContasCaixa;
-  globalThis.renderAbaOperacoes = renderAbaOperacoes;
-  globalThis.renderAbaFiscalConfig = renderAbaFiscalConfig;
-}

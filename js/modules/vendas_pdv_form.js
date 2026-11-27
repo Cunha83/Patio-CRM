@@ -140,10 +140,7 @@
         <div>
           <label class="mini" style="font-weight:700">Forma de Pagamento</label>
           <select class="campo-texto" onchange="S.ui.rascVenda.formaPgto=this.value" style="width:100%;height:36px;font-size:13px">
-            <option value="Pix" ${r.formaPgto === 'Pix' ? 'selected' : ''}>⚡ Pix (À vista)</option>
-            <option value="Boleto" ${r.formaPgto === 'Boleto' ? 'selected' : ''}>📄 Boleto Faturado (28d)</option>
-            <option value="Cartão" ${r.formaPgto === 'Cartão' ? 'selected' : ''}>💳 Cartão Débito/Crédito</option>
-            <option value="Dinheiro" ${r.formaPgto === 'Dinheiro' ? 'selected' : ''}>💵 Dinheiro em Caixa</option>
+            ${typeof renderOptionsFormasPgto === 'function' ? renderOptionsFormasPgto(r.formaPgto) : '<option value="Pix">Pix</option><option value="Boleto">Boleto</option><option value="Cartão">Cartão</option><option value="Dinheiro">Dinheiro</option>'}
           </select>
         </div>
       </div>

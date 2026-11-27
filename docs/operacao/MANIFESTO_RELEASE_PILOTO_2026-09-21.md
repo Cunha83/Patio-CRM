@@ -3,10 +3,10 @@
 **Projeto:** Pátio CRM  
 **Versão:** `2.1.0`  
 **Fase:** Piloto Controlado em Ambiente Operacional (1 Oficina)  
-**Data de Congelamento:** 2026-11-27T18:02:22.130Z  
-**Commit Git:** `6674b36cf52a3d63e6fa55002653e1d0d4595afd` (`branch: main`)  
+**Data de Congelamento:** 2026-11-27T18:44:46.745Z  
+**Commit Git:** `76f242415aeefba2a1702821f18823b3449ac87b` (`branch: main`)  
 **Ambiente:** Node.js `v24.19.0` em `win32-x64`  
-**Total de Arquivos Auditados:** 578  
+**Total de Arquivos Auditados:** 579  
 
 ---
 
@@ -38,7 +38,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 
 ---
 
-## 3. Inventário Completo de Arquivos da Release (578 Arquivos)
+## 3. Inventário Completo de Arquivos da Release (579 Arquivos)
 
 | Caminho Relativo | Checksum SHA-256 |
 |---|---|
@@ -56,7 +56,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `css/voice-drawer.css` | `c1458455a9d4387fbb01d6bbffd765d0fc959aa06f578b70aa03a461e290ebc1` |
 | `css/voice-modal.css` | `8d39b98ce292b541cbe89e5662e9c30f4513789e3ba75d7a354f681bac5f3b96` |
 | `db.js` | `51d190c392d33a5608cdec65091c851ff82656f7b3c6f58b8150e2517eeb59ea` |
-| `index.html` | `c69a429822f7fda2f9ff8bf3dad68be1b64fcc7a978763f33ef231f98d69f71a` |
+| `index.html` | `2df911b7bb44c7aa4207e8dd13fb41596f7b83aacf167c1096f5131f6031eb7d` |
 | `js/.eslintrc.json` | `836f600602e4b1e54d0800bd6f6c28e9252532c10c0893790bfa63688aa473b4` |
 | `js/app.js` | `eb8c71ce17a8b9c1173e98a1987c62fdcb2f5a1b6ad52244321d14b1aa1f6ab6` |
 | `js/cadastros.js` | `1204f0b4ebeeea7919abff5262df0d6fc549d3a6770f7683d519a3b1ce076e4b` |
@@ -66,12 +66,12 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/financeiro.js` | `9b5e5a062e5ea06885f02ab8a50a22833fb15bdad3f499c756df25c1dd1f1deb` |
 | `js/fiscal.js` | `6df0fd1c904be7fd22ccb6e74991e1a32f24ec41979b64ecc9aa3cbd2d0bf6d7` |
 | `js/icons.js` | `9bb7468f897d44074c5627fc85e9be3c41be91396de75b6ddcf1801e276448fd` |
-| `js/modules/agent_config.js` | `829efebb157751dde722b231b0af9ad91251de03cf97731e8b2688455310693a` |
+| `js/modules/agent_config.js` | `b8dc63e7e737856f7819a8eeafa32816db4117f9c1fe420f6b7e86d465837baf` |
 | `js/modules/agent_config_actions.js` | `58b9c3b56e1a4c39ecdb13ea6ebe9a943d051c5ade341c3d05e4eb7ebea4411a` |
-| `js/modules/agent_config_brand.js` | `0d0270ec95395113e8f907df3d362bb457a452cb1c9b50d4a6a7aa39ba36c968` |
+| `js/modules/agent_config_brand.js` | `76ecdd8b1150315fcaea76cfaa8fe63ca3268973da0d13bda7cbd5cfb0d4d88e` |
 | `js/modules/agent_config_database_mgmt.js` | `c6e79cbd436bd09adf4c49a3cde1364830cddca47c2be6488f0dc4d3ba82c22d` |
 | `js/modules/agent_config_modal.js` | `3f67607c6652084b4be47d914b6aeb53df980f0aebc7ede75407a52679977eb2` |
-| `js/modules/agent_config_tabs.js` | `10e1986d5b369b1802d3c069d40a20f71b1da6571e92b096e15a0ee9c45803fd` |
+| `js/modules/agent_config_tabs.js` | `37e8ae58cb69bd9571e466b7626ccf876c46ca2f4b42b67acd695c9422c45d78` |
 | `js/modules/agent_config_voice_tts.js` | `f05834882d7fa73e50b660a0618c1dde6957e8c90c0f1e4dbc67c38daa0dbd61` |
 | `js/modules/analista_actions.js` | `710089526ac31658c5447fc281ebe5f37df2b3783e952577c4b3f28a05d24390` |
 | `js/modules/analista_bi_produtividade.js` | `3d3355ffe263facde1088dc1671bb7cf2dd2936eaa411f08463e9a4543dbf1db` |
@@ -92,12 +92,13 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/automations_modal.js` | `45fffebd63c39e0f12f76f55b1dbd70ecf0290c5bcca3497449972a11d885902` |
 | `js/modules/brand_theme.js` | `f053318fcb9696be90c9161379b4b8fb4931f81a5a0efd60454802cb5cfcf10b` |
 | `js/modules/cadastros_colaboradores_form.js` | `505c38d1b5cac417acf5913af5012de1fafc8ddbcb09f7fd6855d983573ac0ca` |
-| `js/modules/cadastros_config_integracoes.js` | `fc592104ec6e0b9b186b7ce2536145f7b6487aa2d4a4d9699d03791cd2758eff` |
+| `js/modules/cadastros_config_integracoes.js` | `9ee9058435e87042ab8bda3fcaa2dc8c4f4ef4247a61f618cc9bdd75761691cb` |
 | `js/modules/cadastros_contatos_unificados.js` | `db77f18886d8541fa69fbde766b98209eae9b7287b81b8ff075b693f95318707` |
 | `js/modules/cadastros_equipe_empresa.js` | `7868b6484bba58b4ee6dff5ea0ab0c9113af561c05ea003a2166e9e713605099` |
-| `js/modules/cadastros_fiscal.js` | `a1caf6ff30d3a8ff6451c0abf4a484b3631a8094df473f66d37734942514d627` |
+| `js/modules/cadastros_fiscal.js` | `806471818ceb8c7e26834adeb4356207fbfbf16eb3c749ffcc4f6c3341bf45be` |
 | `js/modules/cadastros_fiscal_nfe.js` | `26b856bee8f87cec196754cb49aeeea763af33f1cd42e02eed88b5a226ca1086` |
-| `js/modules/cadastros_fiscal_regras.js` | `f703f78a0d37a3af6a24d19f75353c6fd6293d308d7e114981e08a561e1d2303` |
+| `js/modules/cadastros_fiscal_regras.js` | `e5282b7be0308426cfed2f5df61a06c0c6f9e29505cf86db68b44d6a4d9f8c6e` |
+| `js/modules/cadastros_formas_pgto.js` | `8e2bc56b71e8c5dfb1d4f716e0d263b2c9ab2d56ea7091860770bbc4b329f979` |
 | `js/modules/cadastros_forms.js` | `3f0fe5d88ba557aa9ffede4aefa05ff4fbe7ebce88789874ae37e835ebe46129` |
 | `js/modules/cadastros_forms_fiscais.js` | `aa2687d8b6e1f4a5194cdabdbce78b7053353b48a81df289a4722fa95512d69b` |
 | `js/modules/cadastros_itens_tabelas.js` | `1fa4469b69def380f9a79f3e4e1db715655d7767cacf031d5bf80c18ead33893` |
@@ -192,7 +193,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/ui_feedback_modal.js` | `529095312097d71b241c8f251b8dfde0bfd868f999ac5e14327fa3e7eb57695d` |
 | `js/modules/uuid_fallback.js` | `e526fad4f8d883ee98e39bf7d59cd150e62a9ced8ef2a5a653e7cd68a0110051` |
 | `js/modules/vendas_lote_acoes.js` | `5a5d9d7454c544d5ed3a216bd67e395bf07e7f5a34588ff833a648d2271a56d0` |
-| `js/modules/vendas_pdv_form.js` | `1abfbac8983656a37c602f9fc5daa75662cae5b2aff7e3b52de726d734b53489` |
+| `js/modules/vendas_pdv_form.js` | `9cbff82a2ae2526d1954285111b2d210dbf294d866af4eb910510563dc9df7db` |
 | `js/modules/voz_drawer_ui.js` | `0a3fe0c22188e1540bf8693552df38110518a8a40ec93a58eb23c3e51cac48ad` |
 | `js/modules/voz_recording_nlu.js` | `ba8161b07379e47cfd4a97166a9ef9bf76863cc78574197887f8b7887a9b07be` |
 | `js/modules/whatsapp_agente_autonomo_actions.js` | `5c9deb299dbfd7e2c4c6b042a9db346cb6e1b7e41b5e447d26b334a580a44d57` |

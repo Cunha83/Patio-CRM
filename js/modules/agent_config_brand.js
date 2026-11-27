@@ -117,29 +117,16 @@ function salvarConfigGeralForm() {
 
 
 function renderAbaIntegracoesApi() {
-    return `
-    <div class="card" style="padding:20px;border:1px solid #cbd5e1;background:#ffffff;border-radius:10px">
-      <h3 style="margin:0 0 14px 0;font-size:16px;font-weight:700;color:#0f172a">🔌 API Enterprise & Webhooks</h3>
-      
-      <div style="margin-bottom:16px">
-        <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Chave de API (Secret Key):</label>
-        <div style="display:flex;gap:8px">
-          <input type="text" readonly class="campo-texto" value="patio_live_sk_948293847291847298374928" style="flex:1;height:36px;font-family:monospace;font-size:12px;background:#f8fafc">
-          <button class="btn btn-secundario" onclick="navigator.clipboard.writeText('patio_live_sk_948293847291847298374928');torrar('Chave de API copiada!','sucesso')">Copiar</button>
-        </div>
-      </div>
-
-      <div style="margin-bottom:16px">
-        <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Webhook URL (Notificações Pix / Boletos):</label>
-        <input type="text" class="campo-texto" value="https://api.automolasfort.com.br/webhooks/patio" style="width:100%;height:36px;font-size:13px">
-      </div>
-
-      <div style="padding:14px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between">
+  const apiHtml = typeof viewAPI === 'function' ? viewAPI() : '';
+  return `
+    <div style="display:flex;flex-direction:column;gap:16px">
+      ${apiHtml}
+      <div class="card card-p" style="max-width:860px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
-          <b style="font-size:13.5px;color:#0f172a">Assistente Operacional & Configuração de Voz</b>
-          <div style="font-size:12px;color:#64748b">Ajuste o timbre de voz e personalidade da assistente Verônica</div>
+          <b style="font-size:14px">Assistente Operacional & Configuração de Voz (Verônica)</b>
+          <div class="mini">Ajuste o timbre de voz, personalidade e envio de briefings operacionais.</div>
         </div>
-        <button class="btn btn-primario" onclick="abrirConfiguracoesAgente()">Abrir Painel de Voz</button>
+        <button type="button" class="btn btn-primario" onclick="abrirConfiguracoesAgente()">Abrir Painel de Voz</button>
       </div>
     </div>`;
 }
