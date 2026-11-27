@@ -1,6 +1,6 @@
 /**
  * Módulo: app_sync_auth.js
- * Pátio-CRM — Sincronização em Tempo Real, Autenticação de Sessão e Status de Conexão
+ * Pátio-CRM — Sincronização em Tempo Real, Autenticação JWT Automática e Status de Conexão
  * Arquitetura Modular (< 350 linhas).
  */
 
@@ -40,6 +40,57 @@
     }
     return headers;
   }
+
+  function _extrairHeadersPlain(sourceHeaders) {
+    const out = {};
+    if (!sourceHeaders) return out;
+    if (typeof sourceHeaders.forEach === 'function') {
+      sourceHeaders.forEach((v, k) => { out[k] = v; });
+      return out;
+    }
+    if (typeof sourceHeaders === 'object') {
+      return Object.assign(out, sourceHeaders);
+    }
+    return out;
+  }
+
+  function instalarInterceptorFetchAuth() {
+    if (typeof global.fetch !== 'function' || global.__patioFetchAuthWrapped) return;
+    const originalFetch = global.fetch.bind(global);
+    global.__patioFetchAuthWrapped = true;
+
+    const wrappedFetch = function patioAuthFetch(input, init) {
+      const urlStr = typeof input === 'string'
+        ? input
+        : ((input && typeof input.url === 'string') ? input.url : String(input || ''));
+      const origin = (typeof global.location !== 'undefined' && global.location.origin) || '';
+      const isLocalApi = urlStr.startsWith('/api/') || (origin && urlStr.startsWith(origin + '/api/'));
+      const isPublicAuth = /\/api\/auth\/(login|signup|recuperar-senha|resetar-senha)|\/api\/public\//.test(urlStr);
+
+      if (!isLocalApi || isPublicAuth) {
+        return originalFetch(input, init);
+      }
+
+      const headersBase = Object.assign(
+        _extrairHeadersPlain(input && typeof input === 'object' && input.headers),
+        _extrairHeadersPlain(init && init.headers)
+      );
+      const fnHeaders = (typeof global.obterHeadersRequisicao === 'function') ? global.obterHeadersRequisicao : obterHeadersRequisicao;
+      const mergedHeaders = fnHeaders(headersBase);
+      const nextInit = Object.assign({}, init || {}, {
+        headers: mergedHeaders,
+        credentials: (init && init.credentials) || 'same-origin'
+      });
+      return originalFetch(input, nextInit);
+    };
+
+    global.fetch = wrappedFetch;
+    if (typeof window !== 'undefined') {
+      window.fetch = wrappedFetch;
+    }
+  }
+
+  instalarInterceptorFetchAuth();
 
   async function verificarAutenticacaoAtiva() {
     try {
@@ -140,9 +191,9 @@
     }
   }
 
-  // Exportações explícitas para window e globalThis (preservando state_sync.js quando já carregado)
   global.obterTokenSessao = obterTokenSessao;
   if (!global.obterHeadersRequisicao) global.obterHeadersRequisicao = obterHeadersRequisicao;
+  global.instalarInterceptorFetchAuth = instalarInterceptorFetchAuth;
   global.verificarAutenticacaoAtiva = verificarAutenticacaoAtiva;
   global.checarAtualizacoesServidor = checarAtualizacoesServidor;
   global.iniciarPollingSincronizacao = iniciarPollingSincronizacao;
@@ -150,9 +201,9 @@
   if (typeof window !== 'undefined') {
     window.obterTokenSessao = obterTokenSessao;
     if (!window.obterHeadersRequisicao) window.obterHeadersRequisicao = obterHeadersRequisicao;
+    window.instalarInterceptorFetchAuth = instalarInterceptorFetchAuth;
     window.verificarAutenticacaoAtiva = verificarAutenticacaoAtiva;
     window.checarAtualizacoesServidor = checarAtualizacoesServidor;
     window.iniciarPollingSincronizacao = iniciarPollingSincronizacao;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
-

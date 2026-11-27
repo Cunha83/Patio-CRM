@@ -103,6 +103,22 @@ function gerarLoteNotasFornecedorSimulado(cnpjDestinatario) {
   });
 }
 
+function avaliarIntegracaoSefaz(state) {
+  const cfg = state?.config?.empresa || state?.emitente || state?.cfg || state?.configuracoes?.empresa || {};
+  const cfgRoot = state?.cfg || {};
+  const certificadoA1Configurado = Boolean(cfgRoot.certificadoA1Nome || cfgRoot.certificadoA1Arquivo || cfgRoot.senhaCertificado || cfg.certificadoA1Nome);
+  const tokenEnv = Boolean(process.env.FISCAL_FOCUS_TOKENS && process.env.FISCAL_FOCUS_TOKENS !== '{}');
+  const provedorFocusConfigurado = Boolean(tokenEnv || cfgRoot.integracoes?.fiscal?.apiKey || cfgRoot.provedorFiscalToken);
+  return {
+    modoIntegracao: 'simulacao_homologacao',
+    certificadoA1Configurado,
+    provedorFocusConfigurado,
+    avisoIntegracao: (!certificadoA1Configurado || !provedorFocusConfigurado)
+      ? 'Consulta em homologação simulada: falta Certificado Digital A1 (.pfx) ou token do provedor fiscal (Focus NF-e / SEFAZ) no servidor para captura oficial.'
+      : 'Credenciais registradas localmente, mas a consulta automática DF-e nacional opera em modo homologação simulada nesta instância.'
+  };
+}
+
 function buscarXmlsDestinatario(state, options = {}) {
   const cnpj = obterCnpjEmpresaAtiva(state, options.tenantId);
   if (!cnpj) {
@@ -124,24 +140,28 @@ function buscarXmlsDestinatario(state, options = {}) {
     }
   });
 
+  const diag = avaliarIntegracaoSefaz(state);
   return {
     success: true,
     sucesso: true,
     cnpjConsultado: cnpj,
     novosCapturados: novos,
     totalRecebidos: state.fiscalXmlsRecebidos.length,
-    xmls: state.fiscalXmlsRecebidos
+    xmls: state.fiscalXmlsRecebidos,
+    ...diag
   };
 }
 
 function listarXmlsRecebidos(state, options = {}) {
   const cnpj = obterCnpjEmpresaAtiva(state, options.tenantId);
+  const diag = avaliarIntegracaoSefaz(state);
   return {
     success: true,
     sucesso: true,
     cnpjAtivo: cnpj || null,
     configurado: Boolean(cnpj),
-    xmls: state.fiscalXmlsRecebidos || []
+    xmls: state.fiscalXmlsRecebidos || [],
+    ...diag
   };
 }
 
