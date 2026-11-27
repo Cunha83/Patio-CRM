@@ -11,7 +11,7 @@ const {
 } = require('../lib/serverContext');
 const { salvarSnapshotDatabase } = require('../lib/persistence/jsonDatabase');
 
-router.post('/api/patio/box-update', async (req, res) => {
+router.post('/api/patio/box-update', requirePermission('patio:write', 'os:write', 'labor:write'), async (req, res) => {
   try {
     const { boxId, osId, placa, status, observacoes } = req.body || {};
     if (!boxId && !osId) {
@@ -87,7 +87,7 @@ router.post('/api/patio/box-update', async (req, res) => {
 });
 
 /* ── 4. Elo 2: Movimentação Atômica de Estoque (POST /api/estoque/movimentar) ── */
-router.post('/api/estoque/movimentar', async (req, res) => {
+router.post('/api/estoque/movimentar', requirePermission('inventory:write', 'inventory:adjust', 'os:write'), async (req, res) => {
   try {
     const { tipo, osId, produtoId, qtd, motivo } = req.body || {};
     const quantidade = Number(qtd);
@@ -164,7 +164,7 @@ router.post('/api/estoque/movimentar', async (req, res) => {
 });
 
 /* ── 5. Elo 2: Lançamento de Compra com Baixa Automática e Conta a Pagar ── */
-router.post('/api/compras', async (req, res) => {
+router.post('/api/compras', requirePermission('purchase:write', 'inventory:write', 'financial:write'), async (req, res) => {
   try {
     const { fornecedorId, fornecedorNome, itens, condicaoPgto, vencimento, obs } = req.body || {};
     if (!Array.isArray(itens) || itens.length === 0) {

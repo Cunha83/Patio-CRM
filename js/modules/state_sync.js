@@ -251,6 +251,7 @@ if (typeof window !== 'undefined') {
   window.salvar = salvar;
   window.flushSave = flushSave;
   window.obterHeadersRequisicao = obterHeadersRequisicao;
+  if (typeof globalThis !== 'undefined') globalThis.obterHeadersRequisicao = obterHeadersRequisicao;
   window.obterContextoIdentidade = obterContextoIdentidade;
   window.atualizarChaveStorage = atualizarChaveStorage;
   window.CHAVE = CHAVE;

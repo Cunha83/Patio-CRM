@@ -47,7 +47,8 @@ router.post('/api/veiculos/consultar-placa', async (req, res) => {
     const response = await fetch('https://gateway.apibrasil.io/api/v2/veiculos/consultar', {
       method: 'POST',
       headers,
-      body: JSON.stringify({ placa: limpa })
+      body: JSON.stringify({ placa: limpa }),
+      signal: AbortSignal.timeout(8000)
     });
 
     if (!response.ok) {

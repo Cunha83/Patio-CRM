@@ -16,7 +16,8 @@ const express = require('express');
 const router = express.Router();
 const {
   getOrLoadState,
-  mutateTenantState
+  mutateTenantState,
+  requirePermission
 } = require('../lib/serverContext');
 
 const {
@@ -27,7 +28,7 @@ const {
 } = require('../services/ops/productionBackupAuditService');
 
 // 1. Gerar Snapshot de Backup com Checksum SHA-256
-router.post('/api/ops/backups/gerar-snapshot', async (req, res) => {
+router.post('/api/ops/backups/gerar-snapshot', requirePermission('backup:manage', 'admin:settings'), async (req, res) => {
   try {
     let snapshot = null;
     await mutateTenantState(req, draft => {
@@ -41,7 +42,7 @@ router.post('/api/ops/backups/gerar-snapshot', async (req, res) => {
 });
 
 // 2. Restaurar Snapshot de Backup após Verificação Anti-Adulteração SHA-256
-router.post('/api/ops/backups/restaurar-snapshot', async (req, res) => {
+router.post('/api/ops/backups/restaurar-snapshot', requirePermission('backup:manage', 'admin:settings'), async (req, res) => {
   try {
     let result = null;
     await mutateTenantState(req, draft => {
@@ -59,7 +60,7 @@ router.post('/api/ops/backups/restaurar-snapshot', async (req, res) => {
 });
 
 // 3. Listar Histórico de Snapshots e Laudos de Auditoria
-router.get('/api/ops/backups/historico', async (req, res) => {
+router.get('/api/ops/backups/historico', requirePermission('backup:manage', 'admin:settings'), async (req, res) => {
   try {
     const state = await getOrLoadState(req);
     const dados = listarHistoricoSnapshotsEAuditorias(state);
@@ -70,7 +71,7 @@ router.get('/api/ops/backups/historico', async (req, res) => {
 });
 
 // 4. Executar Auditoria de Integridade Cruzada do ERP (com opção de reparo leve)
-router.post('/api/ops/auditoria/integridade-cruzada', async (req, res) => {
+router.post('/api/ops/auditoria/integridade-cruzada', requirePermission('backup:manage', 'admin:settings'), async (req, res) => {
   try {
     let laudo = null;
     await mutateTenantState(req, draft => {

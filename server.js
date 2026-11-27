@@ -67,6 +67,13 @@ app.use(rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
   skipSuccessfulRequests: true,
+  skip: (req) => {
+    if (process.env.NODE_ENV === 'test') return true;
+    const p = req.path || '';
+    if (p === '/health' || p === '/ready' || p === '/api/versao' || p.startsWith('/js/') || p.startsWith('/css/')) return true;
+    const ip = req.ip || (req.connection && req.connection.remoteAddress) || '';
+    return ip.includes('127.0.0.1') || ip.includes('::1') || ip === 'localhost';
+  },
   standardHeaders: true,
   legacyHeaders: false
 }));

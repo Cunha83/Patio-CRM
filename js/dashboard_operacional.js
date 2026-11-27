@@ -28,9 +28,12 @@
     }
     _abortController = new AbortController();
     try {
+      const headers = typeof obterHeadersRequisicao === 'function'
+        ? obterHeadersRequisicao({ 'Accept': 'application/json' })
+        : { 'Accept': 'application/json' };
       const res = await fetch('/api/operacao/painel', {
         signal: _abortController.signal,
-        headers: { 'Accept': 'application/json' }
+        headers
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
@@ -110,9 +113,12 @@
   async function reconhecerAlerta(alertaId) {
     if (!alertaId) return;
     try {
+      const headers = typeof obterHeadersRequisicao === 'function'
+        ? obterHeadersRequisicao({ 'Content-Type': 'application/json' })
+        : { 'Content-Type': 'application/json' };
       const res = await fetch(`/api/operacao/alertas/${encodeURIComponent(alertaId)}/reconhecer`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers
       });
       if (res.ok) {
         if (_painel && Array.isArray(_painel.alertas)) {

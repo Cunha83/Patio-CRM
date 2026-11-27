@@ -18,10 +18,24 @@
     }
   }
 
+  const _obterHeadersCanonico = (typeof global.obterHeadersRequisicao === 'function' && global.obterHeadersRequisicao) ||
+    (typeof window !== 'undefined' && typeof window.obterHeadersRequisicao === 'function' && window.obterHeadersRequisicao) ||
+    null;
+
   function obterHeadersRequisicao(headersExtras = {}) {
-    const token = obterTokenSessao();
+    if (_obterHeadersCanonico) {
+      return _obterHeadersCanonico(headersExtras);
+    }
     const headers = Object.assign({}, headersExtras);
-    if (token) {
+    try {
+      const tid = (typeof window !== 'undefined' && window.__PATIO_TENANT_ID) ||
+                  (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('patio_tenant'));
+      if (tid && !headers['x-tenant-id']) {
+        headers['x-tenant-id'] = tid;
+      }
+    } catch (_) {}
+    const token = obterTokenSessao();
+    if (token && !headers['authorization'] && !headers['Authorization']) {
       headers['Authorization'] = `Bearer ${token}`;
     }
     return headers;
@@ -71,7 +85,9 @@
     _checandoSync = true;
 
     try {
-      const res = await fetch('/api/versao');
+      const reqHeaders = obterHeadersRequisicao();
+      const fetchOpts = Object.keys(reqHeaders).length > 0 ? { headers: reqHeaders } : undefined;
+      const res = fetchOpts ? await fetch('/api/versao', fetchOpts) : await fetch('/api/versao');
       if (res.ok) {
         const info = await res.json();
         const versaoLocal = (S && S.versao) || 0;
@@ -79,7 +95,7 @@
         const veiLocal = (S && S.veiculos || []).length;
 
         if ((info.versao && info.versao > versaoLocal) || info.totalOS !== osLocal || info.totalVei !== veiLocal) {
-          const resEst = await fetch('/api/estado');
+          const resEst = fetchOpts ? await fetch('/api/estado', fetchOpts) : await fetch('/api/estado');
           if (resEst.ok) {
             const novo = await resEst.json();
             if (novo && novo.os) {
@@ -124,16 +140,16 @@
     }
   }
 
-  // Exportações explícitas para window e globalThis
+  // Exportações explícitas para window e globalThis (preservando state_sync.js quando já carregado)
   global.obterTokenSessao = obterTokenSessao;
-  global.obterHeadersRequisicao = obterHeadersRequisicao;
+  if (!global.obterHeadersRequisicao) global.obterHeadersRequisicao = obterHeadersRequisicao;
   global.verificarAutenticacaoAtiva = verificarAutenticacaoAtiva;
   global.checarAtualizacoesServidor = checarAtualizacoesServidor;
   global.iniciarPollingSincronizacao = iniciarPollingSincronizacao;
 
   if (typeof window !== 'undefined') {
     window.obterTokenSessao = obterTokenSessao;
-    window.obterHeadersRequisicao = obterHeadersRequisicao;
+    if (!window.obterHeadersRequisicao) window.obterHeadersRequisicao = obterHeadersRequisicao;
     window.verificarAutenticacaoAtiva = verificarAutenticacaoAtiva;
     window.checarAtualizacoesServidor = checarAtualizacoesServidor;
     window.iniciarPollingSincronizacao = iniciarPollingSincronizacao;

@@ -12,13 +12,14 @@ const router = express.Router();
 const {
   getOrLoadState,
   mutateTenantState,
-  extractTenantId
+  extractTenantId,
+  requirePermission
 } = require('../lib/serverContext');
 
 const nfeDistributionService = require('../services/fiscal/nfeDistributionService');
 
 // 1. Consultar/Sincronizar XMLs emitidos contra o CNPJ na SEFAZ
-router.post('/api/fiscal/nfe/buscar-xml-destinatario', async (req, res) => {
+router.post('/api/fiscal/nfe/buscar-xml-destinatario', requirePermission('fiscal:write', 'purchase:write'), async (req, res) => {
   try {
     const tenantId = extractTenantId(req);
     let resultado = null;
@@ -41,7 +42,7 @@ router.post('/api/fiscal/nfe/buscar-xml-destinatario', async (req, res) => {
 });
 
 // 2. Listar XMLs recebidos já capturados para a empresa ativa
-router.get('/api/fiscal/nfe/xml-recebidos', async (req, res) => {
+router.get('/api/fiscal/nfe/xml-recebidos', requirePermission('fiscal:read', 'purchase:read'), async (req, res) => {
   try {
     const tenantId = extractTenantId(req);
     const state = await getOrLoadState(req);
@@ -53,7 +54,7 @@ router.get('/api/fiscal/nfe/xml-recebidos', async (req, res) => {
 });
 
 // 3. Importar XML para Estoque (CMP) e Financeiro (Contas a Pagar)
-router.post('/api/fiscal/nfe/importar-xml', async (req, res) => {
+router.post('/api/fiscal/nfe/importar-xml', requirePermission('fiscal:write', 'purchase:write'), async (req, res) => {
   try {
     const tenantId = extractTenantId(req);
     const { chave, id, numero } = req.body || {};
