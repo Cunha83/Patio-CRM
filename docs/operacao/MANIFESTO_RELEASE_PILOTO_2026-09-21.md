@@ -3,8 +3,8 @@
 **Projeto:** Pátio CRM  
 **Versão:** `2.1.0`  
 **Fase:** Piloto Controlado em Ambiente Operacional (1 Oficina)  
-**Data de Congelamento:** 2026-11-27T16:35:49.619Z  
-**Commit Git:** `a24600eeb6af0d65b907da3a1cb55ee3116b9dd4` (`branch: main`)  
+**Data de Congelamento:** 2026-11-27T18:02:22.130Z  
+**Commit Git:** `6674b36cf52a3d63e6fa55002653e1d0d4595afd` (`branch: main`)  
 **Ambiente:** Node.js `v24.19.0` em `win32-x64`  
 **Total de Arquivos Auditados:** 578  
 
@@ -71,7 +71,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/agent_config_brand.js` | `0d0270ec95395113e8f907df3d362bb457a452cb1c9b50d4a6a7aa39ba36c968` |
 | `js/modules/agent_config_database_mgmt.js` | `c6e79cbd436bd09adf4c49a3cde1364830cddca47c2be6488f0dc4d3ba82c22d` |
 | `js/modules/agent_config_modal.js` | `3f67607c6652084b4be47d914b6aeb53df980f0aebc7ede75407a52679977eb2` |
-| `js/modules/agent_config_tabs.js` | `2d3e6be7c3bb14ff1cf6067138ea2084cb62c82835fc5b95c23ab7973bf5dbef` |
+| `js/modules/agent_config_tabs.js` | `10e1986d5b369b1802d3c069d40a20f71b1da6571e92b096e15a0ee9c45803fd` |
 | `js/modules/agent_config_voice_tts.js` | `f05834882d7fa73e50b660a0618c1dde6957e8c90c0f1e4dbc67c38daa0dbd61` |
 | `js/modules/analista_actions.js` | `710089526ac31658c5447fc281ebe5f37df2b3783e952577c4b3f28a05d24390` |
 | `js/modules/analista_bi_produtividade.js` | `3d3355ffe263facde1088dc1671bb7cf2dd2936eaa411f08463e9a4543dbf1db` |
@@ -142,12 +142,12 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/financeiro_dre_rentabilidade_ui.js` | `06941f2d2696887f1dc4c139c54dc005f8355824220bb088da0247eea6dc1301` |
 | `js/modules/financeiro_estorno.js` | `eb7b1f1317e386c79f4773b07eb4aedd8f9d525d029e55401f658e052a69d647` |
 | `js/modules/financeiro_graficos.js` | `d4b8cf118cbf0e66123ac26a99d0e8af4c0ed878cfa1ddf4c6328f10d889fd66` |
-| `js/modules/financeiro_pix_hub.js` | `f6e5b6090a70d31de1a2aedd5e27e5b81c5cedcd0ccdfbf1a103c732af86a2e8` |
+| `js/modules/financeiro_pix_hub.js` | `6f84da8f5d58b54242ed5b9027dbb80113835767251c62b476bab0deeec11a12` |
 | `js/modules/financeiro_titulos.js` | `50a56703dd7c54272408d1e52e3ca9099562328b12dcc194f08499f72bdf2edd` |
 | `js/modules/fiscal_b2b_actions.js` | `fce9cf41b22ad3506f912b1deafcdc3b9d24b7d782b3030b176a12ada766b679` |
 | `js/modules/fiscal_b2b_ui.js` | `031cecdb30d5214141490aeb9017849333a34633bfb82174f4c7cd3b9d17a58d` |
 | `js/modules/fiscal_xml_distribuicao_ui.js` | `114e707fcf71c1a96ec8ccb672cced04d12091a540e71c0392cb5e6d418b7db9` |
-| `js/modules/integrations.js` | `c9d699c7e9eed39ce05c6ce2da33cf2ac49f75c06765a0c1cf49f1a6c1b5efe6` |
+| `js/modules/integrations.js` | `4ad9ca1ea56951cc4e9c45604ed05b91a913be1fd737fc998a9fe6288466912f` |
 | `js/modules/migracao_importador_ui.js` | `148af21a890a3706cd94bd6bd265a5afd2204d39298ac227d0808dd49ec29e61` |
 | `js/modules/migracao_normalizador.js` | `50e951cf444d1ab67570d1904ea715c8c6b182aaec38a72a7aa642429cbabb0a` |
 | `js/modules/migracao_parser_csv.js` | `ee59802e31fd891f88d49fce92ce7ea1732eaeac39a7fbe2bb0994e66eb96f40` |
@@ -180,7 +180,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/patio_terminal_box_actions.js` | `209ddbaef77951a1180894bcadb957603f959a28e254743faaf32e64329b6167` |
 | `js/modules/patio_terminal_box_ui.js` | `1b0c95f8776237e94820718fa2bef4c24994f66d62e49f7c807856c41d5ebd9d` |
 | `js/modules/patio_triagem_vistoria.js` | `1b4fa952da8e15858f61bee46ff54052cb2e391c4f3877407ea9dbe445b700e8` |
-| `js/modules/relatorios_conteudo_views.js` | `2a6df3b68bb424244150581526581e9f9003e32387d323399134a24156c51c9d` |
+| `js/modules/relatorios_conteudo_views.js` | `7a961611ddb81ac87cafea0952798a444b18e391ef2f6b595421a944f9e75b02` |
 | `js/modules/relatorios_patio_views.js` | `a1c099c77aa40d40f0595379913cbb466c8bac5fa638a4199cf22a870b10b7ac` |
 | `js/modules/state_seed_cadastros.js` | `1761d9d62e4899bad1eeef9d1204e4aad84a841488f29327d1c2d12b9d4ba662` |
 | `js/modules/state_seed_data.js` | `a4488a8634070ff69098e873c2a2d5c94380f1144fae379aec3592cbe2eb6c03` |
@@ -197,7 +197,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/voz_recording_nlu.js` | `ba8161b07379e47cfd4a97166a9ef9bf76863cc78574197887f8b7887a9b07be` |
 | `js/modules/whatsapp_agente_autonomo_actions.js` | `5c9deb299dbfd7e2c4c6b042a9db346cb6e1b7e41b5e447d26b334a580a44d57` |
 | `js/modules/whatsapp_agente_autonomo_ui.js` | `bf6370b21a8e3003552cdf4c600a8ccf55e385efd54835a8700aef98a68b893f` |
-| `js/modules/whatsapp_cobranca_campanhas.js` | `3ab0b846bbe2d873b30c89ff601bbe79b69fd726e048fb043a460884c02c8e8a` |
+| `js/modules/whatsapp_cobranca_campanhas.js` | `8646df8a7b08ae9e01771ccb9fdc13a38cddf0beba40ba383eb72790195f67db` |
 | `js/modules/whatsapp_cobranca_gateway_actions.js` | `3b902d011c5fd40470bc3e15e914b2399eb1e3ce18cbdf7d528dce61a1341be2` |
 | `js/modules/whatsapp_cobranca_gateway_ui.js` | `65e4d152f122f91a8c81068f562d705fabecdb46c3cffb3bd4ca0bdfa6c7f845` |
 | `js/modules/whatsapp_compras_cotacoes_actions.js` | `590c5b9a20d7d4a708fd5f5a40a38356b1d8c9bc00c3991606699ddd0adf7158` |

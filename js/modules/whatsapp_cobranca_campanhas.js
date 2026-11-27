@@ -12,7 +12,7 @@ function blocoCobranca() {
       <div style="font-weight:700;font-size:15px">Fila de Mensagens Automáticas de Cobrança (${fila.length})</div>
       <div class="mini">Títulos em vencimento ou atraso mapeados pelas etapas da régua</div>
     </div>
-    ${fila.length ? `<button class="btn btn-primario" onclick="torrar('Disparo em massa iniciado (simulação).', 'sucesso')" style="font-weight:600">${(typeof ico === 'function' ? ico('zap', 14) : '⚡')} Disparar para Todos</button>` : ''}
+    ${fila.length ? `<button type="button" class="btn btn-primario" onclick="dispararCobrancaEmMassa()" style="font-weight:600">${(typeof ico === 'function' ? ico('zap', 14) : '⚡')} Disparar para Todos</button>` : ''}
   </div>
 
   <div class="card">
@@ -221,7 +221,27 @@ function blocoHistoricoZap() {
   </div>`;
 }
 
-const exportsZapCobranca = { blocoCobranca, blocoCampanhas, blocoRegua, blocoHistoricoZap };
+function dispararCobrancaEmMassa() {
+  const hojeIso = typeof hoje === 'function' ? hoje() : new Date().toISOString().slice(0, 10);
+  const fila = ((typeof S !== 'undefined' && S && S.contas) || []).filter(c => c.tipo === 'receber' && !c.pago && c.venc && c.venc < hojeIso);
+  const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: 'Disparo de Cobrança em Massa (WhatsApp)',
+      status: diag.whatsappApi ? 'info' : 'pendente',
+      mensagem: diag.whatsappApi
+        ? `Fila pronta com ${fila.length} cobrança(s) vencida(s). Utilize o envio individual assistido ou confirme a sessão ativa no gateway.`
+        : `O disparo automático para ${fila.length} cliente(s) requer sessão WhatsApp ou token de API conectado.`,
+      requisitos: [
+        { label: 'Fila de Títulos Vencidos', ok: fila.length > 0, detalhe: `${fila.length} título(s) em atraso` },
+        { label: 'Gateway WhatsApp Conectado', ok: Boolean(diag.whatsappApi), detalhe: diag.whatsappApi ? 'Sessão/API configurada' : 'Conecte na aba Gateway WhatsApp' }
+      ]
+    });
+  }
+  if (typeof torrar === 'function') torrar(`${fila.length} cobrança(s) verificada(s) na fila.`, 'neutro');
+}
+
+const exportsZapCobranca = { blocoCobranca, blocoCampanhas, blocoRegua, blocoHistoricoZap, dispararCobrancaEmMassa };
 if (typeof window !== 'undefined') Object.assign(window, exportsZapCobranca);
 if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsZapCobranca);
 

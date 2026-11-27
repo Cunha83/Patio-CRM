@@ -307,9 +307,9 @@ function renderConteudoRelatorio(id) {
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <!-- Navegador de Período -->
           <div class="period-navigator" style="margin:0">
-            <button class="period-nav-btn" onclick="torrar('Mês anterior carregado','neutro')">‹</button>
-            <span class="period-nav-label">Outubro 2026</span>
-            <button class="period-nav-btn" onclick="torrar('Próximo mês carregado','neutro')">›</button>
+            <button type="button" class="period-nav-btn" onclick="if(typeof alterarMesUi==='function')alterarMesUi('relatorios',-1)">‹</button>
+            <span class="period-nav-label" onclick="if(typeof resetarMesUi==='function')resetarMesUi('relatorios')" title="Voltar ao mês atual" style="cursor:pointer">${typeof obterRotuloMesUi === 'function' ? obterRotuloMesUi('relatorios') : hoje().slice(0, 7)}</span>
+            <button type="button" class="period-nav-btn" onclick="if(typeof alterarMesUi==='function')alterarMesUi('relatorios',1)">›</button>
           </div>
 
           <!-- Botões de Ação do Relatório -->

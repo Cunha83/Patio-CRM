@@ -64,7 +64,7 @@ function blocoHubRecebimentos() {
               <td>${hoje()} 10:14</td>
               <td style="text-align:right;font-weight:700;color:#0f172a" class="mono">${brl(4850.00)}</td>
               <td style="text-align:center"><span class="badge-vivid badge-sucesso">Recebido</span></td>
-              <td style="text-align:center"><button class="btn btn-neutro" onclick="torrar('Comprovante bancário autenticado pela CIP.','sucesso')" style="padding:4px 8px;font-size:11px">Comprovante</button></td>
+              <td style="text-align:center"><button type="button" class="btn btn-neutro" onclick="executarAcaoHubRecebimentos('comprovante')" style="padding:4px 8px;font-size:11px">Comprovante</button></td>
             </tr>
             <tr>
               <td class="mono"><b>#PIX-9822</b></td>
@@ -160,7 +160,7 @@ function blocoHubRecebimentos() {
           <li>Liquidação automática em D+1 na sua conta bancária</li>
           <li>Segunda via automática enviada por WhatsApp</li>
         </ul>
-        <button class="btn btn-primario" onclick="torrar('Módulo Boleto Fácil ativado para a oficina!','sucesso')" style="width:100%;font-weight:700">Ativar Emissão Rápida</button>
+        <button type="button" class="btn btn-primario" onclick="executarAcaoHubRecebimentos('boleto_facil')" style="width:100%;font-weight:700">Ativar Emissão Rápida</button>
       </div>
 
       <!-- Modalidade 2: Boleto do Banco Tradicional -->
@@ -169,8 +169,8 @@ function blocoHubRecebimentos() {
         <h3 style="margin:0 0 8px 0;font-size:17px;font-weight:700;color:#0f172a">Boleto do Banco (CNAB 240/400)</h3>
         <p style="font-size:13px;color:#64748b;line-height:1.5;margin:0 0 14px 0">Utilize o convênio direto de cobrança da sua conta corrente bancária (Itaú, Bradesco, Santander, Sicoob, Banco do Brasil) com envio e leitura de arquivos de remessa e retorno.</p>
         <div style="display:flex;gap:8px">
-          <button class="btn btn-secundario" onclick="torrar('Gerando arquivo de remessa CNAB do dia...','neutro')" style="flex:1;font-size:12px">Gerar Remessa CNAB</button>
-          <button class="btn btn-neutro" onclick="torrar('Faça o upload do arquivo .RET do seu banco para conciliação.','neutro')" style="flex:1;font-size:12px">Ler Retorno</button>
+          <button type="button" class="btn btn-secundario" onclick="executarAcaoHubRecebimentos('cnab_remessa')" style="flex:1;font-size:12px">Gerar Remessa CNAB</button>
+          <button type="button" class="btn btn-neutro" onclick="executarAcaoHubRecebimentos('cnab_retorno')" style="flex:1;font-size:12px">Ler Retorno</button>
         </div>
       </div>
     </div>
@@ -183,12 +183,12 @@ function blocoHubRecebimentos() {
         <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0">
           <div style="font-weight:700;font-size:13.5px;color:#0f172a">Link de Pagamento Online</div>
           <div style="font-size:12px;color:#64748b;margin:4px 0 10px 0">Seguro, com antifraude e aprovação em tempo real</div>
-          <button class="btn btn-primario" onclick="torrar('Link de pagamento gerado e copiado!','sucesso')" style="font-size:12px">Gerar Link de Venda</button>
+          <button type="button" class="btn btn-primario" onclick="executarAcaoHubRecebimentos('link_pgto')" style="font-size:12px">Gerar Link de Venda</button>
         </div>
         <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0">
           <div style="font-weight:700;font-size:13.5px;color:#0f172a">Maquininhas TEF / Balcão</div>
           <div style="font-size:12px;color:#64748b;margin:4px 0 10px 0">Integração direta com o caixa do Pátio Diesel</div>
-          <button class="btn btn-secundario" onclick="torrar('Terminal TEF conectado via rede local.','sucesso')" style="font-size:12px">Testar Terminal</button>
+          <button type="button" class="btn btn-secundario" onclick="executarAcaoHubRecebimentos('tef')" style="font-size:12px">Testar Terminal</button>
         </div>
       </div>
     </div>
@@ -292,26 +292,50 @@ function salvarConfiguracaoPix() {
   if (typeof torrar === 'function') torrar('Configurações de Pix, Juros e Multa salvas com sucesso!', 'sucesso');
 }
 
+const MAPA_HUB_RECEB = {
+  comprovante: ['Comprovante de Liquidação Pix', 'A consulta de autenticação SPI/BACEN exige webhook bancário ativo na conta recebedora.'],
+  boleto_facil: ['Emissão Rápida de Boletos', 'Para registrar boletos híbridos com QR Code, configure o token da API bancária em Cadastros > APIs.'],
+  cnab_remessa: ['Remessa Bancária CNAB 240/400', 'A geração de remessa exige convênio bancário, carteira e agência/conta cadastrados.'],
+  cnab_retorno: ['Conciliação de Retorno (.RET)', 'Para processar baixas de arquivo .RET, configure o convênio CNAB ou utilize a aba Conciliação Bancária.'],
+  link_pgto: ['Link de Pagamento Cartão', 'A geração de link externo exige credencial de adquirente (Stone, Rede, Cielo ou Asaas) configurada.'],
+  tef: ['Diagnóstico de Terminal TEF / PinPad', 'Nenhum agente TEF local respondeu nesta estação. Configure o IP/porta do PinPad nas integrações.']
+};
+function executarAcaoHubRecebimentos(acao) {
+  const info = MAPA_HUB_RECEB[acao] || ['Hub de Recebimentos', 'Verifique as credenciais bancárias do módulo.'];
+  const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: info[0], status: diag.bancoPix ? 'alerta' : 'pendente', mensagem: info[1],
+      requisitos: [
+        { label: 'CNPJ do Favorecido', ok: Boolean(diag.cnpjValido), detalhe: diag.cnpj || 'Configure em Parâmetros da Oficina' },
+        { label: 'Chave Pix / Conta Recebedora', ok: Boolean(diag.bancoPix), detalhe: diag.bancoPix ? 'Chave cadastrada localmente' : 'Cadastre uma chave Pix no Hub' },
+        { label: 'Credencial Gateway / CNAB / TEF', ok: false, detalhe: 'Homologação bancária pendente em Cadastros > APIs' }
+      ],
+      acoes: [{ label: 'Configurar APIs e Bancos', onclick: "irParaConfiguracaoModulo('api')", estilo: 'btn-primario' }]
+    });
+  }
+  if (typeof torrar === 'function') torrar(info[1], 'aviso');
+}
 function executarReguaCobrancaAgora() {
-  if (typeof torrar === 'function') torrar('Disparando lembretes automatizados de cobrança para WhatsApp...', 'neutro');
-  setTimeout(() => {
-    if (typeof torrar === 'function') torrar('3 notificações de cobrança enviadas com sucesso aos clientes!', 'sucesso');
-  }, 1200);
+  const hojeIso = typeof hoje === 'function' ? hoje() : new Date().toISOString().slice(0, 10);
+  const elegiveis = ((typeof S !== 'undefined' && S && S.contas) || []).filter(c => c.tipo === 'receber' && !c.pago && c.venc && c.venc <= hojeIso);
+  const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: 'Execução da Régua de Cobrança', status: diag.whatsappApi ? 'info' : 'pendente',
+      mensagem: `${elegiveis.length} título(s) vencido(s)/no dia apurado(s). ${diag.whatsappApi ? 'Canal WhatsApp pronto para disparo.' : 'Conecte a API do WhatsApp para envio automático.'}`,
+      requisitos: [
+        { label: 'Títulos Elegíveis em Aberto', ok: elegiveis.length > 0, detalhe: `${elegiveis.length} título(s) localizado(s)` },
+        { label: 'Gateway WhatsApp Conectado', ok: Boolean(diag.whatsappApi), detalhe: diag.whatsappApi ? 'Configurado' : 'Token/sessão WhatsApp pendente' }
+      ],
+      acoes: [{ label: 'Abrir Central WhatsApp', onclick: "irParaConfiguracaoModulo('whatsapp')", estilo: 'btn-primario' }]
+    });
+  }
+  if (typeof torrar === 'function') torrar(`${elegiveis.length} título(s) apurado(s) na régua.`, 'neutro');
 }
-
-if (typeof window !== 'undefined') {
-  window.blocoHubRecebimentos = blocoHubRecebimentos;
-  window.abrirModalGeradorPixRapido = abrirModalGeradorPixRapido;
-  window.confirmarGeracaoPixRapido = confirmarGeracaoPixRapido;
-  window.enviarPixWhatsApp = enviarPixWhatsApp;
-  window.salvarConfiguracaoPix = salvarConfiguracaoPix;
-  window.executarReguaCobrancaAgora = executarReguaCobrancaAgora;
-}
-if (typeof globalThis !== 'undefined') {
-  globalThis.blocoHubRecebimentos = blocoHubRecebimentos;
-  globalThis.abrirModalGeradorPixRapido = abrirModalGeradorPixRapido;
-  globalThis.confirmarGeracaoPixRapido = confirmarGeracaoPixRapido;
-  globalThis.enviarPixWhatsApp = enviarPixWhatsApp;
-  globalThis.salvarConfiguracaoPix = salvarConfiguracaoPix;
-  globalThis.executarReguaCobrancaAgora = executarReguaCobrancaAgora;
-}
+const exportsHubReceb = {
+  blocoHubRecebimentos, abrirModalGeradorPixRapido, confirmarGeracaoPixRapido,
+  enviarPixWhatsApp, salvarConfiguracaoPix, executarReguaCobrancaAgora, executarAcaoHubRecebimentos
+};
+if (typeof window !== 'undefined') Object.assign(window, exportsHubReceb);
+if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsHubReceb);

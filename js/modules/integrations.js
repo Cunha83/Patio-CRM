@@ -137,62 +137,69 @@ async function consultarPlaca(placa) {
   }
 }
 
-function consultarSerasa(doc, prefix) {
-  if (!doc) { torrar('Digite o CNPJ/CPF primeiro'); return; }
-  if (typeof apiThrottle === 'function' && !apiThrottle('serasa')) return;
-  torrar('Conectando à base Serasa Experian...', 'neutro');
-  
-  const tagEl = document.getElementById('tag_serasa');
-  if (tagEl) {
-    tagEl.innerHTML = 'Consultando...';
-    tagEl.style.background = 'var(--aco-200)';
-    tagEl.style.color = 'inherit';
+function consultarSerasa(doc) {
+  const docLimpo = String(doc || '').replace(/\D/g, '');
+  if (docLimpo.length < 11) {
+    if (typeof torrar === 'function') torrar('Digite um CPF ou CNPJ válido primeiro', 'erro');
+    return;
   }
-  
-  setTimeout(() => {
-    const score = Math.floor(Math.random() * (950 - 300) + 300);
-    if (typeof S !== 'undefined' && S.ui && S.ui.rascCad) S.ui.rascCad.scoreSerasa = score;
-    
-    if (tagEl) {
-      if (score > 500) {
-        tagEl.innerHTML = `Score Serasa: ${score} ✔️`;
-        tagEl.style.background = 'var(--verde)';
-        tagEl.style.color = '#fff';
-        torrar('Score alto. Baixo risco de crédito.', 'sucesso');
-      } else {
-        tagEl.innerHTML = `Score Serasa: ${score} ⚠️`;
-        tagEl.style.background = 'var(--tijolo)';
-        tagEl.style.color = '#fff';
-        torrar('Atenção: Score baixo. Risco de inadimplência.', 'erro');
-      }
-    }
-  }, 1000);
-}
+  if (typeof apiThrottle === 'function' && !apiThrottle('serasa')) return;
 
-function consultarSintegra(doc, prefix) {
-  doc = String(doc || '').replace(/\D/g, '');
-  if (doc.length !== 14) { torrar('CNPJ inválido para Sintegra'); return; }
-  if (typeof apiThrottle === 'function' && !apiThrottle('sintegra')) return;
-  
-  torrar('Consultando Sintegra / Receita Estadual...', 'neutro');
-  
-  setTimeout(() => {
-    const ieMock = Math.floor(Math.random() * 900000000) + 100000000;
-    if (typeof S !== 'undefined' && S.ui && S.ui.rascCad) S.ui.rascCad.ie = ieMock.toString();
-    
-    const inputs = document.querySelectorAll('input[data-act="rc"]');
-    inputs.forEach(el => {
-      if (el.dataset.c === 'ie') el.value = ieMock;
+  const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  const tagEl = typeof document !== 'undefined' ? document.getElementById('tag_serasa') : null;
+  if (tagEl && !diag.serasa) {
+    tagEl.innerHTML = 'Score Serasa: API Pendente';
+    tagEl.style.background = 'var(--amb-fundo, #fef3c7)';
+    tagEl.style.color = 'var(--amb-texto, #92400e)';
+  }
+
+  if (diag.serasa && typeof abrirModalConsultaCliente === 'function') {
+    return abrirModalConsultaCliente(docLimpo);
+  }
+
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: 'Consulta de Crédito Serasa Experian',
+      status: 'pendente',
+      mensagem: 'A consulta oficial ao bureau Serasa Experian não foi executada porque as credenciais Client ID / Client Secret não estão configuradas.',
+      requisitos: [
+        { label: 'Documento Consultado', ok: true, detalhe: docLimpo },
+        { label: 'Credencial API Serasa Experian', ok: Boolean(diag.serasa), detalhe: 'Configure Client ID e Client Secret em Cadastros > APIs' }
+      ],
+      acoes: [{ label: 'Configurar Credenciais Serasa', onclick: "irParaConfiguracaoModulo('api')", estilo: 'btn-primario' }]
     });
-    
-    torrar('Inscrição Estadual localizada!', 'sucesso');
-  }, 1000);
+  }
+  if (typeof torrar === 'function') torrar('API Serasa não configurada em Cadastros > APIs.', 'aviso');
 }
 
-if (typeof window !== 'undefined') {
-  window.buscarCep = buscarCep;
-  window.buscarCNPJ = buscarCNPJ;
-  window.consultarPlaca = consultarPlaca;
-  window.consultarSerasa = consultarSerasa;
-  window.consultarSintegra = consultarSintegra;
+function consultarSintegra(doc) {
+  const docLimpo = String(doc || '').replace(/\D/g, '');
+  if (docLimpo.length !== 14) {
+    if (typeof torrar === 'function') torrar('Informe um CNPJ válido (14 dígitos) para consulta Sintegra', 'erro');
+    return;
+  }
+  if (typeof apiThrottle === 'function' && !apiThrottle('sintegra')) return;
+
+  const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  if (typeof abrirTelaRetornoOperacao === 'function') {
+    return abrirTelaRetornoOperacao({
+      titulo: 'Consulta Sintegra / Cadastro Centralizado (CCC)',
+      status: 'pendente',
+      mensagem: 'A consulta automática de Inscrição Estadual exige Certificado Digital A1 ou chave de integrador fiscal estadual configurada.',
+      requisitos: [
+        { label: 'CNPJ Consultado', ok: true, detalhe: docLimpo },
+        { label: 'Certificado Digital A1 (.pfx)', ok: Boolean(diag.certificadoA1), detalhe: diag.certificadoNome || 'Não anexado' },
+        { label: 'Integrador Fiscal / Sintegra', ok: Boolean(diag.provedorFiscal), detalhe: diag.provedorFiscal ? 'Token presente' : 'Pendente em Cadastros > APIs' }
+      ],
+      detalhes: ['Preencha manualmente o campo Inscrição Estadual (ou ISENTO) enquanto o integrador estadual não estiver ativo.'],
+      acoes: [{ label: 'Configurar Integrações Fiscais', onclick: "irParaConfiguracaoModulo('api')", estilo: 'btn-primario' }]
+    });
+  }
+  if (typeof torrar === 'function') torrar('Integrador Sintegra não configurado. Informe a IE manualmente.', 'aviso');
 }
+
+const exportsIntegrations = {
+  buscarCep, buscarCNPJ, consultarPlaca, consultarSerasa, consultarSintegra
+};
+if (typeof window !== 'undefined') Object.assign(window, exportsIntegrations);
+if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsIntegrations);
