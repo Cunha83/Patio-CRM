@@ -17,14 +17,40 @@
   let _filtroPrioridade = 'todas';
   let _buscaTexto = '';
 
+  function calcularRentabilidadeFallback() {
+    const osAtivas = (typeof S !== 'undefined' && Array.isArray(S?.os)) ? S.os.filter(o => o.st !== 'finalizada') : [];
+    const pecasMap = new Map(((typeof S !== 'undefined' && Array.isArray(S?.pecas)) ? S.pecas : []).map(p => [p.id, p]));
+    let faturamentoEstimado = 0;
+    let custoPrevisto = 0;
+    for (const o of osAtivas) {
+      const servs = Array.isArray(o.servicos) ? o.servicos : [];
+      const pecs = Array.isArray(o.pecas) ? o.pecas : [];
+      const recServ = servs.reduce((acc, s) => acc + ((Number(s.qtd) || 1) * (Number(s.valor) || 0)), 0);
+      const recPec = pecs.reduce((acc, p) => acc + ((Number(p.qtd) || 1) * (Number(p.valor) || 0)), 0);
+      const desc = Number(o.desc) || 0;
+      faturamentoEstimado += Math.max(0, recServ + recPec - desc);
+      for (const p of pecs) {
+        const cad = pecasMap.get(p.pecaId || p.id) || {};
+        const unitCost = Number(p.custo ?? cad.custoMedio ?? cad.custo ?? ((Number(p.valor) || 0) * 0.6));
+        custoPrevisto += (Number(p.qtd) || 1) * unitCost;
+      }
+      custoPrevisto += recServ * 0.3;
+    }
+    const lucroBruto = faturamentoEstimado - custoPrevisto;
+    const margemPercentual = faturamentoEstimado > 0 ? (lucroBruto / faturamentoEstimado) * 100 : 0;
+    return { faturamentoEstimado, custoPrevisto, lucroBruto, margemPercentual };
+  }
+
   async function carregarPainelOperacional({ silencioso = false } = {}) {
+    if (typeof window !== 'undefined') window._painelCarregando = true;
     if (!silencioso) {
       _carregando = true;
       _erro = null;
+      if (typeof window !== 'undefined') window._painelErro = null;
       renderDashboardOperacionalSeAtivo();
     }
     if (_abortController) {
-      try { _abortController.abort(); } catch (_) {}
+      try { _abortController.abort(); } catch (_) { /* noop */ }
     }
     _abortController = new AbortController();
     try {
@@ -37,19 +63,28 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      if (data && data.ok) {
-        _painel = data;
+      const payload = (data && (data.success || data.ok)) ? (data.painel || data) : null;
+      if (payload) {
+        if (!payload.rentabilidade) payload.rentabilidade = calcularRentabilidadeFallback();
+        _painel = payload;
         _ultimoSucesso = new Date();
         _erro = null;
-        if (typeof window !== 'undefined') window._painel = _painel;
+        if (typeof window !== 'undefined') {
+          window._painel = _painel;
+          window._painelErro = null;
+        }
+      } else {
+        throw new Error((data && data.error) || 'Resposta inválida do painel operacional');
       }
     } catch (err) {
       if (err.name !== 'AbortError') {
         console.warn('[DashboardOp] Erro ao carregar painel:', err);
         _erro = err.message || 'Falha na conexão com o servidor';
+        if (typeof window !== 'undefined') window._painelErro = _erro;
       }
     } finally {
       _carregando = false;
+      if (typeof window !== 'undefined') window._painelCarregando = false;
       renderDashboardOperacionalSeAtivo();
       agendarProximoPolling();
     }
@@ -58,7 +93,7 @@
   function agendarProximoPolling() {
     clearTimeout(_timerPolling);
     const viewAtiva = (typeof S !== 'undefined' && S?.ui?.view) || '';
-    if (viewAtiva === 'dashboard_operacional' || viewAtiva === 'dashboard') {
+    if (viewAtiva === 'operacao' || viewAtiva === 'dashboard_operacional' || viewAtiva === 'dashboard') {
       _timerPolling = setTimeout(() => {
         carregarPainelOperacional({ silencioso: true });
       }, 15000);
@@ -67,13 +102,31 @@
 
   function renderDashboardOperacionalSeAtivo() {
     const viewAtiva = (typeof S !== 'undefined' && S?.ui?.view) || '';
-    if (viewAtiva === 'dashboard_operacional') {
-      const container = document.getElementById('view-conteudo');
-      if (container) {
+    if (viewAtiva === 'operacao' || viewAtiva === 'dashboard_operacional' || viewAtiva === 'dashboard') {
+      const container = document.getElementById('view-conteudo') || document.getElementById('main-content');
+      if (container && container.id === 'view-conteudo') {
+        const ae = document.activeElement;
+        const tinhaFocoBusca = ae && ae.dataset && ae.dataset.act === 'busca-op';
+        const selStart = (tinhaFocoBusca && typeof ae.selectionStart === 'number') ? ae.selectionStart : null;
+        const selEnd = (tinhaFocoBusca && typeof ae.selectionEnd === 'number') ? ae.selectionEnd : null;
         container.innerHTML = viewDashboardOperacional();
+        if (tinhaFocoBusca && typeof container.querySelector === 'function') {
+          const inp = container.querySelector('[data-act="busca-op"]');
+          if (inp && typeof inp.focus === 'function') {
+            try { inp.focus({ preventScroll: true }); } catch (_) { /* noop */ }
+            if (selStart !== null && typeof inp.setSelectionRange === 'function') {
+              try { inp.setSelectionRange(selStart, selEnd); } catch (_) { /* noop */ }
+            }
+          }
+        }
+      } else if (typeof render === 'function') {
+        render();
+        return;
+      }
+      if (_painel) {
         if (typeof inicializarGraficosOperacionais === 'function') {
           inicializarGraficosOperacionais(_painel);
-        } else if (window.inicializarGraficosOperacionais) {
+        } else if (typeof window !== 'undefined' && window.inicializarGraficosOperacionais) {
           window.inicializarGraficosOperacionais(_painel);
         }
       }
@@ -82,11 +135,12 @@
 
   function ativarModoTvOperacao() {
     if (typeof document === 'undefined') return;
-    document.body.classList.add('fullscreen-patio-mode');
+    document.body.classList.add('fullscreen-patio-mode', 'modo-painel-tv');
     let btn = document.getElementById('btn-sair-tv-flutuante');
     if (!btn) {
       btn = document.createElement('button');
       btn.id = 'btn-sair-tv-flutuante';
+      btn.type = 'button';
       btn.innerHTML = '✕ Sair do Modo TV';
       btn.title = 'Restaurar menu e barra superior';
       btn.onclick = desativarModoTvOperacao;
@@ -96,7 +150,7 @@
 
   function desativarModoTvOperacao() {
     if (typeof document === 'undefined') return;
-    document.body.classList.remove('fullscreen-patio-mode');
+    document.body.classList.remove('fullscreen-patio-mode', 'modo-painel-tv');
     const btn = document.getElementById('btn-sair-tv-flutuante');
     if (btn) btn.remove();
   }
@@ -229,6 +283,11 @@
         if (typeof abrirFolha === 'function' && typeof folhaOS === 'function') {
           abrirFolha(folhaOS);
         }
+      }
+    } else if (act === 'ver-rentabilidade-detalhe') {
+      if (typeof S !== 'undefined' && S.ui) {
+        S.ui.abaFin = 'dre';
+        if (typeof navegarPara === 'function') navegarPara('financeiro');
       }
     } else if (act === 'detalhe-item-op') {
       const osId = btn.dataset.os;

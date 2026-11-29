@@ -30,46 +30,43 @@ function radarGargalosPatioHtml() {
   const osProntasRetidas = osLista.filter(o => (o.etapaPatio === 'pronto_retirada' || o.st === 'finalizada') && o.statusLiberacaoPatio === 'retido_pendente');
 
   return `
-  <div class="card card-p" style="margin-bottom:14px;background:#f8fafc;border:1px solid var(--aco-200)">
-    <div class="entre" style="border-bottom:1px solid var(--aco-150);padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-      <div style="display:flex;align-items:center;gap:6px">
-        <span style="font-size:16px">🚦</span>
-        <span style="font-weight:700;font-size:14px;color:var(--aco-900)">Radar Operacional de Boxes & Gargalos de Pátio</span>
+  <div class="card card-p" style="margin-bottom:14px;background:var(--bg-subtle);border:1px solid var(--borda-suave);padding:12px 16px">
+    <div class="entre" style="flex-wrap:wrap;gap:8px${(osGargalos.length > 0 || osProntasRetidas.length > 0) ? ';border-bottom:1px solid var(--borda-suave);padding-bottom:8px;margin-bottom:10px' : ''}">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-weight:700;font-size:13.5px;color:var(--aco-900)">Radar Operacional de Boxes & Gargalos de Pátio</span>
+        ${(osGargalos.length === 0 && osProntasRetidas.length === 0) ? `<span class="mini" style="color:var(--verde-texto);font-weight:600">· Fluxo equilibrado</span>` : ''}
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <span class="selo" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;font-weight:700">Total: ${totalBoxes} boxes</span>
-        <span class="selo" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-weight:700">🟢 ${livres} Livre(s)</span>
-        <span class="selo" style="background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700">⚙️ ${ocupadosExec} Em Execução</span>
-        <span class="selo" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;font-weight:700">⏸️ ${bloqueadosPeca} Bloqueado(s) Peça</span>
+        <button type="button" class="selo selo-neutro" data-act="filtro-patio" data-filtro="todos" title="Exibir todas as OS">Total: ${totalBoxes} boxes</button>
+        <span class="selo selo-bom">${livres} Livre(s)</span>
+        <button type="button" class="selo selo-info" data-act="filtro-patio" data-filtro="executando" title="Filtrar veículos em execução">${ocupadosExec} Em Execução</button>
+        <button type="button" class="selo ${bloqueadosPeca > 0 ? 'selo-perigo' : 'selo-neutro'}" data-act="filtro-patio" data-filtro="peca" title="Filtrar veículos parados por peça">${bloqueadosPeca} Bloqueado(s) Peça</button>
       </div>
     </div>
     ${(osGargalos.length > 0 || osProntasRetidas.length > 0) ? `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:10px">
+      <div class="grid-2" style="gap:10px">
         ${osGargalos.length > 0 ? `
-          <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:6px;padding:8px 12px">
-            <div style="font-weight:700;font-size:12px;color:#9f1239;margin-bottom:4px">⚠️ Gargalos de Peça (${osGargalos.length})</div>
-            <div class="mini" style="color:#881337">
-              ${osGargalos.slice(0, 3).map(o => `OS #${o.num || o.id} (${safeEsc(o.motivoPausa || 'Aguardando Peças')})`).join(' · ')}
-              ${osGargalos.length > 3 ? ` e mais ${osGargalos.length - 3}...` : ''}
+          <div style="background:var(--tijolo-fraco);border:1px solid var(--tijolo-borda);border-radius:var(--raio-sm);padding:8px 12px">
+            <div class="entre" style="margin-bottom:4px">
+              <span style="font-weight:700;font-size:12px;color:var(--tijolo-texto)">Gargalos de Peça (${osGargalos.length})</span>
+              <button type="button" class="btn-link" data-act="filtro-patio" data-filtro="peca" style="font-size:11.5px;color:var(--tijolo-texto)">Filtrar gargalos</button>
             </div>
-          </div>
-        ` : ''}
+            <div class="mini" style="color:var(--tijolo-texto);display:flex;gap:6px;flex-wrap:wrap">
+              ${osGargalos.slice(0, 3).map(o => `<button type="button" class="btn-link" data-act="abrir-os" data-id="${safeEsc(o.id)}" style="color:var(--tijolo-texto);font-size:11.5px;padding:0">OS #${safeEsc(o.num || o.id)} (${safeEsc(o.motivoPausa || 'Aguardando Peças')})</button>`).join(' · ')}
+              ${osGargalos.length > 3 ? `<span>e mais ${osGargalos.length - 3}...</span>` : ''}
+            </div>
+          </div>` : ''}
         ${osProntasRetidas.length > 0 ? `
-          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 12px">
-            <div style="font-weight:700;font-size:12px;color:#92400e;margin-bottom:4px">🟡 Mecânica Pronta / Retida no Financeiro (${osProntasRetidas.length})</div>
-            <div class="mini" style="color:#78350f">
-              ${osProntasRetidas.slice(0, 3).map(o => `OS #${o.num || o.id}`).join(' · ')}
-              ${osProntasRetidas.length > 3 ? ` e mais ${osProntasRetidas.length - 3}...` : ''}
+          <div style="background:var(--sinal-fraco);border:1px solid var(--sinal-borda);border-radius:var(--raio-sm);padding:8px 12px">
+            <div style="font-weight:700;font-size:12px;color:var(--sinal-texto);margin-bottom:4px">Mecânica Pronta / Retida no Financeiro (${osProntasRetidas.length})</div>
+            <div class="mini" style="color:var(--sinal-texto);display:flex;gap:6px;flex-wrap:wrap">
+              ${osProntasRetidas.slice(0, 3).map(o => `<button type="button" class="btn-link" data-act="abrir-os" data-id="${safeEsc(o.id)}" style="color:var(--sinal-texto);font-size:11.5px;padding:0">OS #${safeEsc(o.num || o.id)}</button>`).join(' · ')}
+              ${osProntasRetidas.length > 3 ? `<span>e mais ${osProntasRetidas.length - 3}...</span>` : ''}
             </div>
-          </div>
-        ` : ''}
-      </div>
-    ` : `
-      <div class="mini" style="color:var(--aco-600)">✅ Fluxo operacional equilibrado: nenhum gargalo crítico detectado nos boxes ativos.</div>
-    `}
+          </div>` : ''}
+      </div>` : ''}
   </div>`;
 }
 
 if (typeof window !== 'undefined') window.radarGargalosPatioHtml = radarGargalosPatioHtml;
 if (typeof globalThis !== 'undefined') globalThis.radarGargalosPatioHtml = radarGargalosPatioHtml;
-

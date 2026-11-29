@@ -40,12 +40,23 @@
   --brand-primary: #2563eb;
   --brand-primary-hover: #1d4ed8;
   --brand-primary-light: #eff6ff;
+  --brand-on-primary: #ffffff;
   --brand-accent: #f59e0b;
 
-  /* Retrocompatibilidade Camaleão */
+  /* Retrocompatibilidade Camaleão & Aliases de Módulos */
   --petroleo: var(--brand-primary);
   --petroleo-hover: var(--brand-primary-hover);
   --petroleo-fraco: var(--brand-primary-light);
+  --primario: var(--brand-primary);
+  --aco-50: var(--aco-050);
+  --ouro: var(--sinal);
+  --laranja: var(--sinal-hover);
+  --alerta: var(--sinal);
+  --amarelo: var(--sinal);
+  --amarelo-700: var(--sinal-texto);
+  --verde-700: var(--verde-texto);
+  --azul-600: var(--azul-hover);
+  --sombra-p: var(--sombra-xs);
 
   /* Semântica Industrial com Pares Acessíveis (texto >= 4.5:1) */
   --verde: #10b981;

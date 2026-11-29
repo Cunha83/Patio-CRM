@@ -49,8 +49,8 @@ function folhaOS() {
       </label>
       <button class="btn btn-secundario" data-act="imprimir-os" title="Imprimir Ordem de Serviço">${ico('imprimir', 14)} Imprimir</button>
       <button class="btn btn-secundario" data-act="copiar-orc" title="Copiar orçamento para WhatsApp">${ico('copiar', 14)} WhatsApp</button>
-      <button class="btn btn-perigo" data-act="excluir-os" title="Excluir OS">${ico('lixo', 14)}</button>
-      <button class="btn-fechar" data-act="fechar">${ico('x', 18)}</button>
+      <button type="button" class="btn btn-perigo" data-act="excluir-os" aria-label="Excluir OS" title="Excluir OS">${ico('lixo', 14)}</button>
+      <button type="button" class="btn-fechar" data-act="fechar" aria-label="Fechar Ordem de Serviço">${ico('x', 18)}</button>
     </div>
   </div>`;
 
@@ -102,8 +102,8 @@ function folhaOS() {
         <div style="font-size:18px;font-weight:700;color:var(--aco-900)">Total: ${brl(total)}</div>
       </div>
       <div style="display:flex;align-items:center;gap:6px">
-        <label class="mini" style="font-weight:600">Desconto (R$):</label>
-        <input type="number" class="campo-texto" style="width:90px;height:30px;font-size:13px" value="${o.desc || 0}" data-act="campo-os" data-c="desc" min="0" step="10">
+        <label for="os-desconto-input" class="mini" style="font-weight:600">Desconto (R$):</label>
+        <input type="number" id="os-desconto-input" class="campo-texto" style="width:90px;height:30px;font-size:13px" value="${o.desc || 0}" data-act="campo-os" data-c="desc" min="0" step="10">
       </div>
       ` : `
       <div>
@@ -113,8 +113,8 @@ function folhaOS() {
       `}
     </div>
 
-    <div style="display:flex;gap:8px;align-items:center">
-      <select class="campo-select" data-act="mudar-status-os" style="height:34px;font-size:13px;border-radius:8px;font-weight:600">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <select class="campo-select" aria-label="Situação da Ordem de Serviço" data-act="mudar-status-os" style="height:34px;font-size:13px;border-radius:6px;font-weight:600">
         <option value="fila" ${o.st === 'fila' ? 'selected' : ''}>Na Fila</option>
         <option value="executando" ${o.st === 'executando' ? 'selected' : ''}>Em Execução</option>
         <option value="peca" ${o.st === 'peca' ? 'selected' : ''}>Parado p/ Peça</option>
@@ -209,7 +209,7 @@ function abaItens(o, tipo) {
             </td>
             ${!isMec ? `
             <td style="text-align:right">
-              <input type="number" class="campo-texto" style="width:95px;text-align:right;height:28px;font-size:13px" value="${item.valor}" data-act="val-item" data-t="${tipo}" data-i="${item.id}" step="0.50">
+              <input type="number" class="campo-texto" aria-label="Valor unitário de ${esc(item.nome)}" style="width:95px;text-align:right;height:28px;font-size:13px" value="${item.valor}" data-act="val-item" data-t="${tipo}" data-i="${item.id}" step="0.50">
             </td>
             <td style="text-align:right;font-weight:600" class="num">
               ${brl(item.qtd * item.valor)}
@@ -282,7 +282,7 @@ function painelPicker(o, tipo) {
 
 function abaFicha(o, v, c, b) {
   return `
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+  <div class="grid-2" style="gap:14px">
     <div class="card card-p">
       <div style="font-weight:600;font-size:13px;margin-bottom:10px;color:var(--aco-600)">Dados do Veículo & Cliente</div>
       <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
@@ -291,13 +291,13 @@ function abaFicha(o, v, c, b) {
         <div><b>Cliente:</b> ${esc(c.nome)}</div>
         <div><b>Telefone:</b> ${esc(c.fone || '—')}</div>
         <div style="margin-top:2px">
-          <label class="mini" style="font-weight:600;display:block;margin-bottom:3px">Box Alocado / Pátio:</label>
-          <select class="campo-select" data-act="mudar-box-os" style="width:100%;height:32px;font-size:12.5px;font-weight:600">
+          <label for="os-box-select" class="mini" style="font-weight:600;display:block;margin-bottom:3px">Box Alocado / Pátio:</label>
+          <select id="os-box-select" class="campo-select" data-act="mudar-box-os" style="width:100%;height:34px;font-size:12.5px;font-weight:600">
             <option value="" ${!o.box ? 'selected' : ''}>🟡 Pátio / Fila de Espera (Sem Box)</option>
             ${(S.boxes || []).map(bx => {
               const ocup = (S.os || []).find(other => other.id !== o.id && other.box === bx.id && other.st !== 'finalizada');
               const isAtual = o.box === bx.id;
-              return `<option value="${bx.id}" ${isAtual ? 'selected' : ''} ${ocup && !isAtual ? 'style="color:var(--tijolo)"' : ''}>
+              return `<option value="${bx.id}" ${isAtual ? 'selected' : ''}>
                 ${ocup && !isAtual ? '🔴' : '🟢'} ${esc(bx.nome)} ${isAtual ? '(Box Atual)' : (ocup ? `(Ocupado - OS #${ocup.num})` : '(Disponível)')}
               </option>`;
             }).join('')}
@@ -310,23 +310,23 @@ function abaFicha(o, v, c, b) {
       <div style="font-weight:600;font-size:13px;margin-bottom:10px;color:var(--aco-600)">Prazos & Quilometragem</div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
         <div>
-          <label class="mini" style="font-weight:600;display:block">KM Atual do Veículo:</label>
-          <input type="number" class="campo-texto" value="${o.km || 0}" data-act="campo-os" data-c="km" style="width:100%;height:32px">
+          <label for="os-km-input" class="mini" style="font-weight:600;display:block">KM Atual do Veículo:</label>
+          <input type="number" id="os-km-input" class="campo-texto" value="${o.km || 0}" data-act="campo-os" data-c="km" style="width:100%;height:34px">
         </div>
         <div>
-          <label class="mini" style="font-weight:600;display:block">Previsão de Conclusão / Entrega:</label>
-          <input type="date" class="campo-texto" value="${o.prev || hoje()}" data-act="campo-os" data-c="prev" style="width:100%;height:32px">
+          <label for="os-prev-input" class="mini" style="font-weight:600;display:block">Previsão de Conclusão / Entrega:</label>
+          <input type="date" id="os-prev-input" class="campo-texto" value="${o.prev || hoje()}" data-act="campo-os" data-c="prev" style="width:100%;height:34px">
         </div>
       </div>
     </div>
   </div>
 
   <div class="card card-p" style="margin-top:14px">
-    <div style="font-weight:600;font-size:13px;margin-bottom:8px;color:var(--aco-600)">Queixa do Motorista / Diagnóstico de Entrada</div>
-    <textarea class="campo-texto" data-act="campo-os" data-c="queixa" rows="2" style="width:100%;resize:vertical">${esc(o.queixa || '')}</textarea>
+    <label for="os-queixa-txt" style="display:block;font-weight:600;font-size:13px;margin-bottom:8px;color:var(--aco-600)">Queixa do Motorista / Diagnóstico de Entrada</label>
+    <textarea id="os-queixa-txt" class="campo-texto" data-act="campo-os" data-c="queixa" rows="2" style="width:100%;resize:vertical">${esc(o.queixa || '')}</textarea>
 
-    <div style="font-weight:600;font-size:13px;margin-top:12px;margin-bottom:8px;color:var(--aco-600)">Observações Técnicas / Laudo</div>
-    <textarea class="campo-texto" data-act="campo-os" data-c="obs" rows="2" style="width:100%;resize:vertical">${esc(o.obs || '')}</textarea>
+    <label for="os-obs-txt" style="display:block;font-weight:600;font-size:13px;margin-top:12px;margin-bottom:8px;color:var(--aco-600)">Observações Técnicas / Laudo</label>
+    <textarea id="os-obs-txt" class="campo-texto" data-act="campo-os" data-c="obs" rows="2" style="width:100%;resize:vertical">${esc(o.obs || '')}</textarea>
   </div>`;
 }
 

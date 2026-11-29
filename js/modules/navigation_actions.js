@@ -100,7 +100,7 @@ if (typeof document !== 'undefined') {
 // Modal / Toast de Tutoriais do Módulo
 function abrirTutorialModulo(view) {
   const dicas = {
-    patio: 'Dica do Pátio: Arraste os veículos entre as colunas para atualizar a situação do box. Clique sobre o veículo para editar serviços e peças.',
+    patio: 'Dica do Pátio: Alterne entre Quadro Agrupado e Boxes Físicos, filtre placas instantaneamente e clique no veículo para abrir a OS, requisitar peças ou validar o checklist técnico.',
     vendas: 'Dica de Vendas: Utilize as abas de Vendas e Devoluções para separar faturamento e devoluções de balcão. O botão WhatsApp envia o link direto ao cliente.',
     compras: 'Dica de Compras: Arraste um arquivo XML da SEFAZ para importar o cabeçalho, duplicatas e dar entrada automática no estoque.',
     estoque: 'Dica de Almoxarifado: Controle estoque mínimo de molas e peças críticas. Itens com estoque zerado são sinalizados em vermelho.',

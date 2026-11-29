@@ -478,7 +478,7 @@ test('7. Voice Engine: Pré-OS automática sem histórico vs Alerta com token de
         vei: 'v_ford_cargo',
         cli: 'c_transp',
         st: 'finalizada',
-        abertura: '2026-08-20',
+        abertura: new Date(Date.now() - 15 * 86400000).toISOString().slice(0, 10),
         km: 150000,
         queixa: 'Revisão de pastilhas e discos de freio',
         servicos: [{ id: 's1', nome: 'Troca de pastilhas de freio dianteiras' }]

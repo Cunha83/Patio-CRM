@@ -60,10 +60,44 @@
 
 .monday-modal-sidebar {
   width: 220px;
-  background: #fafbfc;
+  background: var(--bg-subtle);
   border-right: 1px solid var(--monday-border);
   padding: 16px 10px;
   overflow-y: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .monday-modal-backdrop {
+    padding: 10px;
+  }
+  .monday-modal-container {
+    max-height: 92vh;
+  }
+  .monday-modal-content {
+    flex-direction: column;
+  }
+  .monday-modal-sidebar {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--monday-border);
+    padding: 8px 10px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .monday-cat-btn {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+  .monday-featured-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
 }
 
 .monday-cat-btn {

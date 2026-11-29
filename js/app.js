@@ -25,7 +25,7 @@ function render() {
   const v = (S && S.ui && S.ui.view) || 'patio';
   let conteudo = '';
 
-  if (v === 'operacao') conteudo = typeof viewDashboardOperacional === 'function' ? viewDashboardOperacional() : '<div class="card card-p">Carregando painel operacional...</div>';
+  if (v === 'operacao') conteudo = typeof viewDashboardOperacional === 'function' ? `<div id="view-conteudo">${viewDashboardOperacional()}</div>` : '<div class="card card-p">Carregando painel operacional...</div>';
   else if (v === 'patio') conteudo = typeof viewPatio === 'function' ? viewPatio() : '';
   else if (v === 'painel') conteudo = typeof viewPainelInicial === 'function' ? viewPainelInicial() : '';
   else if (v === 'estoque') conteudo = typeof viewEstoque === 'function' ? viewEstoque() : '';
@@ -41,14 +41,40 @@ function render() {
   if (typeof document !== 'undefined') {
     const appEl = document.getElementById('app');
     if (appEl) {
+      let focoSel = null;
+      let selStart = null;
+      let selEnd = null;
+      const ae = document.activeElement;
+      if (ae && typeof appEl.contains === 'function' && appEl.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
+        if (ae.id) focoSel = '#' + ae.id;
+        else if (ae.dataset && ae.dataset.act) focoSel = `[data-act="${ae.dataset.act}"]`;
+        else if (ae.classList && ae.classList.contains('monday-search-input')) focoSel = '.monday-search-input';
+        if (typeof ae.selectionStart === 'number') {
+          selStart = ae.selectionStart;
+          selEnd = ae.selectionEnd;
+        }
+      }
       const topo = typeof renderTopo === 'function' ? renderTopo() : '';
       const banner = typeof renderOnboardingBanner === 'function' ? renderOnboardingBanner() : '';
-      appEl.innerHTML = topo + `<main class="wrap">${banner}${conteudo}</main>`;
+      appEl.innerHTML = topo + `<main id="main-content" class="wrap">${banner}${conteudo}</main>`;
+      if (focoSel && typeof appEl.querySelector === 'function') {
+        const novoInput = appEl.querySelector(focoSel);
+        if (novoInput && typeof novoInput.focus === 'function') {
+          try { novoInput.focus({ preventScroll: true }); } catch (_) { /* noop */ }
+          if (selStart !== null && typeof novoInput.setSelectionRange === 'function') {
+            try { novoInput.setSelectionRange(selStart, selEnd); } catch (_) { /* noop */ }
+          }
+        }
+      }
     }
   }
 
-  if (v === 'operacao' && typeof inicializarGraficosOperacionais === 'function') {
-    setTimeout(inicializarGraficosOperacionais, 100);
+  if (v === 'operacao') {
+    if (typeof carregarPainelOperacional === 'function' && typeof window !== 'undefined' && !window._painel && !window._painelCarregando && !window._painelErro) {
+      setTimeout(() => carregarPainelOperacional({ silencioso: false }), 20);
+    } else if (typeof inicializarGraficosOperacionais === 'function' && typeof window !== 'undefined' && window._painel) {
+      setTimeout(() => inicializarGraficosOperacionais(window._painel), 60);
+    }
   }
   if (v === 'painel' && typeof renderGraficosPainel === 'function') {
     setTimeout(renderGraficosPainel, 100);
@@ -89,30 +115,30 @@ function viewPainelInicial() {
   const lucroLiquido = receitaBruta - custosPecas - despesasOperacionais;
 
   return `
-  <div class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:14px;margin-bottom:18px">
-    <div class="card card-p" style="border-bottom:4px solid #10b981;box-shadow:0 2px 6px rgba(0,0,0,0.06);background:#fff">
-      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:#047857;text-transform:uppercase">Contas a Receber Hoje</span>${ico('grana', 16)}</div>
-      <div style="font-size:26px;font-weight:800;color:#10b981;font-family:var(--mono)">${brl(totalRecHoje)}</div>
-      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9"><span class="mini" style="color:#64748b">${recHoje.length} título(s) hoje</span><button class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='receber';render()" style="color:#10b981;font-size:11.5px;font-weight:700">Mais detalhes »</button></div>
+  <div class="grid-4" style="margin-bottom:18px">
+    <div class="card card-p" style="border:1px solid var(--verde-borda);background:var(--bg-surface)">
+      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:var(--verde-texto);text-transform:uppercase">Contas a Receber Hoje</span>${ico('grana', 16)}</div>
+      <div style="font-size:24px;font-weight:800;color:var(--verde-texto);font-family:var(--mono);font-variant-numeric:tabular-nums">${brl(totalRecHoje)}</div>
+      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--aco-150)"><span class="mini">${recHoje.length} título(s) hoje</span><button type="button" class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='receber';render()" style="color:var(--verde-texto);font-size:11.5px">Mais detalhes »</button></div>
     </div>
-    <div class="card card-p" style="border-bottom:4px solid #ef4444;box-shadow:0 2px 6px rgba(0,0,0,0.06);background:#fff">
-      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:#b91c1c;text-transform:uppercase">Contas a Pagar Hoje</span>${ico('cartao', 16)}</div>
-      <div style="font-size:26px;font-weight:800;color:#ef4444;font-family:var(--mono)">${brl(totalPagHoje)}</div>
-      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9"><span class="mini" style="color:#64748b">${pagHoje.length} compromisso(s)</span><button class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='pagar';render()" style="color:#ef4444;font-size:11.5px;font-weight:700">Mais detalhes »</button></div>
+    <div class="card card-p" style="border:1px solid var(--tijolo-borda);background:var(--bg-surface)">
+      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:var(--tijolo-texto);text-transform:uppercase">Contas a Pagar Hoje</span>${ico('cartao', 16)}</div>
+      <div style="font-size:24px;font-weight:800;color:var(--tijolo-texto);font-family:var(--mono);font-variant-numeric:tabular-nums">${brl(totalPagHoje)}</div>
+      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--aco-150)"><span class="mini">${pagHoje.length} compromisso(s)</span><button type="button" class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='pagar';render()" style="color:var(--tijolo-texto);font-size:11.5px">Mais detalhes »</button></div>
     </div>
-    <div class="card card-p" style="border-bottom:4px solid #10b981;box-shadow:0 2px 6px rgba(0,0,0,0.06);background:#fff">
-      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:#047857;text-transform:uppercase">A Receber na Semana</span>${ico('doc', 16)}</div>
-      <div style="font-size:26px;font-weight:800;color:#10b981;font-family:var(--mono)">${brl(totalRecSemana)}</div>
-      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9"><span class="mini" style="color:#64748b">${recSemana.length} título(s)</span><button class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='receber';render()" style="color:#10b981;font-size:11.5px;font-weight:700">Mais detalhes »</button></div>
+    <div class="card card-p" style="border:1px solid var(--verde-borda);background:var(--bg-surface)">
+      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:var(--verde-texto);text-transform:uppercase">A Receber na Semana</span>${ico('doc', 16)}</div>
+      <div style="font-size:24px;font-weight:800;color:var(--verde-texto);font-family:var(--mono);font-variant-numeric:tabular-nums">${brl(totalRecSemana)}</div>
+      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--aco-150)"><span class="mini">${recSemana.length} título(s)</span><button type="button" class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='receber';render()" style="color:var(--verde-texto);font-size:11.5px">Mais detalhes »</button></div>
     </div>
-    <div class="card card-p" style="border-bottom:4px solid #ef4444;box-shadow:0 2px 6px rgba(0,0,0,0.06);background:#fff">
-      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:#b91c1c;text-transform:uppercase">A Pagar na Semana</span>${ico('caixa', 16)}</div>
-      <div style="font-size:26px;font-weight:800;color:#ef4444;font-family:var(--mono)">${brl(totalPagSemana)}</div>
-      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9"><span class="mini" style="color:#64748b">${pagSemana.length} título(s)</span><button class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='pagar';render()" style="color:#ef4444;font-size:11.5px;font-weight:700">Mais detalhes »</button></div>
+    <div class="card card-p" style="border:1px solid var(--tijolo-borda);background:var(--bg-surface)">
+      <div class="entre" style="margin-bottom:6px"><span class="mini" style="font-weight:700;color:var(--tijolo-texto);text-transform:uppercase">A Pagar na Semana</span>${ico('caixa', 16)}</div>
+      <div style="font-size:24px;font-weight:800;color:var(--tijolo-texto);font-family:var(--mono);font-variant-numeric:tabular-nums">${brl(totalPagSemana)}</div>
+      <div class="entre" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--aco-150)"><span class="mini">${pagSemana.length} título(s)</span><button type="button" class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='pagar';render()" style="color:var(--tijolo-texto);font-size:11.5px">Mais detalhes »</button></div>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-bottom:18px">
+  <div class="grid-2" style="gap:16px;margin-bottom:18px">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card card-p">
         <div class="entre" style="margin-bottom:12px;border-bottom:1px solid var(--borda-suave);padding-bottom:8px">
@@ -120,17 +146,17 @@ function viewPainelInicial() {
           <span class="badge-vivid badge-alerta">${recAtrasados.length + pagAtrasados.length + osOrcamento.length} itens</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:6px;border-left:3px solid #3b82f6">
-            <div><div style="font-weight:600;font-size:13px">Conciliações Bancárias / Pix Pendentes</div><div class="mini" style="color:#64748b">${conciliacoesPendentes} item(ns) a conferir</div></div>
-            <button class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='extrato';render()" style="color:#2563eb;font-size:12px;font-weight:700">(detalhar)</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--azul-fraco);border-radius:6px;border:1px solid var(--azul-borda)">
+            <div><div style="font-weight:600;font-size:13px;color:var(--aco-900)">Conciliações Bancárias / Pix Pendentes</div><div class="mini" style="color:var(--azul-texto)">${conciliacoesPendentes} item(ns) a conferir</div></div>
+            <button type="button" class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='extrato';render()" style="color:var(--azul-texto);font-size:12px">Detalhar</button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:6px;border-left:3px solid #ef4444">
-            <div><div style="font-weight:600;font-size:13px">Contas a Receber Atrasadas</div><div class="mini" style="color:#b91c1c;font-weight:600">${recAtrasados.length} clientes</div></div>
-            <button class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='receber';render()" style="color:#ef4444;font-size:12px;font-weight:700">(detalhar)</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--tijolo-fraco);border-radius:6px;border:1px solid var(--tijolo-borda)">
+            <div><div style="font-weight:600;font-size:13px;color:var(--aco-900)">Contas a Receber Atrasadas</div><div class="mini" style="color:var(--tijolo-texto);font-weight:600">${recAtrasados.length} clientes</div></div>
+            <button type="button" class="btn-link" onclick="S.ui.view='financeiro';S.ui.abaFin='receber';render()" style="color:var(--tijolo-texto);font-size:12px">Detalhar</button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:6px;border-left:3px solid #10b981">
-            <div><div style="font-weight:600;font-size:13px">OSs em Orçamento no Pátio</div><div class="mini" style="color:#64748b">${osOrcamento.length} veículo(s)</div></div>
-            <button class="btn-link" onclick="S.ui.view='patio';render()" style="color:#10b981;font-size:12px;font-weight:700">(detalhar)</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--verde-fraco);border-radius:6px;border:1px solid var(--verde-borda)">
+            <div><div style="font-weight:600;font-size:13px;color:var(--aco-900)">OSs em Orçamento no Pátio</div><div class="mini" style="color:var(--verde-texto)">${osOrcamento.length} veículo(s)</div></div>
+            <button type="button" class="btn-link" onclick="S.ui.view='patio';render()" style="color:var(--verde-texto);font-size:12px">Detalhar</button>
           </div>
         </div>
       </div>
@@ -197,7 +223,7 @@ if (typeof window !== 'undefined') {
 
   const funcoesApp = [
     'boot', 'render', 'navegarPara', 'viewPainelInicial', 'blocoTitulosPainel', 'renderGraficosPainel',
-    'viewConfiguracoes', 'abrirFolha', 'renderFolha', 'fecharFolha', 'abrirModalGenerico', 'fecharModalGenerico'
+    'viewConfiguracoes', 'abrirFolha', 'renderFolha', 'voltarFolha', 'fecharFolha', 'abrirModalGenerico', 'fecharModalGenerico'
   ];
   funcoesApp.forEach((nome) => {
     if (typeof global[nome] === 'function') {

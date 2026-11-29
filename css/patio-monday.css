@@ -1,41 +1,39 @@
 /* =====================================================================
-   PÁTIO CRM — MONDAY.COM WORK OS: BOARD, VIEWS, TOOLBAR & GROUPS
+   PÁTIO CRM — QUADRO OPERACIONAL AGRUPADO (PRECISION INDUSTRIAL TOKENS)
+   Mapeia 100% da estrutura de grupos e colunas aos tokens de variables.css
 ===================================================================== */
 
 :root {
-  --monday-canvas: #f5f6f8;
-  --monday-surface: #ffffff;
-  --monday-border: #e6e9ef;
-  --monday-border-dark: #cbd5e1;
-  --monday-text-dark: #323338;
-  --monday-text-muted: #676879;
-  --monday-text-light: #808191;
-  --monday-hover: #f0f3f8;
-  --monday-active: #e8ecf2;
+  --monday-canvas: var(--bg-canvas);
+  --monday-surface: var(--bg-surface);
+  --monday-border: var(--borda-suave);
+  --monday-border-dark: var(--borda-media);
+  --monday-text-dark: var(--texto-principal);
+  --monday-text-muted: var(--texto-suave);
+  --monday-text-light: var(--texto-mutado);
+  --monday-hover: var(--aco-100);
+  --monday-active: var(--aco-150);
 
-  /* Monday Palette */
-  --monday-green: #00c875;
-  --monday-green-dark: #00a35c;
-  --monday-blue: #0086c0;
-  --monday-blue-light: #579bfc;
-  --monday-amber: #fdab3d;
-  --monday-purple: #a25ddc;
-  --monday-red: #e2445c;
-  --monday-cyan: #03a9f4;
-  --monday-dark: #333333;
-  --monday-gray: #c4c4c4;
-  --monday-gray-light: #f7f9fa;
+  /* Aliases Semânticos Precision Industrial */
+  --monday-green: var(--verde-texto);
+  --monday-green-dark: var(--verde-hover);
+  --monday-blue: var(--brand-primary);
+  --monday-blue-light: var(--azul);
+  --monday-amber: var(--sinal-texto);
+  --monday-purple: var(--ardosia-texto);
+  --monday-red: var(--tijolo-texto);
+  --monday-cyan: var(--azul-texto);
+  --monday-dark: var(--aco-900);
+  --monday-gray: var(--aco-400);
+  --monday-gray-light: var(--aco-100);
 }
 
-/* Container do Board / Work OS */
 .monday-board-wrapper {
-  background: var(--monday-canvas);
-  min-height: calc(100vh - 80px);
-  padding: 16px 24px 48px;
-  color: var(--monday-text-dark);
+  background: transparent;
+  padding: 0 0 28px;
+  color: var(--texto-principal);
 }
 
-/* Cabeçalho do Board & Título */
 .monday-board-header {
   display: flex;
   align-items: center;
@@ -52,10 +50,10 @@
 }
 
 .monday-board-title h1 {
-  font-size: 24px;
+  font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--monday-text-dark);
+  color: var(--texto-principal);
   margin: 0;
 }
 
@@ -65,13 +63,23 @@
   gap: 8px;
 }
 
-/* Abas de Múltiplas Visões (Views Bar) */
+/* Alternador Unificado de Visão do Pátio (Quadro Agrupado | Boxes Físicos) */
+.patio-view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--aco-150);
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--borda-suave);
+}
+
 .monday-views-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  border-bottom: 1px solid var(--monday-border);
-  margin-bottom: 16px;
+  gap: 4px;
+  border-bottom: 1px solid var(--borda-suave);
+  margin-bottom: 14px;
   padding-bottom: 4px;
   overflow-x: auto;
 }
@@ -80,40 +88,48 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--monday-text-muted);
-  border-bottom: 2px solid transparent;
-  border-radius: 4px 4px 0 0;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--aco-600);
+  border-radius: 5px;
   cursor: pointer;
   background: transparent;
-  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
   white-space: nowrap;
 }
 
 .monday-view-tab:hover {
-  background: rgba(0, 0, 0, 0.03);
-  color: var(--monday-text-dark);
+  background: var(--aco-100);
+  color: var(--aco-900);
 }
 
 .monday-view-tab.active {
-  color: var(--monday-blue);
-  border-bottom-color: var(--monday-blue);
-  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--brand-primary);
+  border-color: var(--borda-suave);
+  box-shadow: var(--sombra-xs);
+  font-weight: 700;
 }
 
-/* Barra de Ações e Filtros (Toolbar) */
+/* Barra Compacta de Comando & Filtro do Pátio */
 .monday-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-xs);
   flex-wrap: wrap;
 }
 
-.monday-toolbar-left {
+.monday-toolbar-left,
+.monday-toolbar-right {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -124,90 +140,104 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--monday-blue);
-  color: #ffffff;
-  padding: 7px 16px;
-  border-radius: 4px;
+  background: var(--brand-primary);
+  color: var(--brand-on-primary, #ffffff);
+  padding: 7px 14px;
+  border-radius: var(--raio-sm);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  border: none;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-  transition: background 0.15s ease;
+  border: 1px solid var(--brand-primary-hover);
+  box-shadow: var(--sombra-xs);
+  transition: background-color 0.15s ease;
 }
 
 .monday-btn-new:hover {
-  background: #0073a8;
+  background: var(--brand-primary-hover);
 }
 
 .monday-search-box {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ffffff;
-  border: 1px solid var(--monday-border);
-  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--borda-media);
+  border-radius: var(--raio-sm);
   padding: 5px 10px;
   font-size: 13px;
-  color: var(--monday-text-dark);
-  min-width: 200px;
+  color: var(--texto-principal);
+  min-width: 220px;
+}
+
+.monday-search-box:focus-within {
+  background: var(--bg-surface);
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-ring-soft);
 }
 
 .monday-search-box input {
   border: none;
   background: transparent;
   outline: none;
+  box-shadow: none;
+  padding: 2px 0;
   width: 100%;
   font-size: 13px;
+}
+
+.monday-search-box input:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 .monday-tool-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ffffff;
-  border: 1px solid var(--monday-border);
-  border-radius: 4px;
-  padding: 6px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--borda-media);
+  border-radius: var(--raio-sm);
+  padding: 6px 11px;
   font-size: 12.5px;
-  font-weight: 500;
-  color: var(--monday-text-muted);
+  font-weight: 600;
+  color: var(--aco-700);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .monday-tool-btn:hover {
-  background: var(--monday-hover);
-  color: var(--monday-text-dark);
+  background: var(--aco-100);
+  border-color: var(--aco-400);
+  color: var(--aco-900);
 }
 
 .monday-btn-automations {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ffffff;
-  border: 1px solid var(--monday-border);
-  border-radius: 4px;
-  padding: 6px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--ardosia-borda);
+  border-radius: var(--raio-sm);
+  padding: 6px 12px;
   font-size: 12.5px;
-  font-weight: 600;
-  color: var(--monday-purple);
+  font-weight: 700;
+  color: var(--ardosia-texto);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .monday-btn-automations:hover {
-  background: #fbf8ff;
-  border-color: #d8b4fe;
+  background: var(--ardosia-fraco);
+  border-color: var(--ardosia);
 }
 
-/* Grupos Expansíveis do Monday */
+/* Grupos Expansíveis */
 .monday-group {
-  margin-bottom: 24px;
-  background: #ffffff;
-  border-radius: 8px;
-  border: 1px solid var(--monday-border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 18px;
+  background: var(--bg-surface);
+  border-radius: var(--raio);
+  border: 1px solid var(--borda-suave);
+  box-shadow: var(--sombra);
   overflow: hidden;
 }
 
@@ -216,16 +246,20 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--monday-border);
-  user-select: none;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--borda-suave);
 }
 
 .monday-group-title {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  border-radius: 5px;
+  text-align: left;
 }
 
 .monday-chevron {
@@ -234,7 +268,7 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease;
   font-size: 11px;
 }
 
@@ -249,21 +283,22 @@
 }
 
 .monday-group-name {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .monday-group-count {
+  font-family: var(--mono);
   font-size: 11px;
-  font-weight: 600;
-  padding: 1px 7px;
-  border-radius: 12px;
-  background: var(--monday-hover);
-  color: var(--monday-text-muted);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--raio-pill);
+  background: var(--aco-200);
+  color: var(--aco-800);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Tabela e Grid de Células */
 .monday-table-container {
   overflow-x: auto;
   width: 100%;
@@ -277,38 +312,36 @@
 }
 
 .monday-th {
-  background: #ffffff;
-  color: var(--monday-text-muted);
-  font-size: 11.5px;
-  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--aco-700);
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   padding: 8px 10px;
-  border-bottom: 1px solid var(--monday-border);
-  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1.5px solid var(--borda-media);
+  border-right: 1px solid var(--aco-150);
   white-space: nowrap;
 }
 
 .monday-row {
-  border-bottom: 1px solid var(--monday-border);
-  transition: background 0.12s ease;
+  border-bottom: 1px solid var(--borda-suave);
+  transition: background-color 0.12s ease;
 }
 
 .monday-row:hover {
-  background: #fbfcfd;
+  background: var(--aco-100);
 }
 
 .monday-cell {
-  padding: 6px 10px;
-  border-right: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 7px 10px;
+  border-right: 1px solid var(--aco-150);
   vertical-align: middle;
   white-space: nowrap;
 }
 
-/* Indicador lateral colorido na primeira célula */
 .monday-row-indicator {
-  width: 6px;
+  width: 4px;
   padding: 0;
   margin: 0;
 }
-

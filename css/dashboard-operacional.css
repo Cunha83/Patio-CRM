@@ -41,13 +41,14 @@
   color: var(--aco-500);
 }
 
-.pulsing-dot {
-  animation: pulsoLive 2s infinite ease-in-out;
+@media (prefers-reduced-motion: no-preference) {
+  .pulsing-dot { animation: pulsoLive 2s infinite ease-in-out; }
+  .ico-spin.girando { animation: girar 1s linear infinite; display: inline-block; }
 }
 @keyframes pulsoLive {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 8px var(--verde); }
-  100% { transform: scale(0.9); opacity: 0.7; }
+  0% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0.7; }
 }
 
 .card-estagio-item {
@@ -81,8 +82,7 @@
   border-color: var(--aco-400);
 }
 
-.ico-spin.girando {
-  animation: girar 1s linear infinite;
+.ico-spin {
   display: inline-block;
 }
 @keyframes girar {

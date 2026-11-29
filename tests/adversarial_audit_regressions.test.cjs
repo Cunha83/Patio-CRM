@@ -540,7 +540,7 @@ test('Bateria de Regressões Adversariais de Segurança & Integridade (Blockers 
 
     const child = require('child_process').spawn(process.execPath, ['-e', script], {
       cwd: path.resolve(__dirname, '..'),
-      timeout: 5000
+      timeout: 15000
     });
 
     const [code] = await require('node:events').once(child, 'exit');

@@ -211,6 +211,10 @@ document.addEventListener('change', e => {
 document.getElementById('vidro')?.addEventListener('click', fecharFolha);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && typeof folhaAtual !== 'undefined' && folhaAtual) fecharFolha();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button' && e.target.dataset && e.target.dataset.act) {
+    e.preventDefault();
+    e.target.click();
+  }
   if (e.target && (e.target.type === 'number' || e.target.classList.contains('num')) && (e.key === '-' || e.key === 'Subtract')) {
     e.preventDefault();
   }

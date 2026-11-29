@@ -68,18 +68,18 @@ function folhaFaturarOS() {
         </div>
       </div>
 
-      <div style="background:var(--aco-050);border:1px solid var(--aco-150);border-radius:8px;padding:10px">
-        <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer">
-          <input type="checkbox" checked disabled>
-          Baixar automaticamente as peças utilizadas do almoxarifado
-        </label>
-        <div class="mini" style="margin-left:24px;margin-top:2px">Atualiza o saldo físico no módulo de estoque.</div>
+      <div style="background:var(--verde-fraco);border:1px solid var(--verde-borda);border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:8px">
+        <span style="color:var(--verde-texto);font-weight:800">✓</span>
+        <div>
+          <div style="font-weight:700;color:var(--verde-texto);font-size:12.5px">Baixa automática de almoxarifado ativa</div>
+          <div class="mini" style="color:var(--aco-600);margin-top:2px">As peças aplicadas nesta OS serão deduzidas do saldo físico automaticamente ao concluir.</div>
+        </div>
       </div>
     </div>
 
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;border-top:1px solid var(--aco-150);padding-top:12px">
-      <button class="btn btn-secundario" data-act="fechar">Cancelar</button>
-      <button class="btn btn-sucesso" data-act="confirmar-faturamento" style="font-weight:600;padding:0 18px">
+      <button type="button" class="btn btn-secundario" onclick="if(typeof voltarFolha==='function')voltarFolha();else fecharFolha()">Voltar para OS</button>
+      <button type="button" class="btn btn-sucesso" data-act="confirmar-faturamento" style="font-weight:600;padding:0 18px">
         ${ico('check', 14)} Concluir Faturamento
       </button>
     </div>
@@ -160,7 +160,7 @@ function imprimirOS(o, formato = 'a4') {
   const totPec = (typeof soma === 'function' ? soma(o.pecas, i => (i.qtd || 1) * (i.valor || 0)) : 0);
 
   const htmlTermica = `
-    <div style="font-family:'Courier New',monospace;font-size:11px;width:72mm;margin:0 auto;padding:6px;color:#000;line-height:1.3">
+    <div style="font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:11px;width:72mm;margin:0 auto;padding:6px;color:#000;line-height:1.3">
       <div style="text-align:center;font-weight:bold;font-size:13px">${esc(cfg.empresa || 'PÁTIO CRM')}</div>
       <div style="text-align:center">CNPJ: ${esc(cfg.cnpj || '—')}</div>
       <div style="text-align:center">Tel: ${esc(cfg.fone || '—')}</div>

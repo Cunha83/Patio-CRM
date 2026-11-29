@@ -50,7 +50,7 @@
                 <div style="margin-bottom:8px">
                   <div style="display:flex;align-items:center;justify-content:space-between">
                     <span class="placa" style="font-size:12px">${esc(b.placa || 'Sem Placa')}</span>
-                    <span class="mini mono" style="font-weight:700">OS #${esc(b.numeroOS || b.osId)}</span>
+                    <span class="mini mono" style="font-weight:700">OS #${esc(b.osNum ?? b.numeroOS ?? b.osId)}</span>
                   </div>
                   <div style="font-size:12px;font-weight:600;color:var(--aco-700);margin-top:4px">${esc(b.modelo || 'Veículo')}</div>
                   <div class="mini" style="color:var(--aco-500)">${esc(b.cliente || '')}</div>

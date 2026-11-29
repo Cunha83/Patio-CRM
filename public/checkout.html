@@ -4,30 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout — Pátio CRM</title>
-  <link rel="stylesheet" href="/style.css">
   <style>
-    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 30px 20px; }
+    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 30px 20px; }
+    .page-header { max-width: 900px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .page-header h1 { margin: 0; font-size: 1.6rem; color: #f8fafc; }
     .checkout-container { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
     @media (max-width: 768px) { .checkout-container { grid-template-columns: 1fr; } }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 26px; }
-    h2 { margin-top: 0; color: #38bdf8; font-size: 1.5rem; }
+    h2 { margin-top: 0; color: #7dd3fc; font-size: 1.35rem; }
+    h3 { margin: 0 0 8px 0; color: #7dd3fc; font-size: 1.05rem; }
     .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: #cbd5e1; font-weight: 600; }
-    .form-control { width: 100%; box-sizing: border-box; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; color: white; font-size: 0.95rem; }
-    .summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 0.95rem; }
-    .summary-row.total { border-bottom: none; border-top: 2px solid #0284c7; margin-top: 10px; padding-top: 14px; font-size: 1.25rem; font-weight: 800; color: #38bdf8; }
+    .form-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: #e2e8f0; font-weight: 600; }
+    .form-control { width: 100%; box-sizing: border-box; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 10px 12px; color: #ffffff; font-size: 0.95rem; }
+    .form-control::placeholder { color: #94a3b8; }
+    .summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .summary-row.total { border-bottom: none; border-top: 2px solid #3b82f6; margin-top: 10px; padding-top: 14px; font-size: 1.25rem; font-weight: 800; color: #7dd3fc; }
     .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-    .pm-btn { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; text-align: center; color: #cbd5e1; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-    .pm-btn.active { border-color: #38bdf8; background: #0284c720; color: #38bdf8; }
-    .btn-pay { width: 100%; background: #0284c7; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    .btn-pay:hover { background: #0369a1; }
-    .pix-box { display: none; background: #0f172a; border: 1px dashed #38bdf8; border-radius: 10px; padding: 16px; text-align: center; margin-top: 20px; }
-    .pix-code { word-break: break-all; font-family: monospace; font-size: 0.8rem; background: #1e293b; padding: 10px; border-radius: 6px; margin: 10px 0; }
+    .pm-btn { background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 12px; text-align: center; color: #e2e8f0; cursor: pointer; font-weight: 600; font-size: 0.9rem; width: 100%; }
+    .pm-btn.active { border-color: #60a5fa; background: #1e3a8a; color: #ffffff; }
+    .btn-pay { width: 100%; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 0.16s ease; }
+    .btn-pay:hover { background: #1d4ed8; }
+    .pix-box { display: none; background: #0f172a; border: 1px dashed #60a5fa; border-radius: 10px; padding: 16px; text-align: center; margin-top: 20px; }
+    .pix-code { word-break: break-all; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.8rem; background: #1e293b; padding: 10px; border-radius: 6px; margin: 10px 0; color: #f8fafc; }
   </style>
 </head>
 <body>
+  <header class="page-header">
+    <h1>Contratação Pátio CRM</h1>
+    <a href="/precos" style="color:#cbd5e1;font-size:0.9rem;text-decoration:underline">← Voltar aos planos</a>
+  </header>
+
   <div class="checkout-container">
-    <!-- Formulário de Pagamento -->
     <div class="card">
       <h2>Dados de Faturamento</h2>
       <div class="form-group">
@@ -43,11 +50,11 @@
         <input type="email" id="email" class="form-control" placeholder="financeiro@oficina.com.br" required>
       </div>
 
-      <label style="display:block; margin-bottom:8px; font-size:0.85rem; color:#cbd5e1; font-weight:600;">Forma de Pagamento</label>
-      <div class="payment-methods">
-        <div class="pm-btn active" data-method="pix" onclick="selecionarMetodo('pix')">⚡ PIX</div>
-        <div class="pm-btn" data-method="cartao" onclick="selecionarMetodo('cartao')">💳 Cartão</div>
-        <div class="pm-btn" data-method="boleto" onclick="selecionarMetodo('boleto')">📄 Boleto</div>
+      <span id="lblMetodoPgto" style="display:block; margin-bottom:8px; font-size:0.85rem; color:#e2e8f0; font-weight:600;">Forma de Pagamento</span>
+      <div class="payment-methods" role="radiogroup" aria-labelledby="lblMetodoPgto">
+        <button type="button" class="pm-btn active" role="radio" aria-checked="true" data-method="pix" onclick="selecionarMetodo('pix')">PIX</button>
+        <button type="button" class="pm-btn" role="radio" aria-checked="false" data-method="cartao" onclick="selecionarMetodo('cartao')">Cartão</button>
+        <button type="button" class="pm-btn" role="radio" aria-checked="false" data-method="boleto" onclick="selecionarMetodo('boleto')">Boleto</button>
       </div>
 
       <div class="form-group">
@@ -58,17 +65,16 @@
         </div>
       </div>
 
-      <button id="btnPagar" class="btn-pay" onclick="finalizarCheckout()">Confirmar Assinatura</button>
+      <button type="button" id="btnPagar" class="btn-pay" onclick="finalizarCheckout()">Confirmar Assinatura</button>
 
       <div id="pixBox" class="pix-box">
-        <h4 style="margin:0 0 8px 0; color:#38bdf8;">Pagamento via PIX</h4>
-        <p style="font-size:0.85rem; color:#94a3b8; margin:0;">Escaneie o QR Code ou use a chave Copia e Cola:</p>
+        <h3>Pagamento via PIX</h3>
+        <p style="font-size:0.85rem; color:#cbd5e1; margin:0;">Escaneie o QR Code ou use a chave Copia e Cola:</p>
         <div id="pixCode" class="pix-code"></div>
-        <button class="btn-pay" style="padding:8px 14px; font-size:0.85rem;" onclick="copiarPix()">Copiar Código PIX</button>
+        <button type="button" class="btn-pay" style="padding:8px 14px; font-size:0.85rem;" onclick="copiarPix()">Copiar Código PIX</button>
       </div>
     </div>
 
-    <!-- Resumo do Pedido -->
     <div class="card">
       <h2>Resumo da Assinatura</h2>
       <div class="summary-row">
@@ -81,7 +87,7 @@
       </div>
       <div class="summary-row">
         <span>Desconto Aplicado:</span>
-        <span id="resumoDesconto" style="color:#34d399;">R$ 0,00</span>
+        <span id="resumoDesconto" style="color:#6ee7b7;">R$ 0,00</span>
       </div>
       <div class="summary-row">
         <span>Implantação Assistida:</span>
@@ -91,8 +97,8 @@
         <span>Total Hoje:</span>
         <span id="resumoTotal">R$ 689,00</span>
       </div>
-      <p style="font-size:0.8rem; color:#94a3b8; margin-top:16px;">
-        🔒 Cobrança segura via parceiro financeiro credenciado. Sem fidelidade forçada. Cancele quando desejar pelo painel de configurações.
+      <p style="font-size:0.82rem; color:#cbd5e1; margin-top:16px;">
+        Cobrança segura via parceiro financeiro credenciado. Sem fidelidade forçada. Cancele quando desejar pelo painel de configurações.
       </p>
     </div>
   </div>
@@ -115,8 +121,11 @@
 
     function selecionarMetodo(m) {
       metodoAtual = m;
-      document.querySelectorAll('.pm-btn').forEach(el => el.classList.remove('active'));
-      document.querySelector(`[data-method="${m}"]`).classList.add('active');
+      document.querySelectorAll('.pm-btn').forEach(el => {
+        const ativo = el.dataset.method === m;
+        el.classList.toggle('active', ativo);
+        el.setAttribute('aria-checked', ativo ? 'true' : 'false');
+      });
     }
 
     function aplicarCupom() {

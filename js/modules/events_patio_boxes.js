@@ -177,6 +177,11 @@ function tratarEventosPatioBoxes(a, b, e, o) {
       const alvo = (S.os || []).find(x => String(x.id) === String(osId));
       if (!alvo) return true;
 
+      if (typeof abrirModalInspecaoQualidade === 'function' && !b.dataset.direto) {
+        abrirModalInspecaoQualidade(osId);
+        return true;
+      }
+
       fetch(`/api/financeiro/os/${encodeURIComponent(osId)}/checklist`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

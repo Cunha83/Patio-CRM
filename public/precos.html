@@ -4,50 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Planos e Preços — Pátio CRM Linha Pesada</title>
-  <link rel="stylesheet" href="/style.css">
   <style>
-    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
-    header { text-align: center; margin-bottom: 50px; }
-    h1 { font-size: 2.6rem; margin-bottom: 12px; color: #38bdf8; }
-    p.subtitle { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto; }
-    .badge-founder { background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 16px; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-bottom: 60px; }
-    .pricing-card { background: #1e293b; border-radius: 16px; border: 1px solid #334155; padding: 36px 30px; display: flex; flex-direction: column; position: relative; transition: transform 0.2s, border-color 0.2s; }
-    .pricing-card:hover { transform: translateY(-4px); border-color: #38bdf8; }
-    .pricing-card.featured { border: 2px solid #0284c7; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.3); }
-    .ribbon { position: absolute; top: -14px; right: 24px; background: #0284c7; color: white; padding: 4px 14px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; border-radius: 20px; letter-spacing: 0.05em; }
-    .card-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
-    .card-desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; min-height: 48px; }
-    .price-box { margin-bottom: 24px; }
-    .price-amount { font-size: 2.8rem; font-weight: 800; color: white; }
-    .price-period { color: #94a3b8; font-size: 1rem; }
+    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 48px 20px; }
+    header { text-align: center; margin-bottom: 48px; }
+    h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 0 0 14px; color: #f8fafc; letter-spacing: -0.02em; }
+    p.subtitle { font-size: 1.12rem; color: #cbd5e1; max-width: 720px; margin: 0 auto; line-height: 1.55; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-bottom: 56px; }
+    .pricing-card { background: #1e293b; border-radius: 14px; border: 1px solid #334155; padding: 36px 30px; display: flex; flex-direction: column; position: relative; box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45); transition: transform 0.2s ease, border-color 0.2s ease; }
+    .pricing-card:hover { transform: translateY(-3px); border-color: #60a5fa; }
+    .pricing-card.featured { border: 2px solid #3b82f6; background: #1e293b; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6); }
+    .ribbon { position: absolute; top: -13px; right: 24px; background: #2563eb; color: #ffffff; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; border-radius: 999px; letter-spacing: 0.04em; border: 1px solid #60a5fa; }
+    .card-title { font-size: 1.45rem; font-weight: 700; margin: 0 0 8px; color: #f8fafc; }
+    .card-desc { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 24px; min-height: 48px; }
+    .price-box { margin-bottom: 24px; font-variant-numeric: tabular-nums; }
+    .price-amount { font-size: 2.75rem; font-weight: 800; color: #ffffff; }
+    .price-period { color: #cbd5e1; font-size: 1rem; }
     .feature-list { list-style: none; padding: 0; margin: 0 0 32px 0; flex-grow: 1; }
-    .feature-item { padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.95rem; display: flex; align-items: center; }
+    .feature-item { padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.95rem; display: flex; align-items: center; color: #e2e8f0; }
     .feature-item:last-child { border-bottom: none; }
-    .feature-check { color: #38bdf8; margin-right: 12px; font-weight: bold; }
-    .btn-action { display: block; text-align: center; background: #0284c7; color: white; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
-    .btn-action:hover { background: #0369a1; }
-    .btn-secondary { background: #334155; }
+    .feature-check { color: #6ee7b7; margin-right: 12px; font-weight: 700; }
+    .btn-action { display: block; text-align: center; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: background-color 0.18s ease; }
+    .btn-action:hover { background: #1d4ed8; }
+    .btn-secondary { background: #334155; border-color: #475569; color: #f8fafc; }
     .btn-secondary:hover { background: #475569; }
-    .setup-box { background: #1e293b; border-radius: 12px; border: 1px dashed #475569; padding: 24px; text-align: center; margin-bottom: 40px; }
-    .setup-title { font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
-    .setup-desc { font-size: 0.9rem; color: #94a3b8; }
-    footer { text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 40px; }
+    .setup-box { background: #1e293b; border-radius: 12px; border: 1px dashed #64748b; padding: 24px; text-align: center; margin-bottom: 40px; }
+    .setup-title { font-weight: 700; color: #f8fafc; margin-bottom: 6px; font-size: 1.05rem; }
+    .setup-desc { font-size: 0.92rem; color: #cbd5e1; }
+    footer { text-align: center; color: #cbd5e1; font-size: 0.9rem; margin-top: 40px; }
+    footer a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="badge-founder">🚛 CONDIÇÃO ESPECIAL DE LANÇAMENTO — FOUNDER PRICING</span>
       <h1>Gestão Especializada para Oficinas de Linha Pesada</h1>
-      <p class="subtitle">CRM operacional e gestão de oficina pesada, integrado ao ERP fiscal-contábil da empresa. Controle de pátio, boxes, custos reais de peças e mão de obra, orçamentos rápidos, aprovação digital e proteção de margem.</p>
+      <p class="subtitle">CRM operacional para oficinas de caminhões, carretas e frotas — integrado ao ERP fiscal-contábil da empresa. Controle de pátio, boxes, custos reais de peças e mão de obra, aprovação digital e proteção de margem.</p>
     </header>
 
     <div class="pricing-grid">
-      <!-- PLANO ESSENCIAL -->
       <div class="pricing-card">
-        <div class="card-title">ESSENCIAL</div>
+        <h2 class="card-title">ESSENCIAL</h2>
         <div class="card-desc">Operação completa, sem taxas ocultas, perfeita para organizar o pátio e profissionalizar o atendimento.</div>
         <div class="price-box">
           <span class="price-amount">R$ 179</span>
@@ -67,10 +64,9 @@
         <a href="/cadastro?plano=essencial" class="btn-action btn-secondary">Começar Teste de 14 Dias</a>
       </div>
 
-      <!-- PLANO PRO -->
       <div class="pricing-card featured">
-        <div class="ribbon">MAIS ESCOLHIDO</div>
-        <div class="card-title">PRO</div>
+        <div class="ribbon">Mais Escolhido</div>
+        <h2 class="card-title">PRO</h2>
         <div class="card-desc">Inteligência operacional com proteção de margem de lucro, frotistas e automação de pós-venda.</div>
         <div class="price-box">
           <span class="price-amount">R$ 299</span>
@@ -92,16 +88,16 @@
     </div>
 
     <div class="setup-box">
-      <div class="setup-title">🚀 Implantação Assistida (Opcional): R$ 390</div>
+      <div class="setup-title">Implantação Assistida (Opcional): R$ 390</div>
       <div class="setup-desc">Inclui migração inicial do cadastro de peças, parametrização de custos/hora da equipe e sessão de treinamento guiado com especialista em linha pesada.</div>
     </div>
 
     <footer>
       <p>Pátio CRM — CRM operacional de oficinas mecânicas pesadas, integrado ao ERP fiscal-contábil da empresa.</p>
       <p style="margin-top:8px">
-        <a href="/termos.html" style="color:#38bdf8;text-decoration:none">Termos de Uso</a> • 
-        <a href="/privacidade.html" style="color:#38bdf8;text-decoration:none">Política de Privacidade (LGPD)</a> • 
-        <a href="/docs/INTEGRACAO_ERP.md" style="color:#94a3b8;text-decoration:none">Documentação de Integração ERP</a>
+        <a href="/termos">Termos de Uso</a> ·
+        <a href="/privacidade">Política de Privacidade (LGPD)</a> ·
+        <a href="/index.html" style="color:#cbd5e1">Acessar Sistema</a>
       </p>
     </footer>
   </div>

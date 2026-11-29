@@ -125,7 +125,7 @@ test('Sprint 7.3 — Task 1: Motor de Link Tokenizado e Portal de Aprovação Ex
     // 4. Token 2 expirado por dataReferencia no futuro deve lançar APPROVAL_TOKEN_EXPIRED
     assert.throws(
       () => externalFleetApprovalService.consultarOrcamentoPorTokenPublico(state, res2.token.token, {
-        dataReferencia: '2026-11-20T12:00:00Z'
+        dataReferencia: new Date(Date.now() + 48 * 3600 * 1000).toISOString()
       }),
       (err) => err.code === 'APPROVAL_TOKEN_EXPIRED'
     );

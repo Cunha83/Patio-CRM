@@ -47,9 +47,17 @@
         return;
       }
 
+      const alvoLocal = (typeof S !== 'undefined' && Array.isArray(S.os)) ? S.os.find(x => String(x.id) === String(osId)) : null;
       if (data.inspecao && data.inspecao.aprovado) {
+        if (alvoLocal) alvoLocal.statusChecklist = 'aprovado';
+        fetch(`/api/financeiro/os/${encodeURIComponent(osId)}/checklist`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ modo: 'aprovar_todos', observacao: payload.observacoes || 'Checklist técnico completo aprovado' })
+        }).catch(() => {});
         if (typeof torrar === 'function') torrar('Inspeção APROVADA! Veículo liberado para entrega.');
       } else {
+        if (alvoLocal) alvoLocal.statusChecklist = 'reprovado_critico';
         if (typeof torrar === 'function') torrar('Atenção: Inspeção REPROVADA. Pendências apontadas.');
       }
 

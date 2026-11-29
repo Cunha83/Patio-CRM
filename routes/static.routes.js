@@ -6,12 +6,16 @@ const { UPLOADS_BASE } = require('../lib/file-storage');
 
 const ROOT_DIR = path.resolve(__dirname, '../');
 
-router.get('/precos', (req, res) => res.sendFile('precos.html', { root: path.join(ROOT_DIR, 'public') }));
-router.get('/cadastro', (req, res) => res.sendFile('cadastro.html', { root: path.join(ROOT_DIR, 'public') }));
-router.get('/checkout', (req, res) => res.sendFile('checkout.html', { root: path.join(ROOT_DIR, 'public') }));
-router.get('/assinatura', (req, res) => res.sendFile('assinatura.html', { root: path.join(ROOT_DIR, 'public') }));
-router.get('/video-motion', (req, res) => res.sendFile('video-motion.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/precos', '/precos.html'], (req, res) => res.sendFile('precos.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/cadastro', '/cadastro.html'], (req, res) => res.sendFile('cadastro.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/checkout', '/checkout.html'], (req, res) => res.sendFile('checkout.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/assinatura', '/assinatura.html'], (req, res) => res.sendFile('assinatura.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/termos', '/termos.html'], (req, res) => res.sendFile('termos.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/privacidade', '/privacidade.html'], (req, res) => res.sendFile('privacidade.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get('/aprovacao.html', (req, res) => res.sendFile('aprovacao.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/video-motion', '/video-motion.html'], (req, res) => res.sendFile('video-motion.html', { root: path.join(ROOT_DIR, 'public') }));
 router.use('/motion', express.static(path.join(ROOT_DIR, 'public', 'motion'), { dotfiles: 'deny' }));
+router.use('/vendor', express.static(path.join(ROOT_DIR, 'public', 'vendor'), { dotfiles: 'deny', maxAge: '7d' }));
 
 /* ── Servir Arquivos Estáticos do Frontend ────────────────── */
 router.use('/js', express.static(path.join(ROOT_DIR, 'js'), { dotfiles: 'deny' }));

@@ -3,34 +3,35 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pátio — Gestão de Oficina Pesada</title>
-  <link rel="preload" as="style" href="css/variables.css">
-  <link rel="preload" as="style" href="css/base-layout.css">
-  <link rel="preload" as="style" href="css/components.css">
-  <link rel="preload" as="style" href="css/compat-bridge.css">
-  <link rel="preload" as="style" href="css/voice-drawer.css">
-  <link rel="preload" as="style" href="css/voice-modal.css">
-  <link rel="preload" as="style" href="css/financeiro.css">
-  <link rel="preload" as="style" href="css/dashboard-operacional.css">
-  <link rel="preload" as="style" href="css/patio-monday.css">
-  <link rel="preload" as="style" href="css/patio-monday-cells.css">
-  <link rel="preload" as="style" href="css/enterprise-nav.css">
-  <link rel="preload" as="style" href="css/automations-modal.css">
-  <link rel="preload" as="style" href="css/responsive.css">
-  <link rel="stylesheet" href="style.css?v=1.2.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base-layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/compat-bridge.css">
+  <link rel="stylesheet" href="css/voice-drawer.css">
+  <link rel="stylesheet" href="css/voice-modal.css">
+  <link rel="stylesheet" href="css/financeiro.css">
+  <link rel="stylesheet" href="css/dashboard-operacional.css">
+  <link rel="stylesheet" href="css/patio-monday.css">
+  <link rel="stylesheet" href="css/patio-monday-cells.css">
+  <link rel="stylesheet" href="css/enterprise-nav.css">
+  <link rel="stylesheet" href="css/automations-modal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="style.css?v=2.1.0">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
   <div id="app"></div>
-  <div class="torrada" id="torrada"></div>
-  <div class="vidro" id="vidro"></div>
-  <div class="folha" id="folha" role="dialog" aria-modal="true"></div>
+  <div class="torrada" id="torrada" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="vidro" id="vidro" aria-hidden="true"></div>
+  <div class="folha" id="folha" role="dialog" aria-modal="true" aria-hidden="true" inert></div>
   <nav class="nav" id="nav"></nav>
   <div id="print-area-exclusiva" style="display:none"></div>
 
-  <!-- Bibliotecas Externas -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <!-- Bibliotecas Locais (Zero SPOF Externo) -->
+  <script defer src="vendor/chart.umd.min.js"></script>
 
   <!-- Módulos do Sistema Pátio CRM -->
   <script src="js/modules/uuid_fallback.js"></script>

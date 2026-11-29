@@ -41,8 +41,7 @@ function renderNav() {
       titulo: 'Comercial & CRM',
       itens: [
         { id: 'vendas', label: 'Vendas (Balcão & OS)', icone: 'carrinho', roles: ['admin', 'vendedor', 'caixa'] },
-        { id: 'mensagens', label: 'WhatsApp & CRM', icone: 'zap', roles: ['admin', 'vendedor'] },
-        { id: 'painel', label: 'Painel & KPIs', icone: 'painel', roles: ['admin', 'caixa'] }
+        { id: 'mensagens', label: 'WhatsApp & CRM', icone: 'zap', roles: ['admin', 'vendedor'] }
       ]
     },
     {
@@ -55,6 +54,7 @@ function renderNav() {
     {
       titulo: 'Gestão',
       itens: [
+        { id: 'painel', label: 'Painel & KPIs', icone: 'painel', roles: ['admin', 'caixa'] },
         { id: 'financeiro', label: 'Financeiro', icone: 'fin', roles: ['admin', 'caixa'] },
         { id: 'fiscal', label: 'Notas Fiscais', icone: 'relatorios', roles: ['admin', 'caixa'] },
         { id: 'relatorios', label: 'Relatórios & Backup', icone: 'relatorios', roles: ['admin'] }
@@ -200,7 +200,7 @@ function renderTopo(roleOverride) {
   const titulos = {
     operacao: { grupo: 'Operação', tit: 'Painel Operacional em Tempo Real', icone: 'relogio', novo: 'nova-os', novoLabel: '+ Nova OS' },
     patio: { grupo: 'Operação', tit: 'Pátio Operacional & Boxes', icone: 'patio', novo: 'nova-os', novoLabel: '+ Nova OS' },
-    painel: { grupo: 'Comercial & CRM', tit: 'Painel Executivo & KPIs', icone: 'painel', novo: 'nova-os', novoLabel: '+ Nova OS' },
+    painel: { grupo: 'Gestão', tit: 'Painel Executivo & KPIs', icone: 'painel', novo: 'nova-os', novoLabel: '+ Nova OS' },
     estoque: { grupo: 'Suprimentos', tit: 'Catálogo de Produtos & Almoxarifado', icone: 'pecas', novo: 'novo-produto', novoLabel: '+ Novo Produto' },
     vendas: { grupo: 'Comercial & CRM', tit: 'Vendas & Ordens de Serviço', icone: 'carrinho', novo: 'nova-venda', novoLabel: '+ Nova Venda' },
     compras: { grupo: 'Suprimentos', tit: 'Compras & Entrada de Notas (XML)', icone: 'doc', novo: 'nova-compra', novoLabel: '+ Nova Compra' },
@@ -276,6 +276,16 @@ function renderTopo(roleOverride) {
             <div class="user-menu-nome">${esc(usuarioNome)}</div>
             <div class="user-menu-sub">${esc(badgeAtual.label)} · ${esc(empresaNome)}</div>
           </div>
+          ${role === 'admin' ? `
+          <div style="padding:8px 14px;border-bottom:1px solid var(--borda-suave)">
+            <label for="topbar-perfil-select" class="mini" style="display:block;font-weight:700;margin-bottom:4px">Visão de Perfil</label>
+            <select id="topbar-perfil-select" class="campo-select" data-act="mudar-perfil" style="width:100%;padding:5px 8px;font-size:12px">
+              <option value="admin" ${((S.ui && S.ui.perfilAtivo) || 'admin') === 'admin' || (S.ui && S.ui.perfilAtivo) === 'todos' ? 'selected' : ''}>Gerente Geral (Tudo)</option>
+              <option value="vendedor" ${(S.ui && S.ui.perfilAtivo) === 'vendedor' ? 'selected' : ''}>Consultor / Vendedor</option>
+              <option value="caixa" ${(S.ui && S.ui.perfilAtivo) === 'caixa' ? 'selected' : ''}>Financeiro / Caixa</option>
+              <option value="mecanico" ${(S.ui && S.ui.perfilAtivo) === 'mecanico' ? 'selected' : ''}>Mecânico / Box</option>
+            </select>
+          </div>` : ''}
           <button type="button" class="dropdown-item" onclick="toggleDropdownUsuario();abrirModalLogin()">
             ${ico('trocar', 14)} <span>Trocar Usuário / Login</span>
           </button>

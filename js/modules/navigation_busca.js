@@ -108,7 +108,9 @@ function aoDigitarBuscaGlobal(val) {
       const dados = await resp.json();
       if (!dados || !dados.success || !Array.isArray(dados.resultados)) return;
       renderPopoverBusca(dados.resultados, q);
-    } catch (_) {}
+    } catch (_err) {
+      if (popover) popover.style.display = 'none';
+    }
   }, 220);
 }
 
@@ -123,13 +125,13 @@ function renderPopoverBusca(resultados, termo) {
   }
 
   popover.innerHTML = resultados.map(r => `
-    <div onclick="selecionarItemBuscaGlobal('${r.rota}', '${r.id}')" style="padding:10px 14px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+    <button type="button" onclick="selecionarItemBuscaGlobal('${r.rota}', '${r.id}')" style="width:100%;text-align:left;background:var(--bg-surface);border:0;border-bottom:1px solid var(--aco-150);padding:10px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px" onmouseover="this.style.background='var(--aco-100)'" onmouseout="this.style.background='var(--bg-surface)'">
       <div style="min-width:0;flex:1">
-        <div style="font-weight:700;font-size:13px;color:#0f172a">${esc(r.titulo)}</div>
-        <div style="font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.subtitulo)}</div>
+        <div style="font-weight:700;font-size:13px;color:var(--texto-principal)">${esc(r.titulo)}</div>
+        <div style="font-size:11.5px;color:var(--texto-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.subtitulo)}</div>
       </div>
-      <span class="selo" style="font-size:10px;font-weight:700;background:#e0f2fe;color:#0369a1">${esc(r.badge)}</span>
-    </div>
+      <span class="selo selo-info" style="font-size:10px;font-weight:700">${esc(r.badge)}</span>
+    </button>
   `).join('');
   popover.style.display = 'block';
 }

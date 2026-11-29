@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T19:07:30-03:00",
+  "title": "Design System: Pátio-CRM Precision Industrial",
+  "extensions": {
+    "colorMeta": {
+      "cobalto-operacional": {
+        "role": "primary",
+        "displayName": "Azul Cobalto Operacional",
+        "canonical": "#2563eb",
+        "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#eff6ff"]
+      },
+      "ambar-sinalizacao": {
+        "role": "secondary",
+        "displayName": "Âmbar Sinalização",
+        "canonical": "#f59e0b",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fde68a", "#fffbeb"]
+      },
+      "verde-liberacao": {
+        "role": "secondary",
+        "displayName": "Verde Liberação",
+        "canonical": "#10b981",
+        "tonalRamp": ["#022c22", "#064e3b", "#047857", "#059669", "#10b981", "#34d399", "#a7f3d0", "#ecfdf5"]
+      },
+      "vermelho-bloqueio": {
+        "role": "tertiary",
+        "displayName": "Vermelho Bloqueio",
+        "canonical": "#ef4444",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#fecaca", "#fef2f2"]
+      },
+      "ardosia-aprovacao": {
+        "role": "tertiary",
+        "displayName": "Ardósia Aprovação",
+        "canonical": "#8b5cf6",
+        "tonalRamp": ["#2e1065", "#4c1d95", "#5b21b6", "#6d28d9", "#7c3aed", "#8b5cf6", "#ddd6fe", "#f5f3ff"]
+      },
+      "aco-900": {
+        "role": "neutral",
+        "displayName": "Aço Temperado Escala",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#e2e8f0", "#f8fafc"]
+      },
+      "canvas-patio": {
+        "role": "neutral",
+        "displayName": "Canvas Bancada Fria",
+        "canonical": "#f4f6f9",
+        "tonalRamp": ["#1e293b", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f4f6f9", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display KPI", "purpose": "Contadores executivos principais e destaque do Modo TV." },
+      "headline": { "displayName": "Headline de Seção", "purpose": "Títulos de quadros operacionais, modais e visões principais." },
+      "title": { "displayName": "Title Contextual", "purpose": "Sub-header contextual, grupos de OS e títulos de cartões." },
+      "body": { "displayName": "Body Operacional", "purpose": "Texto corrido, células de tabelas densas e campos de entrada." },
+      "label": { "displayName": "Label Técnico", "purpose": "Cabeçalhos de coluna, rótulos de formulário e badges semânticos." },
+      "mono": { "displayName": "Mono Tabular", "purpose": "Placas veiculares, números de OS, saldos físicos e valores em R$." }
+    },
+    "shadows": [
+      { "name": "sombra-xs", "value": "0 1px 2px rgba(15, 23, 42, 0.05)", "purpose": "Topbar fixa, barras de ações em lote e botões secundários." },
+      { "name": "sombra", "value": "0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px -1px rgba(15, 23, 42, 0.05)", "purpose": "Cartões operacionais, KPIs e cards de baia em repouso." },
+      { "name": "sombra-md", "value": "0 6px 14px -3px rgba(15, 23, 42, 0.09), 0 2px 6px -2px rgba(15, 23, 42, 0.05)", "purpose": "Elevação de hover em cards clicáveis, popovers e dropdowns." },
+      { "name": "sombra-folha", "value": "0 25px 50px -12px rgba(15, 23, 42, 0.32)", "purpose": "Folhas deslizantes e modais sobrepostos com backdrop-filter." }
+    ],
+    "motion": [
+      { "name": "ease-fast", "value": "140ms ease", "purpose": "Transição de cor, borda e fundo em botões, abas e inputs." },
+      { "name": "ease-sheet", "value": "240ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Abertura e fechamento suave de folhas modais (.folha) e backdrop (.vidro)." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "768px" },
+      { "name": "shell-mobile", "value": "840px" },
+      { "name": "lg", "value": "960px" },
+      { "name": "xl", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Comando principal da tela com chanfro tátil inferior e anel de foco acessível.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Nova Ordem de Serviço</button>",
+      "css": ".ds-btn-primary { border-radius: var(--raio-sm, 6px); padding: 7px 14px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; background: var(--brand-primary, #2563eb); color: #ffffff; border: 1px solid var(--brand-primary-hover, #1d4ed8); box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.2), 0 1px 2px rgba(15, 23, 42, 0.05); cursor: pointer; transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease; } .ds-btn-primary:hover { background: var(--brand-primary-hover, #1d4ed8); box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.985); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação complementar neutra em superfície clara com borda de aço.",
+      "html": "<button class=\"ds-btn-secondary\">Exportar Borderô</button>",
+      "css": ".ds-btn-secondary { border-radius: var(--raio-sm, 6px); padding: 7px 14px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; background: var(--bg-surface, #ffffff); color: var(--aco-700, #334155); border: 1px solid var(--borda-media, #cbd5e1); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); cursor: pointer; transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease; } .ds-btn-secondary:hover { background: var(--aco-100, #f8fafc); border-color: var(--aco-400, #94a3b8); color: var(--aco-900, #0f172a); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Action Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Ação crítica auditada como estorno compensatório ou bloqueio.",
+      "html": "<button class=\"ds-btn-danger\">Estornar Lançamento</button>",
+      "css": ".ds-btn-danger { border-radius: var(--raio-sm, 6px); padding: 7px 14px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; background: var(--tijolo-hover, #dc2626); color: #ffffff; border: 1px solid #b91c1c; box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.05); cursor: pointer; transition: background-color 0.14s ease, box-shadow 0.14s ease; } .ds-btn-danger:hover { background: #b91c1c; box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Operational Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo de entrada técnico com rótulo explícito e foco de alto contraste.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Placa do Cavalo / Carreta</span><input class=\"ds-input\" type=\"text\" value=\"BRA2E19\" /></label>",
+      "css": ".ds-field-wrap { display: block; max-width: 260px; } .ds-field-label { display: block; font-size: 12px; font-weight: 600; color: var(--texto-secundario, #334155); margin-bottom: 4px; } .ds-input { display: block; width: 100%; padding: 8px 11px; border-radius: var(--raio-sm, 6px); border: 1px solid var(--aco-300, #cbd5e1); background: var(--bg-surface, #ffffff); color: var(--texto-principal, #0f172a); font-size: 13.5px; font-family: var(--mono, monospace); font-weight: 700; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-input:hover { border-color: var(--borda-forte, #94a3b8); } .ds-input:focus-visible { border-color: var(--focus-ring, #2563eb); outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 1px; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); }"
+    },
+    {
+      "name": "Filter Chip with Counter",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Pílula de filtro rápido por estágio operacional com contagem tabular.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Aguardando Peça <span class=\"ds-chip-count\">04</span></button>",
+      "css": ".ds-chip { border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; background: var(--bg-surface, #ffffff); color: var(--aco-700, #334155); border: 1px solid var(--borda-media, #cbd5e1); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; } .ds-chip:hover { background: var(--aco-150, #f1f5f9); border-color: var(--aco-400, #94a3b8); color: var(--aco-900, #0f172a); } .ds-chip[aria-pressed=\"true\"] { background: var(--brand-primary, #2563eb); color: #ffffff; border-color: var(--brand-primary, #2563eb); } .ds-chip:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 2px; } .ds-chip-count { font-family: var(--mono, monospace); font-size: 11px; font-variant-numeric: tabular-nums; opacity: 0.92; }"
+    },
+    {
+      "name": "Sidebar Navigation Link",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Item de navegação no cromo escuro da barra lateral fixa.",
+      "html": "<div class=\"ds-nav-demo\"><button class=\"ds-nav-link ds-active\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/></svg>Pátio &amp; Boxes</button></div>",
+      "css": ".ds-nav-demo { background: #0f172a; padding: 8px; border-radius: 8px; width: 220px; } .ds-nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: #cbd5e1; font-size: 13px; font-weight: 600; border-radius: 6px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-link:hover { background: rgba(255, 255, 255, 0.07); color: #ffffff; } .ds-nav-link.ds-active { background: rgba(37, 99, 235, 0.24); color: #ffffff; border-color: rgba(59, 130, 246, 0.55); font-weight: 700; } .ds-nav-link:focus-visible { outline: 2px solid #93c5fd; outline-offset: -2px; }"
+    },
+    {
+      "name": "Heavy-Bay Box Card",
+      "kind": "card",
+      "refersTo": "card-box",
+      "description": "Cartão assinatura de baia física com etiqueta de box, placa Mercosul, status acessível e valor tabular.",
+      "html": "<article class=\"ds-box-card\" tabindex=\"0\"><div class=\"ds-box-top\"><div class=\"ds-tag-box\">BOX-02<small>VALETA</small></div><div><span class=\"ds-plate\">BRA2E19</span><div class=\"ds-model\">Scania R450 6x2 • Suspensão Traseira</div><div class=\"ds-client\">Transvale Logística Pesada</div></div></div><div class=\"ds-box-foot\"><span class=\"ds-badge-exec\"><span class=\"ds-dot\"></span>Em Execução</span><span class=\"ds-val\">R$ 4.850,00</span></div></article>",
+      "css": ".ds-box-card { background: var(--bg-surface, #ffffff); border-radius: var(--raio, 10px); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07); padding: 15px; border: 1px solid var(--borda-suave, #e2e8f0); max-width: 340px; cursor: pointer; transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease; } .ds-box-card:hover { border-color: var(--borda-media, #cbd5e1); box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.09); transform: translateY(-2px); } .ds-box-card:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 2px; } .ds-box-top { display: flex; align-items: flex-start; gap: 10px; } .ds-tag-box { background: #0f172a; color: #ffffff; border-radius: 7px; padding: 5px 8px; font-family: var(--mono, monospace); font-size: 11px; font-weight: 700; line-height: 1.1; text-align: center; } .ds-tag-box small { display: block; font-size: 9px; color: #cbd5e1; font-weight: 500; margin-top: 2px; } .ds-plate { font-family: var(--mono, monospace); font-size: 13px; font-weight: 800; letter-spacing: 0.05em; background: #ffffff; color: #0f172a; border: 1.5px solid #94a3b8; border-radius: 5px; padding: 1px 7px; display: inline-block; } .ds-model { font-size: 13.5px; font-weight: 600; margin-top: 4px; color: #0f172a; } .ds-client { font-size: 12px; color: #475569; } .ds-box-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; } .ds-badge-exec { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; display: inline-flex; align-items: center; gap: 5px; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block; } .ds-val { font-family: var(--mono, monospace); font-weight: 700; font-size: 14px; color: #0f172a; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Painel Tático de Pátio",
+    "overview": "O sistema visual do Pátio-CRM opera como o console tático de uma oficina de linha pesada: cada superfície existe para informar instantaneamente onde está cada caminhão, qual baia está travada por peça, quanto entrou no caixa e o que aguarda liberação na portaria. A estética é instrumental, densa na medida certa e sóbria — priorizando contraste nítido entre cromo escuro de navegação e bancada clara de trabalho, leitura numérica tabular imediata e sinalização semântica sem ambiguidade.\n\nA linguagem rejeita explicitamente clichês visuais de templates SaaS gerados por IA: gradientes roxo-azul decorativos, brilhos cromáticos difusos (dark glow de offset zero), pílulas decorativas de eyebrow acima de títulos gigantes, cartões aninhados dentro de cartões sem função estrutural e textos secundários em cinza lavado ilegível sob luz de galpão. Quando uma cor saturada aparece na tela, ela carrega significado operacional real — ação primária da marca, execução liberada, gargalo de peça, aguardo de aprovação ou bloqueio de segurança.\n\nO mesmo vocabulário tático adapta-se a quatro cenas reais de operação: o monitor largo da recepção/gerência, o celular ou tablet sob toque rápido no box e na portaria, o painel escuro à distância do Modo TV no pátio e a folha A4 limpa de impressão documental.",
+    "keyCharacteristics": [
+      "Contraste arquitetural entre navegação em cromo escuro e área operacional clara em aço frio.",
+      "Sinalização semântica de leitura instantânea com pares fundo/texto calibrados para WCAG AA (>= 4.5:1).",
+      "Tipografia nativa de zero latência combinada a fonte monoespaçada tabular para placas, OS, horas e valores monetários.",
+      "Componentes táteis e diretos, com alvos ampliados automaticamente em telas de toque (pointer: coarse).",
+      "Suporte nativo ao Motor Camaleão White-Label sem comprometer a semântica de alerta e bloqueio."
+    ],
+    "rules": [
+      {
+        "name": "The Tactical Signal Rule",
+        "body": "Cores saturadas nunca são usadas como ornamento de fundo: verde significa liberado/quitado, âmbar significa gargalo/atenção, vermelho significa bloqueio/risco e violeta significa aguardo de aprovação externa.",
+        "section": "colors"
+      },
+      {
+        "name": "The Camaleão Safety Rule",
+        "body": "A personalização White-Label altera apenas a família --brand-primary (--petroleo); tokens de segurança (--verde, --sinal, --tijolo) e textos de contraste permanecem imutáveis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money & Plate Rule",
+        "body": "Toda placa veicular, código de OS, cronômetro de box, quantidade de peça e valor monetário deve usar font-variant-numeric: tabular-nums (e --mono quando identificador técnico) para alinhamento vertical perfeito em listas e tabelas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cold-Slate Shadow Rule",
+        "body": "Sombras usam exclusivamente tinta neutra fria (rgba(15, 23, 42, ...)); halos neon e box-shadow coloridos difusos de offset zero são proibidos.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Single Container Rule",
+        "body": "Dados dentro de um .card organizam-se por espaçamento, tipografia e linhas divisórias (1px solid #e2e8f0), evitando empilhar cartões com sombra dentro de outros cartões.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar tokens CSS de css/variables.css (--aco-*, --brand-primary, --verde-*, --sinal-*, --tijolo-*) em qualquer novo módulo, inclusive em páginas públicas e modais.",
+      "Do garantir razão de contraste mínima WCAG AA (>= 4.5:1) em todos os selos, botões (incluindo estado :hover), subtítulos e rodapés.",
+      "Do aplicar .mono ou .num (font-variant-numeric: tabular-nums) em placas, contadores, quantidades de estoque, CNPJs e valores financeiros.",
+      "Do preservar alvos de toque mínimos (>= 40px) para controles de chão de fábrica em dispositivos móveis e respeitar prefers-reduced-motion.",
+      "Do manter a hierarquia semântica contínua de cabeçalhos (h1 → h2 → h3) e aria-label / <label> explícitos em todos os campos e botões de ícone."
+    ],
+    "donts": [
+      "Don't aplicar barras grossas unilaterais (border-left: 3px/4px ou border-top: 3px) colidindo com cantos arredondados; prefira fundo tonal sutil, borda completa de 1px, ponto indicador interno ou barra em canto reto.",
+      "Don't usar box-shadow colorido de offset zero (dark glow), gradientes neon SaaS ou curvas elásticas exageradas (bounce-easing).",
+      "Don't bloquear o zoom de acessibilidade no mobile com maximum-scale=1 ou user-scalable=no.",
+      "Don't inserir eyebrow chips ou kickers em caixa alta espaçada imediatamente acima de títulos h1 em páginas públicas e modais.",
+      "Don't aninhar .card com borda e sombra dentro de outro .card quando um divisor simples (border-top) ou espaçamento resolve a hierarquia."
+    ]
+  }
+}

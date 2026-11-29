@@ -46,6 +46,8 @@
 
   function formatarHoraSimples(dataOuIso) {
     if (!dataOuIso) return '--:--';
+    const str = String(dataOuIso).trim();
+    if (/^\d{2}:\d{2}/.test(str)) return str.slice(0, 5);
     try {
       const d = new Date(dataOuIso);
       return isNaN(d.getTime()) ? '--:--' : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -91,10 +93,10 @@
       <!-- KPI 5: Alertas Críticos P1 -->
       <div class="card kpi-card-op">
         <div class="mini kpi-titulo">ALERTAS CRÍTICOS (P1)</div>
-        <div class="kpi-valor num" style="color:${((resumo.alertas && resumo.alertas.p1 > 0) ? 'var(--tijolo)' : 'var(--aco-400)')}">
-          ${(resumo.alertas && resumo.alertas.p1) || 0}
+        <div class="kpi-valor num" style="color:${(((resumo.alertas && (resumo.alertas.p1 ?? resumo.alertas.porPrioridade?.P1)) > 0) ? 'var(--tijolo)' : 'var(--aco-400)')}">
+          ${(resumo.alertas && (resumo.alertas.p1 ?? resumo.alertas.porPrioridade?.P1)) || 0}
         </div>
-        <div class="mini kpi-sub">${(resumo.alertas && resumo.alertas.total) || 0} alertas totais no pátio</div>
+        <div class="mini kpi-sub">${(resumo.alertas && (resumo.alertas.total ?? resumo.alertas.totalAtivos)) || 0} alertas totais no pátio</div>
       </div>
 
       <!-- KPI 6: Maior Gargalo Ativo -->

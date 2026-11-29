@@ -44,6 +44,21 @@ function debounceSearch(fn, ms = 250) {
   _searchTimer = setTimeout(fn, ms);
 }
 
+function modalConfirmacaoRemoverDemo() {
+  return `<div class="card card-p" style="max-width:480px;margin:0 auto;text-align:center">
+    <h3 style="margin:0 0 10px">Remover Dados de Demonstração</h3>
+    <p class="suave" style="margin:0 0 16px">Deseja remover todos os dados fictícios de exemplo desta oficina?</p>
+    <div style="display:flex;justify-content:center;gap:10px">
+      <button type="button" class="btn btn-secundario" data-act="fechar">Cancelar</button>
+      <button type="button" class="btn btn-perigo" onclick="executarLimpezaDadosDemoConfirmada()">Confirmar Exclusão dos Dados de Demonstração</button>
+    </div>
+  </div>`;
+}
+
+function executarLimpezaDadosDemoConfirmada() {
+  if (typeof executarZerarBaseOperacionalConfirmada === 'function') return executarZerarBaseOperacionalConfirmada();
+}
+
 function abrirModalConfirmacaoRemoverDemo() {
   if (typeof abrirModalConfirmacaoZerarBase === 'function') return abrirModalConfirmacaoZerarBase();
   if (typeof abrirFolha === 'function') abrirFolha(modalConfirmacaoRemoverDemo);

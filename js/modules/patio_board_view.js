@@ -1,5 +1,5 @@
 /* =====================================================================
-   PÁTIO CRM — VISÃO DE QUADRO DE SERVIÇOS (MONDAY BOARD)
+   PÁTIO CRM — VISÃO DE QUADRO AGRUPADO DE SERVIÇOS (PRECISION INDUSTRIAL)
    Submódulo extraído de js/modules/patio_render.js (< 350 linhas)
    ===================================================================== */
 
@@ -8,86 +8,80 @@ function renderPatioBoardView(filtradas = [], visao = 'monday') {
     return '';
   }
   const fnBoard = typeof renderMondayBoard === 'function' ? renderMondayBoard : MondayBoard.renderMondayBoard;
+  const safeEsc = typeof esc === 'function' ? esc : (s => String(s || ''));
+  const safeIco = typeof ico === 'function' ? ico : () => '';
+  const isMec = typeof isPerfilMecanico === 'function' ? isPerfilMecanico() : false;
 
-  const mapOSToMonday = (o) => {
+  const mapOSToBoard = (o) => {
     const v = typeof V === 'function' ? V(o.vei) : (o.veiculo || {});
     const c = typeof C === 'function' ? C(o.cli) : (o.cliente || {});
     const b = typeof B === 'function' ? B(o.box) : (o.boxObj || {});
     const total = typeof totOS === 'function' ? totOS(o) : (Number(o.total) || 0);
 
     let stLabel = 'Na Fila';
-    let stColor = '#0086c0';
+    let stColor = '#2563eb';
     if (o.etapaPatio === 'pausado_gargalo' || o.st === 'peca') {
       stLabel = 'Pausado / Peça';
-      stColor = '#e2445c';
+      stColor = '#b91c1c';
     } else if (o.etapaPatio === 'em_execucao' || o.st === 'executando') {
       stLabel = 'Em Execução';
-      stColor = '#00c875';
+      stColor = '#047857';
     } else if (o.etapaPatio === 'pronto_retirada' || o.st === 'finalizada') {
       stLabel = 'Pronto / Concluído';
-      stColor = '#00a35c';
+      stColor = '#059669';
     } else if (o.st === 'aprovacao') {
       stLabel = 'Orçamento / Aprovação';
-      stColor = '#fdab3d';
+      stColor = '#92400e';
     }
 
     const stChk = o.statusChecklist || (o.checklistTecnico && o.checklistTecnico.status);
-    const vistoriaTxt = stChk === 'aprovado' ? '🛡️ Vistoria OK' : (stChk === 'reprovado_critico' ? '⚠️ Falha' : '○ Pendente');
-    const vistoriaCor = stChk === 'aprovado' ? '#047857' : (stChk === 'reprovado_critico' ? '#b91c1c' : '#64748b');
+    const vistoriaClasse = stChk === 'aprovado' ? 'selo-bom' : (stChk === 'reprovado_critico' ? 'selo-perigo' : 'selo-neutro');
+    const vistoriaTxt = stChk === 'aprovado' ? 'Vistoria OK' : (stChk === 'reprovado_critico' ? 'Falha Crítica' : 'Inspecionar');
 
     return {
       id: o.id,
       raw: o,
       osInfo: `
         <div style="display:flex;align-items:center;gap:8px">
-          <span class="placa" style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:4px;font-weight:700">
-            ${(v && v.placa) || o.placa || 'SEM-PLACA'}
-          </span>
+          <span class="placa">${safeEsc((v && v.placa) || o.placa || 'SEM-PLACA')}</span>
           <div>
-            <div style="font-weight:700;color:var(--monday-text-dark,#323338)">OS #${o.num || o.id}</div>
-            <div class="mini" style="color:#64748b">${(v && v.modelo) || 'Linha Pesada'}</div>
+            <div style="font-weight:700;color:var(--texto-principal)">OS #${safeEsc(o.num || o.id)}</div>
+            <div class="mini">${safeEsc((v && v.modelo) || 'Linha Pesada')}</div>
           </div>
-        </div>
-      `,
+        </div>`,
       cliente: `
-        <span class="monday-chip monday-chip-blue" title="${(c && c.nome) || 'Cliente'}">
-          <span>🏢</span>
-          <span>${(c && (c.fantasia || c.nome)) || 'Cliente Particular'}</span>
-        </span>
-      `,
+        <span class="monday-chip monday-chip-blue" title="${safeEsc((c && c.nome) || 'Cliente')}">
+          <span>${safeEsc((c && (c.fantasia || c.nome)) || 'Cliente Particular')}</span>
+        </span>`,
       box: (b && b.nome) ? `
-        <span class="monday-chip monday-chip-purple">
-          <span>🏗️</span>
-          <span>${b.nome.split('—')[0].trim()}</span>
-        </span>
-      ` : '<span style="color:#94a3b8">Pátio Livre</span>',
-      mecanico: o.mecanico ? `
+        <span class="monday-chip">
+          <span class="mono" style="font-weight:700">${safeEsc(b.nome.split('—')[0].trim())}</span>
+        </span>` : '<span class="mini">Pátio Livre</span>',
+      mecanico: (o.mecanico || o.mec) ? `
         <span class="monday-chip monday-chip-amber">
-          <span>👨‍🔧</span>
-          <span>${o.mecanico}</span>
-        </span>
-      ` : '<span style="color:#94a3b8">—</span>',
+          <span>${safeEsc(o.mecanico || o.mec)}</span>
+        </span>` : '<span class="mini">—</span>',
       status: { label: stLabel, color: stColor },
       checklist: `
-        <span style="font-size:11.5px;font-weight:600;color:${vistoriaCor}">
+        <button type="button" class="selo ${vistoriaClasse} btn-acao-rapida-patio" data-act="aprovar-checklist-os" data-id="${safeEsc(o.id)}" title="Abrir inspeção técnica de suspensão e freios">
           ${vistoriaTxt}
-        </span>
-      `,
+        </button>`,
       total: total,
       whatsapp: (c && c.fone) || '',
       acoes: `
-        <div style="display:inline-flex;gap:4px">
-          <button class="btn btn-primario" data-act="abrir-os" data-id="${o.id}" style="font-size:11px;padding:3px 8px;height:26px" title="Abrir Folha da OS">
+        <div style="display:inline-flex;gap:6px;align-items:center">
+          <button type="button" class="btn btn-primario btn-acao-rapida-patio" data-act="abrir-os" data-id="${safeEsc(o.id)}" title="Abrir Folha da OS">
             Abrir OS
           </button>
           ${(o.etapaPatio === 'pausado_gargalo' || o.st === 'peca') ? `
-            <button class="btn btn-sucesso" data-act="retomar-os-gargalo" data-id="${o.id}" style="font-size:11px;padding:3px 8px;height:26px" title="Retomar">▶️</button>
+            <button type="button" class="btn btn-sucesso btn-acao-rapida-patio" data-act="retomar-os-gargalo" data-id="${safeEsc(o.id)}" aria-label="Retomar OS ${safeEsc(o.num || o.id)}" title="Peça chegou: retomar execução">Retomar</button>
           ` : `
-            <button class="btn btn-secundario" data-act="pausar-os-gargalo" data-id="${o.id}" style="font-size:11px;padding:3px 8px;height:26px;color:#b91c1c" title="Pausar por Gargalo">⏸</button>
+            <button type="button" class="btn btn-secundario btn-acao-rapida-patio" data-act="pausar-os-gargalo" data-id="${safeEsc(o.id)}" aria-label="Pausar OS ${safeEsc(o.num || o.id)} por gargalo" title="Sinalizar parada por peça ou gargalo" style="color:var(--tijolo-texto)">Pausar</button>
           `}
-          <button class="btn btn-secundario" data-act="copiar-aviso-os" data-id="${o.id}" style="font-size:11px;padding:3px 8px;height:26px" title="Copiar Aviso WhatsApp">📲</button>
-        </div>
-      `
+          <button type="button" class="btn btn-secundario btn-acao-rapida-patio" data-act="copiar-aviso-os" data-id="${safeEsc(o.id)}" aria-label="Copiar aviso WhatsApp da OS ${safeEsc(o.num || o.id)}" title="Copiar aviso para WhatsApp">
+            ${safeIco('zap', 13) || 'WhatsApp'}
+          </button>
+        </div>`
     };
   };
 
@@ -98,65 +92,60 @@ function renderPatioBoardView(filtradas = [], visao = 'monday') {
 
   const columns = [
     { key: 'osInfo', label: 'Veículo & OS', width: '210px' },
-    { key: 'cliente', label: 'Cliente / Frota', width: '180px' },
-    { key: 'box', label: 'Box Alocado', width: '140px' },
-    { key: 'mecanico', label: 'Mecânico', width: '140px' },
-    { key: 'status', label: 'Situação da OS', type: 'status', width: '160px', aggregator: 'distribution' },
+    { key: 'cliente', label: 'Cliente / Frota', width: '170px' },
+    { key: 'box', label: 'Baia / Box', width: '115px' },
+    { key: 'mecanico', label: 'Mecânico', width: '130px' },
+    { key: 'status', label: 'Situação da OS', type: 'status', width: '155px', aggregator: 'distribution' },
     { key: 'checklist', label: 'Vistoria Técnica', width: '130px' },
-    { key: 'total', label: 'Total Estimado', type: 'money', width: '130px', aggregator: 'sum' },
-    { key: 'whatsapp', label: 'Contato Frotista', type: 'phone', width: '160px', flag: '🇧🇷' },
-    { key: 'acoes', label: 'Ações Chão', type: 'actions', width: '160px', align: 'center' }
+    ...(!isMec ? [{ key: 'total', label: 'Total Estimado', type: 'money', width: '130px', aggregator: 'sum' }] : []),
+    { key: 'whatsapp', label: 'Contato Frota', type: 'phone', width: '150px', flag: '🇧🇷' },
+    { key: 'acoes', label: 'Ações Rápidas', type: 'actions', width: '205px', align: 'center' }
   ];
 
   const groups = [
     {
       id: 'execucao',
       title: 'Em Atendimento nos Boxes (Chão de Fábrica)',
-      color: '#00c875',
-      items: osExecucao.map(mapOSToMonday),
+      color: 'var(--verde-texto)',
+      items: osExecucao.map(mapOSToBoard),
       addLabel: '+ Nova OS no Box',
       onAdd: "document.querySelector('[data-act=nova-os]')?.click() || (typeof abrirModalNovaOS==='function'&&abrirModalNovaOS())"
     },
     {
       id: 'gargalos',
       title: 'Atenção Operacional & Parados por Peça',
-      color: '#e2445c',
-      items: osGargalo.map(mapOSToMonday),
-      addLabel: '+ Sinalizar Gargalo',
-      onAdd: "torrada('Utilize o botão pausar na OS em atendimento para sinalizar gargalo.');"
+      color: 'var(--tijolo-texto)',
+      items: osGargalo.map(mapOSToBoard)
     },
     {
       id: 'entrada',
       title: 'Triagem, Fila & Aguardando Aprovação',
-      color: '#0086c0',
-      items: osEntrada.map(mapOSToMonday),
+      color: 'var(--brand-primary)',
+      items: osEntrada.map(mapOSToBoard),
       addLabel: '+ Nova Entrada de Veículo',
       onAdd: "document.querySelector('[data-act=nova-os]')?.click() || (typeof abrirModalNovaOS==='function'&&abrirModalNovaOS())"
     },
     {
       id: 'prontos',
       title: 'Vistoria Concluída & Prontos para Entrega',
-      color: '#00a35c',
-      items: osFinalizadas.map(mapOSToMonday),
-      addLabel: '+ Consultar Histórico'
+      color: 'var(--aco-700)',
+      items: osFinalizadas.map(mapOSToBoard)
     }
   ];
 
-  const safeEsc = typeof esc === 'function' ? esc : (s => String(s || ''));
-
   return fnBoard({
     title: 'Pátio Operacional & Boxes de Oficina',
-    badge: `${filtradas.length} Veículos no Pátio`,
+    badge: `${filtradas.length} veículo(s)`,
     views: [
-      { id: 'monday', label: 'Quadro de Serviços', icon: '📋' },
-      { id: 'boxes', label: 'Boxes Físicos', icon: '🏗️' }
+      { id: 'monday', label: 'Quadro Agrupado', icon: safeIco('lista', 14) },
+      { id: 'boxes', label: 'Boxes Físicos', icon: safeIco('patio', 14) }
     ],
     activeView: visao,
     onViewChange: `(function(v){if(!S.ui)S.ui={};S.ui.visaoPatio=v;if(typeof render==='function')render();})`,
-    newButtonLabel: '+ Nova OS',
-    onNewItem: "document.querySelector('[data-act=nova-os]')?.click() || (typeof abrirModalNovaOS==='function'&&abrirModalNovaOS())",
     onSearch: `(function(v){if(!S.ui)S.ui={};S.ui.buscaPlaca=v;if(typeof render==='function')render();})`,
     searchValue: safeEsc((typeof S !== 'undefined' && S?.ui?.buscaPlaca) || ''),
+    embedded: true,
+    selectable: false,
     groups: groups,
     columns: columns
   });
@@ -164,4 +153,3 @@ function renderPatioBoardView(filtradas = [], visao = 'monday') {
 
 if (typeof window !== 'undefined') window.renderPatioBoardView = renderPatioBoardView;
 if (typeof globalThis !== 'undefined') globalThis.renderPatioBoardView = renderPatioBoardView;
-

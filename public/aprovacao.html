@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aprovação de Orçamento — Pátio CRM</title>
   <style>
     :root {
@@ -10,9 +10,9 @@
       --card-bg: #161b22;
       --border: #30363d;
       --text: #e6edf3;
-      --text-muted: #8b949e;
-      --primary: #238636;
-      --primary-hover: #2ea043;
+      --text-muted: #9ca3af;
+      --primary: #15803d;
+      --primary-hover: #166534;
       --accent: #f78166;
       --warning: #d29922;
       --danger: #da3633;
@@ -280,14 +280,15 @@
     }
 
     .spinner {
-      display: inline-block;
       width: 32px;
       height: 32px;
       border: 3px solid rgba(255,255,255,0.2);
       border-radius: 50%;
       border-top-color: var(--info);
-      animation: spin 1s ease-in-out infinite;
-      margin-bottom: 16px;
+      margin: 0 auto 16px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .spinner { animation: spin 1s ease-in-out infinite; }
     }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -296,9 +297,8 @@
 
   <div class="container">
     <header>
-      <div class="logo-badge">Pátio CRM • Linha Pesada</div>
       <h1 id="oficinaNome">Oficina Mecânica</h1>
-      <p style="color: var(--text-muted); font-size: 14px;" id="subtitulo">Aprovação Digital de Orçamento</p>
+      <p style="color: var(--text-muted); font-size: 14px;" id="subtitulo">Aprovação Digital de Orçamento · Pátio CRM Linha Pesada</p>
     </header>
 
     <div id="loading">
@@ -412,9 +412,7 @@
   </div>
 
   <!-- Modal de Zoom da Foto -->
-  <div class="modal" id="imageModal" onclick="this.style.display='none'">
-    <img id="modalImg" src="" alt="Foto detalhada">
-  </div>
+  <div class="modal" id="imageModal" onclick="this.style.display='none'"></div>
 
   <script>
     let token = '';
@@ -497,8 +495,13 @@
             img.src = f.fotoBase64 || f.url;
             img.className = 'photo-thumb';
             img.onclick = () => {
-              document.getElementById('modalImg').src = img.src;
-              document.getElementById('imageModal').style.display = 'flex';
+              const modal = document.getElementById('imageModal');
+              modal.innerHTML = '';
+              const fullImg = document.createElement('img');
+              fullImg.src = img.src;
+              fullImg.alt = 'Foto detalhada da inspeção';
+              modal.appendChild(fullImg);
+              modal.style.display = 'flex';
             };
             pGrid.appendChild(img);
           });

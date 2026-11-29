@@ -101,20 +101,20 @@
     return `
       <div class="painel-boxes-gargalos">
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;margin-bottom:16px">
-          <div class="card card-p" style="border-left:4px solid #3b82f6">
+          <div class="card card-p" style="border:1px solid var(--azul-borda)">
             <div style="font-size:11px;color:var(--aco-500);text-transform:uppercase">Taxa de Ocupação</div>
-            <div style="font-size:22px;font-weight:700;color:#1e40af">${taxaOcupacao}%</div>
+            <div style="font-size:22px;font-weight:700;color:var(--azul-texto)">${taxaOcupacao}%</div>
             <div style="font-size:11px;color:var(--aco-500)">${ocupados + travados} de ${totalBoxes} boxes ativos</div>
           </div>
-          <div class="card card-p" style="border-left:4px solid #22c55e">
+          <div class="card card-p" style="border:1px solid var(--verde-borda)">
             <div style="font-size:11px;color:var(--aco-500);text-transform:uppercase">Boxes Livres</div>
-            <div style="font-size:22px;font-weight:700;color:#166534">${livres}</div>
+            <div style="font-size:22px;font-weight:700;color:var(--verde-texto)">${livres}</div>
             <div style="font-size:11px;color:var(--aco-500)">Disponíveis para entrada</div>
           </div>
-          <div class="card card-p" style="border-left:4px solid #ef4444">
+          <div class="card card-p" style="border:1px solid var(--tijolo-borda)">
             <div style="font-size:11px;color:var(--aco-500);text-transform:uppercase">Boxes Travados</div>
-            <div style="font-size:22px;font-weight:700;color:#991b1b">${travados}</div>
-            <div style="font-size:11px;color:#dc2626">SLA Estourados: ${estourados}</div>
+            <div style="font-size:22px;font-weight:700;color:var(--tijolo-texto)">${travados}</div>
+            <div style="font-size:11px;color:var(--tijolo-texto)">SLA Estourados: ${estourados}</div>
           </div>
         </div>
 
@@ -165,8 +165,8 @@
             </select>
           </div>
           <div style="margin-bottom:14px">
-            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Motivo da Transferência:</label>
-            <input type="text" id="txt-motivo-transf" class="form-input" value="Molas arqueadas; transferido para alinhamento" style="width:100%">
+            <label for="txt-motivo-transf" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Motivo da Transferência:</label>
+            <input type="text" id="txt-motivo-transf" class="form-input" placeholder="Ex: Molas arqueadas; transferido para alinhamento" style="width:100%">
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px">
             <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>

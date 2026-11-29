@@ -98,7 +98,9 @@ function instalarPacoteIndependente(options = {}) {
 
 if (require.main === module) {
   try {
-    instalarPacoteIndependente();
+    const idx = process.argv.indexOf('--target');
+    const cliTarget = idx !== -1 && process.argv[idx + 1] ? process.argv[idx + 1] : undefined;
+    instalarPacoteIndependente({ targetDir: cliTarget });
     process.exit(0);
   } catch (err) {
     console.error('Falha na instalação:', err.message);

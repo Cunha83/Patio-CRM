@@ -153,7 +153,7 @@ const BLOCKED_PATTERNS = [
   /node_modules/i
 ];
 
-const ALLOWED_JS_DIRS = ['js', 'modules'];
+const ALLOWED_JS_DIRS = ['js', 'modules', 'vendor'];
 
 app.use((req, res, next) => {
   let cleanPath;

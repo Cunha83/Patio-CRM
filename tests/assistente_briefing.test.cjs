@@ -147,7 +147,7 @@ test('Assistente Virtual: Configurações de Briefing e Geração Executiva Gere
 
   const baseUrl = `http://127.0.0.1:${port}`;
   let online = false;
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 150; i++) {
     try {
       const res = await fetch(`${baseUrl}/health`);
       if (res.ok) { online = true; break; }

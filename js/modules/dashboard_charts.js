@@ -62,13 +62,60 @@
     }
   }
 
+  function construirGraficosFallback(painel) {
+    const rb = (painel.resumo && painel.resumo.boxes) || {};
+    const est = painel.estagios || {};
+    const osList = (typeof S !== 'undefined' && Array.isArray(S?.os)) ? S.os : [];
+    const dataBaseStr = (painel.resumo && painel.resumo.data) || (typeof hoje === 'function' ? hoje() : new Date().toISOString().slice(0, 10));
+    const baseDate = new Date(dataBaseStr + 'T12:00:00');
+    const diasLabels = [];
+    const previstas = [];
+    const realizadas = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(baseDate.getTime() - i * 86400000);
+      const iso = isNaN(d.getTime()) ? dataBaseStr : d.toISOString().slice(0, 10);
+      diasLabels.push(iso.slice(8, 10) + '/' + iso.slice(5, 7));
+      previstas.push(osList.filter(o => (o.prev || o.promessaEntrega?.data) === iso).length);
+      realizadas.push(osList.filter(o => o.st === 'finalizada' && String(o.fechamento || o.concluidoEm || o.atualizadoEm || o.abertura || '').startsWith(iso)).length);
+    }
+    const mecMap = new Map();
+    (Array.isArray(painel.boxes) ? painel.boxes : []).forEach(b => {
+      if (b.status !== 'livre' && b.mecanico && b.mecanico !== 'A definir') {
+        mecMap.set(b.mecanico, (mecMap.get(b.mecanico) || 0) + Math.max(0.5, Number(b.tempoNoBoxHoras) || 1));
+      }
+    });
+    if (mecMap.size === 0) {
+      osList.filter(o => o.mec && o.mec !== 'A definir').slice(0, 6).forEach(o => {
+        mecMap.set(o.mec, (mecMap.get(o.mec) || 0) + 1.5);
+      });
+    }
+    const prodLabels = mecMap.size > 0 ? Array.from(mecMap.keys()) : ['Sem apontamentos'];
+    const prodHoras = mecMap.size > 0 ? Array.from(mecMap.values()).map(v => Number(v.toFixed(1))) : [0];
+    const emExec = Math.max(0, (rb.ocupados || 0) - (rb.bloqueadosPeca || 0));
+    return {
+      ocupacaoBoxes: {
+        labels: ['Em Execução', 'Livres', 'Bloq. Peça'],
+        data: [emExec, rb.livres || 0, rb.bloqueadosPeca || 0],
+        cores: ['#2563eb', '#10b981', '#f59e0b']
+      },
+      gargalosEstagio: {
+        labels: ['Fila', 'Diagnóstico', 'Aprovação', 'Executando', 'Peça', 'Prontos Hoje'],
+        data: [est.fila || 0, est.diagnostico || 0, est.aprovacao || 0, est.executando || 0, est.peca || 0, est.finalizadaHoje || 0],
+        cores: ['#64748b', '#0284c7', '#7c3aed', '#2563eb', '#d97706', '#059669']
+      },
+      entregasSemana: { labels: diasLabels, previstas, realizadas },
+      produtividadeMecanicos: { labels: prodLabels, horas: prodHoras }
+    };
+  }
+
   // Inicialização dos 4 quadrantes de gráficos
   function inicializarGraficosOperacionais(painelParam) {
     if (typeof Chart === 'undefined') return;
     destruirGraficosOperacionais();
 
     const painel = painelParam || (typeof window !== 'undefined' && window._painel) || {};
-    const graf = painel.graficos || {};
+    const fallback = construirGraficosFallback(painel);
+    const graf = Object.assign({}, fallback, painel.graficos || {});
 
     // 1. Rosca: Ocupação de Boxes
     const canvasBoxes = document.getElementById('chart-boxes-op');
