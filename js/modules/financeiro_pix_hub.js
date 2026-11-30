@@ -5,14 +5,13 @@
 function blocoHubRecebimentos() {
   const subAba = S.ui.subAbaHubRec || 'pix';
   const cfg = S.cfg || {};
-  const pixCfg = cfg.pix || {
-    contaDestino: 'Banco Itaú — Ag 0142 C/C 12345-6',
-    chavePix: '12.345.678/0001-90',
-    tipoChave: 'CNPJ',
-    multaPercent: 2.00,
-    jurosPercent: 1.00,
-    diasCarencia: 1
+  const pixCfg = (cfg.pix && typeof cfg.pix === 'object') ? cfg.pix : {
+    contaDestino: '', chavePix: cfg.chavePix || '', tipoChave: 'cnpj',
+    multaPercent: 2.00, jurosPercent: 1.00, diasCarencia: 1
   };
+  const webhookAtivo = Boolean(cfg.webhookUrl && (pixCfg.chavePix || cfg.chavePix));
+  const transacoes = Array.isArray(S.pix_transacoes) ? S.pix_transacoes : [];
+  const contasCaixa = Array.isArray(S.contasCaixa) ? S.contasCaixa : [];
 
   return `
   <!-- FRENTE 4: SUB-ABAS DO HUB DE RECEBIMENTOS -->
@@ -41,7 +40,7 @@ function blocoHubRecebimentos() {
     <div class="card" style="padding:0;overflow:hidden;border:1px solid #cbd5e1;box-shadow:0 1px 3px rgba(0,0,0,0.05)">
       <div style="padding:14px 18px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center">
         <h3 style="margin:0;font-size:14px;font-weight:700;color:#0f172a">Últimos Recebimentos & QR Codes Gerados</h3>
-        <span class="selo selo-aprovacao" style="font-size:11px">Webhook Conectado</span>
+        <span class="selo ${webhookAtivo ? 'selo-bom' : 'selo-alerta'}" style="font-size:11px">${webhookAtivo ? 'Webhook Configurado' : 'Webhook Pendente'}</span>
       </div>
       <div class="tabela-responsiva">
         <table class="tabela-densa">
@@ -57,24 +56,18 @@ function blocoHubRecebimentos() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="mono"><b>#PIX-9821</b></td>
-              <td><b>Transportes Rodoviários Silva Ltda</b><div class="mini mono" style="color:#64748b">12.345.678/0001-90</div></td>
-              <td style="text-align:center"><span class="mono" style="font-weight:700;color:#2563eb">#V-101</span></td>
-              <td>${hoje()} 10:14</td>
-              <td style="text-align:right;font-weight:700;color:#0f172a" class="mono">${brl(4850.00)}</td>
-              <td style="text-align:center"><span class="badge-vivid badge-sucesso">Recebido</span></td>
-              <td style="text-align:center"><button type="button" class="btn btn-neutro" onclick="executarAcaoHubRecebimentos('comprovante')" style="padding:4px 8px;font-size:11px">Comprovante</button></td>
-            </tr>
-            <tr>
-              <td class="mono"><b>#PIX-9822</b></td>
-              <td><b>Expresso Rodoviário Cordeiro S.A.</b><div class="mini mono" style="color:#64748b">98.765.432/0001-10</div></td>
-              <td style="text-align:center"><span class="mono" style="font-weight:700;color:#2563eb">#OS-340</span></td>
-              <td>${hoje()} 11:28</td>
-              <td style="text-align:right;font-weight:700;color:#0f172a" class="mono">${brl(3200.00)}</td>
-              <td style="text-align:center"><span class="badge-vivid badge-alerta">Aguardando</span></td>
-              <td style="text-align:center"><button class="btn btn-sucesso" onclick="enviarPixWhatsApp('Expresso Cordeiro', 3200, '19999881122')" style="padding:4px 8px;font-size:11px">💬 Cobrar WhatsApp</button></td>
-            </tr>
+            ${transacoes.length ? transacoes.map(t => {
+              const pago = String(t.status || '').toUpperCase() === 'PAGO';
+              return `<tr>
+                <td class="mono"><b>#${esc(t.txid || t.id || '')}</b></td>
+                <td><b>${esc(t.cliente || 'Cliente não informado')}</b></td>
+                <td style="text-align:center"><span class="mono" style="font-weight:700;color:#2563eb">${t.osId ? '#' + esc(t.osId) : '—'}</span></td>
+                <td>${esc(String(t.pagoEm || t.criadoEm || '').slice(0, 16).replace('T', ' '))}</td>
+                <td style="text-align:right;font-weight:700;color:#0f172a" class="mono">${brl(t.valor || 0)}</td>
+                <td style="text-align:center"><span class="badge-vivid ${pago ? 'badge-sucesso' : 'badge-alerta'}">${pago ? 'Recebido' : 'Aguardando'}</span></td>
+                <td style="text-align:center"><button type="button" class="btn btn-neutro" onclick="executarAcaoHubRecebimentos('comprovante')" style="padding:4px 8px;font-size:11px">Comprovante</button></td>
+              </tr>`;
+            }).join('') : `<tr><td colspan="7" style="text-align:center;padding:28px;color:#64748b">Nenhuma cobrança Pix gerada nesta oficina. Use <b>+ Cobrar via Pix Agora</b> para iniciar.</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -92,25 +85,21 @@ function blocoHubRecebimentos() {
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Conta Caixa Vinculada:</label>
             <select id="pix_conta_destino" class="campo" style="width:100%;height:38px;font-size:13px;font-weight:600">
-              <option value="itau" selected>Banco Itaú Unibanco — Agência 0142 C/C 12345-6</option>
-              <option value="bradesco">Banco Bradesco S.A. — Agência 2233 C/C 99881-2</option>
-              <option value="santander">Banco Santander Brasil — Agência 0098 C/C 45671-0</option>
-              <option value="bb">Banco do Brasil S.A. — Agência 1120 C/C 34567-8</option>
-              <option value="gaveta">Caixa Físico Balcão / Gaveta</option>
+              ${contasCaixa.length ? contasCaixa.map(c => `<option value="${esc(c.id || c.nome)}" ${pixCfg.contaDestino === (c.id || c.nome) ? 'selected' : ''}>${esc(c.nome)}${c.cc ? ' — ' + esc(c.cc) : ''}</option>`).join('') : '<option value="">Nenhuma conta cadastrada — cadastre em Configurações > Contas Caixa</option>'}
             </select>
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Tipo de Chave Pix:</label>
-            <select class="campo" style="width:100%;height:38px;font-size:13px">
-              <option value="cnpj" selected>CNPJ da Empresa</option>
-              <option value="celular">Celular / WhatsApp</option>
-              <option value="email">E-mail Comercial</option>
-              <option value="evp">Chave Aleatória (EVP)</option>
+            <select id="pix_tipo_chave" class="campo" style="width:100%;height:38px;font-size:13px">
+              <option value="cnpj" ${(pixCfg.tipoChave || 'cnpj') === 'cnpj' ? 'selected' : ''}>CNPJ da Empresa</option>
+              <option value="celular" ${pixCfg.tipoChave === 'celular' ? 'selected' : ''}>Celular / WhatsApp</option>
+              <option value="email" ${pixCfg.tipoChave === 'email' ? 'selected' : ''}>E-mail Comercial</option>
+              <option value="evp" ${pixCfg.tipoChave === 'evp' ? 'selected' : ''}>Chave Aleatória (EVP)</option>
             </select>
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Chave Pix Cadastrada no Banco:</label>
-            <input type="text" id="pix_chave" class="campo-texto" value="${esc(pixCfg.chavePix || '12.345.678/0001-90')}" style="width:100%;height:38px;font-size:13px;font-weight:700">
+            <input type="text" id="pix_chave" class="campo-texto" value="${esc(pixCfg.chavePix || '')}" placeholder="Informe a chave Pix da oficina" style="width:100%;height:38px;font-size:13px;font-weight:700">
           </div>
         </div>
       </div>
@@ -180,16 +169,8 @@ function blocoHubRecebimentos() {
       <h3 style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a">Cobrança por Cartão & Link de Pagamento</h3>
       <p style="margin:0 0 16px 0;font-size:13px;color:#64748b">Envie links de pagamento por WhatsApp para o transportador pagar a manutenção com cartão de crédito em até 12x.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:14px">
-        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0">
-          <div style="font-weight:700;font-size:13.5px;color:#0f172a">Link de Pagamento Online</div>
-          <div style="font-size:12px;color:#64748b;margin:4px 0 10px 0">Seguro, com antifraude e aprovação em tempo real</div>
-          <button type="button" class="btn btn-primario" onclick="executarAcaoHubRecebimentos('link_pgto')" style="font-size:12px">Gerar Link de Venda</button>
-        </div>
-        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0">
-          <div style="font-weight:700;font-size:13.5px;color:#0f172a">Maquininhas TEF / Balcão</div>
-          <div style="font-size:12px;color:#64748b;margin:4px 0 10px 0">Integração direta com o caixa do Pátio Diesel</div>
-          <button type="button" class="btn btn-secundario" onclick="executarAcaoHubRecebimentos('tef')" style="font-size:12px">Testar Terminal</button>
-        </div>
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0"><div style="font-weight:700;font-size:13.5px;color:#0f172a">Link de Pagamento Online</div><div style="font-size:12px;color:#64748b;margin:4px 0 10px 0">Seguro, com antifraude e aprovação em tempo real</div><button type="button" class="btn btn-primario" onclick="executarAcaoHubRecebimentos('link_pgto')" style="font-size:12px">Gerar Link de Venda</button></div>
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0"><div style="font-weight:700;font-size:13.5px;color:#0f172a">Maquininhas TEF / Balcão</div><div style="font-size:12px;color:#64748b;margin:4px 0 10px 0">Integração direta com o caixa do Pátio</div><button type="button" class="btn btn-secundario" onclick="executarAcaoHubRecebimentos('tef')" style="font-size:12px">Testar Terminal</button></div>
       </div>
     </div>
   ` : `
@@ -203,30 +184,11 @@ function blocoHubRecebimentos() {
         <button class="btn btn-primario" onclick="executarReguaCobrancaAgora()" style="font-weight:700">⚡ Disparar Régua do Dia Agora</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
-          <span style="font-size:20px">⏳</span>
-          <div style="flex:1">
-            <div style="font-weight:700;font-size:13px;color:#0f172a">Lembrete Preventivo (3 dias antes do vencimento)</div>
-            <div style="font-size:12px;color:#64748b">Mensagem cordial com a chave Pix e cópia do boleto</div>
-          </div>
-          <span class="badge-vivid badge-sucesso">Ativo</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
-          <span style="font-size:20px">📅</span>
-          <div style="flex:1">
-            <div style="font-weight:700;font-size:13px;color:#0f172a">Aviso no Dia do Vencimento</div>
-            <div style="font-size:12px;color:#64748b">Lembrete pontual para evitar cobrança de juros e multas</div>
-          </div>
-          <span class="badge-vivid badge-sucesso">Ativo</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
-          <span style="font-size:20px">⚠️</span>
-          <div style="flex:1">
-            <div style="font-weight:700;font-size:13px;color:#0f172a">Cobrança de Atraso (+1 e +5 dias vencido)</div>
-            <div style="font-size:12px;color:#64748b">Recálculo automático do valor com acréscimo de 2% de multa e 1% de juros ao mês</div>
-          </div>
-          <span class="badge-vivid badge-sucesso">Ativo</span>
-        </div>
+        ${[
+          ['⏳', 'Lembrete Preventivo (3 dias antes do vencimento)', 'Mensagem cordial com a chave Pix e cópia do boleto'],
+          ['📅', 'Aviso no Dia do Vencimento', 'Lembrete pontual para evitar cobrança de juros e multas'],
+          ['⚠️', 'Cobrança de Atraso (+1 e +5 dias vencido)', 'Recálculo automático com acréscimo de multa e juros ao mês']
+        ].map(([ic, t, d]) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0"><span style="font-size:20px">${ic}</span><div style="flex:1"><div style="font-weight:700;font-size:13px;color:#0f172a">${t}</div><div style="font-size:12px;color:#64748b">${d}</div></div><span class="badge-vivid badge-sucesso">Ativo</span></div>`).join('')}
       </div>
     </div>
   `)))}
@@ -234,56 +196,68 @@ function blocoHubRecebimentos() {
 }
 
 function abrirModalGeradorPixRapido() {
-  if (typeof abrirModalGenerico === 'function') {
-    abrirModalGenerico(`
-      <div style="padding:20px;max-width:440px;width:100%;background:#ffffff;border-radius:10px">
-        <h3 style="margin:0 0 12px 0;font-size:16px;font-weight:700;color:#0f172a">Gerar Cobrança Pix</h3>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div>
-            <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Cliente / Razão Social:</label>
-            <input type="text" id="pix_rapido_cliente" class="campo-texto" placeholder="Ex: Transportes Rodoviários Silva Ltda" style="width:100%;height:36px;font-size:13px">
-          </div>
-          <div>
-            <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Telefone / WhatsApp do Cliente:</label>
-            <input type="text" id="pix_rapido_fone" class="campo-texto" placeholder="(11) 98888-7777" style="width:100%;height:36px;font-size:13px">
-          </div>
-          <div>
-            <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Valor da Cobrança (R$):</label>
-            <input type="number" id="pix_rapido_valor" class="campo-texto" min="1" step="0.01" value="1500.00" style="width:100%;height:36px;font-size:14px;font-weight:700">
-          </div>
-          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
-            <button class="btn btn-neutro" onclick="fecharModalGenerico()">Cancelar</button>
-            <button class="btn btn-primario" onclick="confirmarGeracaoPixRapido()">Gerar QR Code & Enviar</button>
-          </div>
-        </div>
-      </div>
-    `);
-  }
+  if (typeof abrirModalGenerico !== 'function') return;
+  abrirModalGenerico(`<div style="padding:20px;max-width:440px;width:100%;background:#ffffff;border-radius:10px">
+    <h3 style="margin:0 0 12px 0;font-size:16px;font-weight:700;color:#0f172a">Gerar Cobrança Pix</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Cliente / Razão Social:</label><input type="text" id="pix_rapido_cliente" class="campo-texto" placeholder="Razão social ou nome" style="width:100%;height:36px;font-size:13px"></div>
+      <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Telefone / WhatsApp do Cliente:</label><input type="text" id="pix_rapido_fone" class="campo-texto" placeholder="(00) 00000-0000" style="width:100%;height:36px;font-size:13px"></div>
+      <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Valor da Cobrança (R$):</label><input type="number" id="pix_rapido_valor" class="campo-texto" min="1" step="0.01" value="1500.00" style="width:100%;height:36px;font-size:14px;font-weight:700"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn btn-neutro" onclick="fecharModalGenerico()">Cancelar</button><button class="btn btn-primario" onclick="confirmarGeracaoPixRapido()">Gerar QR Code & Enviar</button></div>
+    </div>
+  </div>`);
 }
 
-function confirmarGeracaoPixRapido() {
+async function confirmarGeracaoPixRapido() {
   const cli = document.getElementById('pix_rapido_cliente')?.value || 'Cliente';
   const fone = document.getElementById('pix_rapido_fone')?.value || '';
   const val = Number(document.getElementById('pix_rapido_valor')?.value || 100);
   if (typeof fecharModalGenerico === 'function') fecharModalGenerico();
-  if (typeof torrar === 'function') torrar('QR Code Dinâmico Pix gerado com sucesso!', 'sucesso');
-  if (fone) {
-    enviarPixWhatsApp(cli, val, fone);
+  try {
+    const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
+    const resp = await fetch('/api/financeiro/pix/gerar', { method: 'POST', headers, body: JSON.stringify({ osId: 'AVULSO', valor: val, cliente: cli, descricao: 'Cobrança Pix ' + cli }) });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data.success) throw new Error(data.error || `Falha HTTP ${resp.status} ao gerar cobrança Pix.`);
+    S.pix_transacoes = Array.isArray(S.pix_transacoes) ? S.pix_transacoes : [];
+    S.pix_transacoes.unshift({ txid: data.txid, osId: 'AVULSO', valor: data.valor, cliente: cli, status: 'PENDENTE', criadoEm: new Date().toISOString(), pixCopiaECola: data.pixCopiaECola });
+    if (typeof render === 'function') render();
+    if (typeof abrirModalGenerico === 'function') {
+      abrirModalGenerico(`<div style="padding:20px;max-width:460px;width:100%;background:#fff;border-radius:10px">
+        <div class="entre" style="margin-bottom:10px"><h3 style="margin:0;font-size:16px">Pix Gerado · ${esc(data.txid)}</h3><button type="button" class="btn-fechar" onclick="fecharModalGenerico()">×</button></div>
+        ${data.qrCodeDataUrl ? `<img src="${data.qrCodeDataUrl}" alt="QR Code Pix" style="width:180px;height:180px;display:block;margin:8px auto 12px;border:1px solid #e2e8f0;border-radius:8px">` : ''}
+        <div style="font-size:13px;font-weight:700;text-align:center;margin-bottom:8px">${brl(data.valor || val)} — ${esc(cli)}</div>
+        <textarea readonly style="width:100%;height:68px;font-family:monospace;font-size:11px;padding:8px;border:1px solid #cbd5e1;border-radius:6px">${esc(data.pixCopiaECola || '')}</textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          ${fone ? `<button type="button" class="btn btn-sucesso" onclick="enviarPixWhatsApp('${esc(cli)}',${Number(data.valor || val)},'${esc(fone)}','${esc(data.pixCopiaECola || '')}')">Enviar no WhatsApp</button>` : ''}
+          <button type="button" class="btn btn-primario" onclick="fecharModalGenerico()">Fechar</button>
+        </div>
+      </div>`);
+    } else if (typeof torrar === 'function') torrar('QR Code Dinâmico Pix gerado com sucesso!', 'sucesso');
+  } catch (err) {
+    if (typeof abrirTelaRetornoOperacao === 'function') abrirTelaRetornoOperacao({ titulo: 'Erro ao Gerar Pix', status: 'erro', mensagem: err.message });
+    else if (typeof torrar === 'function') torrar(err.message, 'erro');
   }
 }
 
-function enviarPixWhatsApp(cliente, valor, fone) {
-  const chave = (S.cfg && S.cfg.pix && S.cfg.pix.chavePix) || '12.345.678/0001-90';
-  const msg = encodeURIComponent(`Olá, ${cliente}! Segue a chave Pix para pagamento dos serviços da oficina Pátio Diesel no valor de R$ ${Number(valor).toFixed(2)}.\n\nChave Pix (CNPJ): ${chave}\n\nFavor enviar o comprovante após o pagamento.`);
-  if (typeof window !== 'undefined' && window.open) {
-    window.open(`https://wa.me/55${String(fone).replace(/\D/g, '')}?text=${msg}`, '_blank');
+function enviarPixWhatsApp(cliente, valor, fone, copiaCola = '') {
+  const chave = (S.cfg && ((S.cfg.pix && S.cfg.pix.chavePix) || S.cfg.chavePix)) || '';
+  if (!chave && !copiaCola) {
+    if (typeof torrar === 'function') torrar('Configure a chave Pix em Configurações Pix antes de cobrar.', 'alerta');
+    return;
   }
+  const oficina = (S.cfg && (typeof S.cfg.empresa === 'string' ? S.cfg.empresa : S.cfg.empresa?.nome)) || 'Oficina';
+  const dadosPgto = copiaCola ? `Pix Copia e Cola:\n${copiaCola}` : `Chave Pix: ${chave}`;
+  const msg = encodeURIComponent(`Olá, ${cliente}! Segue a cobrança Pix de ${oficina} no valor de R$ ${Number(valor).toFixed(2)}.\n\n${dadosPgto}\n\nFavor enviar o comprovante após o pagamento.`);
+  if (typeof window !== 'undefined' && window.open) window.open(`https://wa.me/55${String(fone).replace(/\D/g, '')}?text=${msg}`, '_blank');
 }
 
 function salvarConfiguracaoPix() {
   if (!S.cfg) S.cfg = {};
-  if (!S.cfg.pix) S.cfg.pix = {};
-  S.cfg.pix.chavePix = document.getElementById('pix_chave')?.value || '12.345.678/0001-90';
+  if (!S.cfg.pix || typeof S.cfg.pix !== 'object') S.cfg.pix = {};
+  S.cfg.pix.contaDestino = document.getElementById('pix_conta_destino')?.value || '';
+  S.cfg.pix.tipoChave = document.getElementById('pix_tipo_chave')?.value || 'cnpj';
+  S.cfg.pix.chavePix = String(document.getElementById('pix_chave')?.value || '').trim();
+  S.cfg.chavePix = S.cfg.pix.chavePix;
   S.cfg.pix.multaPercent = Number(document.getElementById('pix_multa')?.value || 2.00);
   S.cfg.pix.jurosPercent = Number(document.getElementById('pix_juros')?.value || 1.00);
   S.cfg.pix.diasCarencia = Number(document.getElementById('pix_carencia')?.value || 1);
@@ -303,6 +277,10 @@ const MAPA_HUB_RECEB = {
 function executarAcaoHubRecebimentos(acao) {
   const info = MAPA_HUB_RECEB[acao] || ['Hub de Recebimentos', 'Verifique as credenciais bancárias do módulo.'];
   const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  const metodoDireto = acao === 'boleto_facil' ? 'boleto' : (acao === 'link_pgto' ? 'cartao' : null);
+  const acoes = metodoDireto
+    ? [{ label: acao === 'boleto_facil' ? 'Emitir Boleto Registrado' : 'Gerar Link Cartão (Asaas)', onclick: `emitirCobrancaGatewayHub('${metodoDireto}')`, estilo: 'btn-primario' }, { label: 'Configurar APIs e Bancos', onclick: "irParaConfiguracaoModulo('api')", estilo: 'btn-secundario' }]
+    : [{ label: 'Configurar APIs e Bancos', onclick: "irParaConfiguracaoModulo('api')", estilo: 'btn-primario' }];
   if (typeof abrirTelaRetornoOperacao === 'function') {
     return abrirTelaRetornoOperacao({
       titulo: info[0], status: diag.bancoPix ? 'alerta' : 'pendente', mensagem: info[1],
@@ -311,19 +289,46 @@ function executarAcaoHubRecebimentos(acao) {
         { label: 'Chave Pix / Conta Recebedora', ok: Boolean(diag.bancoPix), detalhe: diag.bancoPix ? 'Chave cadastrada localmente' : 'Cadastre uma chave Pix no Hub' },
         { label: 'Credencial Gateway / CNAB / TEF', ok: false, detalhe: 'Homologação bancária pendente em Cadastros > APIs' }
       ],
-      acoes: [{ label: 'Configurar APIs e Bancos', onclick: "irParaConfiguracaoModulo('api')", estilo: 'btn-primario' }]
+      acoes
     });
   }
   if (typeof torrar === 'function') torrar(info[1], 'aviso');
 }
-function executarReguaCobrancaAgora() {
+async function emitirCobrancaGatewayHub(metodo = 'boleto') {
+  const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
+  const cli = (Array.isArray(S.clientes) && S.clientes[0]) || { nome: 'Cliente Balcão', documento: S.cfg?.cnpj || '', email: S.cfg?.email || '' };
+  try {
+    const r = await fetch('/api/financeiro/cobrancas/emitir', { method: 'POST', headers, body: JSON.stringify({ paymentMethod: metodo, valor: 100, cliente: cli, descricao: 'Cobrança Hub Financeiro' }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) throw new Error(d.error || `Gateway retornou HTTP ${r.status}`);
+    if (typeof abrirTelaRetornoOperacao === 'function') abrirTelaRetornoOperacao({ titulo: `Cobrança ${metodo.toUpperCase()} Emitida`, status: 'sucesso', mensagem: d.cobranca?.boletoUrl || d.cobranca?.invoiceUrl || `ID ${d.cobranca?.chargeId}` });
+  } catch (err) {
+    if (typeof abrirTelaRetornoOperacao === 'function') abrirTelaRetornoOperacao({ titulo: `Emissão ${metodo.toUpperCase()} Pendente`, status: 'pendente', mensagem: err.message });
+    else if (typeof torrar === 'function') torrar(err.message, 'alerta');
+  }
+}
+async function executarReguaCobrancaAgora() {
   const hojeIso = typeof hoje === 'function' ? hoje() : new Date().toISOString().slice(0, 10);
   const elegiveis = ((typeof S !== 'undefined' && S && S.contas) || []).filter(c => c.tipo === 'receber' && !c.pago && c.venc && c.venc <= hojeIso);
   const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  let disparoSrv = null, erroSrv = '';
+  if (typeof fetch === 'function') {
+    try {
+      const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
+      const r = await fetch('/api/financeiro/cobranca-ativa/disparar-regua', { method: 'POST', headers, body: JSON.stringify({ dataReferencia: hojeIso }) });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.success) disparoSrv = data;
+      else erroSrv = data.error || `HTTP ${r.status}`;
+    } catch (e) { erroSrv = e.message; }
+  }
   if (typeof abrirTelaRetornoOperacao === 'function') {
+    const cobrados = disparoSrv ? Number(disparoSrv.totalClientesCobrados || 0) : 0;
     return abrirTelaRetornoOperacao({
-      titulo: 'Execução da Régua de Cobrança', status: diag.whatsappApi ? 'info' : 'pendente',
-      mensagem: `${elegiveis.length} título(s) vencido(s)/no dia apurado(s). ${diag.whatsappApi ? 'Canal WhatsApp pronto para disparo.' : 'Conecte a API do WhatsApp para envio automático.'}`,
+      titulo: 'Execução da Régua de Cobrança',
+      status: erroSrv ? 'alerta' : (cobrados > 0 ? 'sucesso' : (diag.whatsappApi ? 'info' : 'pendente')),
+      mensagem: erroSrv
+        ? `Falha ao acionar disparo no servidor (${erroSrv}). ${elegiveis.length} título(s) vencido(s) apurado(s) localmente.`
+        : `${elegiveis.length} título(s) vencido(s)/no dia apurado(s). ${cobrados} cobrança(s) enfileirada(s) no gateway WhatsApp.`,
       requisitos: [
         { label: 'Títulos Elegíveis em Aberto', ok: elegiveis.length > 0, detalhe: `${elegiveis.length} título(s) localizado(s)` },
         { label: 'Gateway WhatsApp Conectado', ok: Boolean(diag.whatsappApi), detalhe: diag.whatsappApi ? 'Configurado' : 'Token/sessão WhatsApp pendente' }
@@ -335,7 +340,8 @@ function executarReguaCobrancaAgora() {
 }
 const exportsHubReceb = {
   blocoHubRecebimentos, abrirModalGeradorPixRapido, confirmarGeracaoPixRapido,
-  enviarPixWhatsApp, salvarConfiguracaoPix, executarReguaCobrancaAgora, executarAcaoHubRecebimentos
+  enviarPixWhatsApp, salvarConfiguracaoPix, executarReguaCobrancaAgora,
+  executarAcaoHubRecebimentos, emitirCobrancaGatewayHub
 };
 if (typeof window !== 'undefined') Object.assign(window, exportsHubReceb);
 if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsHubReceb);

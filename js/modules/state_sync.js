@@ -240,6 +240,25 @@ async function flushSave() {
   } finally { saving = false; }
 }
 
+function limparCacheLocalEstado() {
+  clearTimeout(salvarTimer);
+  pendingLocalSave = false;
+  saving = false;
+  armazem.base = {};
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.removeItem(CHAVE);
+      localStorage.removeItem(CHAVE_RASCUNHO);
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && /^patio_.*_pendente$/.test(k)) {
+          localStorage.removeItem(k);
+        }
+      }
+    } catch (_) {}
+  }
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => { if (pendingLocalSave) flushSave(); });
   window.addEventListener('beforeunload', event => {
@@ -249,9 +268,15 @@ if (typeof window !== 'undefined') {
   });
   window.armazem = armazem;
   window.salvar = salvar;
+  if (!window.salvarLocal) window.salvarLocal = salvar;
+  window.limparCacheLocalEstado = limparCacheLocalEstado;
   window.flushSave = flushSave;
   window.obterHeadersRequisicao = obterHeadersRequisicao;
-  if (typeof globalThis !== 'undefined') globalThis.obterHeadersRequisicao = obterHeadersRequisicao;
+  if (typeof globalThis !== 'undefined') {
+    globalThis.obterHeadersRequisicao = obterHeadersRequisicao;
+    globalThis.limparCacheLocalEstado = limparCacheLocalEstado;
+    if (!globalThis.salvarLocal) globalThis.salvarLocal = salvar;
+  }
   window.obterContextoIdentidade = obterContextoIdentidade;
   window.atualizarChaveStorage = atualizarChaveStorage;
   window.CHAVE = CHAVE;

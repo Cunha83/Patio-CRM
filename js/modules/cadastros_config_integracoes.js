@@ -229,18 +229,10 @@ function renderSimplesLista(lista, objPath, itemName) {
   const pathKey = String(objPath || '').replace(/^S\.cfg\./, '') || 'contasCaixa';
   if (typeof S !== 'undefined' && S) { S.cfg = S.cfg || {}; if (!Array.isArray(S.cfg[pathKey])) S.cfg[pathKey] = Array.isArray(lista) ? lista : []; }
   const items = Array.isArray(lista) ? lista : [];
-  return `
-  <div class="card card-p" style="max-width:640px;margin:0 auto">
+  return `<div class="card card-p" style="max-width:640px;margin:0 auto">
     <div style="margin-bottom:12px;font-weight:600">${esc(itemName)}s cadastrados:</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">${items.map((x, i) => `
-      <div style="display:flex;gap:8px">
-        <input type="text" class="campo-texto" value="${esc(x.nome || x)}" style="flex:1" onchange="const L=S.cfg['${pathKey}'];if(typeof L[${i}]==='string'){L[${i}]=this.value}else if(L[${i}]){L[${i}].nome=this.value}">
-        <button type="button" class="btn-icone-perigo" onclick="S.cfg['${pathKey}'].splice(${i},1);render()" title="Remover">${ico('lixo', 14) || 'X'}</button>
-      </div>`).join('')}</div>
-    <div style="display:flex;gap:8px">
-      <input type="text" class="campo-texto" id="novo_item_${esc(pathKey)}" placeholder="Adicionar novo..." style="flex:1">
-      <button type="button" class="btn btn-secundario" onclick="adicionarItemListaSimples('${esc(pathKey)}')">Adicionar</button>
-    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">${items.map((x, i) => `<div style="display:flex;gap:8px"><input type="text" class="campo-texto" value="${esc(x.nome || x)}" style="flex:1" onchange="const L=S.cfg['${pathKey}'];if(typeof L[${i}]==='string'){L[${i}]=this.value}else if(L[${i}]){L[${i}].nome=this.value}"><button type="button" class="btn-icone-perigo" onclick="S.cfg['${pathKey}'].splice(${i},1);render()" title="Remover">${ico('lixo', 14) || 'X'}</button></div>`).join('')}</div>
+    <div style="display:flex;gap:8px"><input type="text" class="campo-texto" id="novo_item_${esc(pathKey)}" placeholder="Adicionar novo..." style="flex:1"><button type="button" class="btn btn-secundario" onclick="adicionarItemListaSimples('${esc(pathKey)}')">Adicionar</button></div>
     <div style="margin-top:20px;border-top:1px solid var(--borda-suave);padding-top:12px;text-align:right"><button type="button" class="btn btn-primario" data-act="salvar-cfg">Salvar Lista</button></div>
   </div>`;
 }
@@ -248,37 +240,30 @@ function renderSimplesLista(lista, objPath, itemName) {
 function viewContasCaixa() { return renderSimplesLista((S.cfg && S.cfg.contasCaixa) || [], 'S.cfg.contasCaixa', 'Conta/Banco'); }
 
 function viewUsuarios() {
-  S.cfg = S.cfg || {};
-  S.cfg.usuarios = Array.isArray(S.cfg.usuarios) ? S.cfg.usuarios : [];
-  return `
-  <div class="card card-p" style="max-width:800px;margin:0 auto">
-    <table class="tabela"><thead><tr><th>Nome</th><th>Login</th><th>Papel</th><th></th></tr></thead><tbody>
-      ${S.cfg.usuarios.map((u, i) => `<tr>
-        <td><input type="text" class="campo-texto" value="${esc(u.nome)}" onchange="S.cfg.usuarios[${i}].nome=this.value" style="width:100%"></td>
-        <td><input type="text" class="campo-texto" value="${esc(u.login)}" onchange="S.cfg.usuarios[${i}].login=this.value" style="width:100%"></td>
-        <td><select class="campo-texto" onchange="S.cfg.usuarios[${i}].papel=this.value" style="width:100%"><option ${u.papel === 'Gerente' ? 'selected' : ''}>Gerente</option><option ${u.papel === 'Consultor' ? 'selected' : ''}>Consultor</option><option ${u.papel === 'Caixa' ? 'selected' : ''}>Caixa</option></select></td>
-        <td style="width:40px"><button type="button" class="btn-icone-perigo" onclick="S.cfg.usuarios.splice(${i},1);render()">${ico('lixo', 14) || 'X'}</button></td>
-      </tr>`).join('')}</tbody></table>
-    <div style="margin-top:12px;display:flex;justify-content:space-between">
-      <button type="button" class="btn btn-secundario" onclick="(S.cfg.usuarios=S.cfg.usuarios||[]).push({nome:'Novo',login:'novo',papel:'Consultor'});render()">+ Adicionar Usuário</button>
-      <button type="button" class="btn btn-primario" data-act="salvar-cfg">Salvar Usuários</button>
-    </div>
-  </div>`;
+  if (typeof renderAbaUsuarios === 'function') {
+    return renderAbaUsuarios();
+  }
+  return '<div class="card card-p" style="max-width:800px;margin:0 auto"><div class="mini">Módulo de gerenciamento de usuários indisponível no momento.</div></div>';
 }
 
 function atualizarApiCampo(grupo, campo, valor) {
+  const valLimpo = String(valor || '').trim();
+  if (grupo === 'fiscal') {
+    if (typeof globalThis !== 'undefined') globalThis.__fiscalTokenPendente = valLimpo;
+    return;
+  }
   const i = _garantirApiCfg();
   i[grupo] = i[grupo] || {};
-  i[grupo][campo] = String(valor || '').trim();
-  if (grupo === 'fiscal' && campo === 'apiKey') S.cfg.provedorFiscalToken = i.fiscal.apiKey;
+  i[grupo][campo] = valLimpo;
 }
 
-function _campoApi(rotulo, grupo, campo, valor) {
-  return `<div><label class="mini">${rotulo}</label><input type="password" class="campo-texto" oninput="atualizarApiCampo('${grupo}','${campo}',this.value)" value="${esc(valor || '')}" style="width:100%"></div>`;
+function _campoApi(rotulo, grupo, campo, valor, placeholder = '') {
+  return `<div><label class="mini">${rotulo}</label><input type="password" class="campo-texto" oninput="atualizarApiCampo('${grupo}','${campo}',this.value)" value="${esc(valor || '')}" placeholder="${esc(placeholder)}" autocomplete="new-password" style="width:100%"></div>`;
 }
 
 function viewAPI() {
   const i = _garantirApiCfg();
+  const tokenCofre = Boolean(S.cfg && S.cfg.fiscalCofre && S.cfg.fiscalCofre.hasProviderToken);
   return `
   <div class="card card-p" style="max-width:860px;margin:0 auto">
     <div style="margin-bottom:14px;border-bottom:1px solid var(--borda-suave);padding-bottom:10px">
@@ -288,7 +273,7 @@ function viewAPI() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;padding:12px;background:var(--bg-subtle);border-radius:8px">
       ${_campoApi('WhatsApp DeviceToken', 'whatsapp', 'deviceToken', i.whatsapp.deviceToken)}
       ${_campoApi('WhatsApp Bearer Token', 'whatsapp', 'bearerToken', i.whatsapp.bearerToken)}
-      ${_campoApi('Token Provedor Fiscal (Focus NF-e / SEFAZ)', 'fiscal', 'apiKey', i.fiscal.apiKey || S.cfg.provedorFiscalToken)}
+      ${_campoApi('Token Provedor Fiscal (Focus NF-e / SEFAZ)', 'fiscal', 'apiKey', '', tokenCofre ? 'Token protegido no cofre do servidor (digite para alterar)' : 'Cole o token Focus NF-e')}
       ${_campoApi('API Key Consulta Veicular (CheckPlaca)', 'placas', 'apiKey', i.placas.apiKey)}
       ${_campoApi('Serasa Client ID', 'serasa', 'clientId', i.serasa.clientId)}
       ${_campoApi('Serasa Client Secret', 'serasa', 'clientSecret', i.serasa.clientSecret)}
@@ -300,8 +285,23 @@ function viewAPI() {
   </div>`;
 }
 
-function salvarConfigApiIntegracoesForm() {
+async function salvarConfigApiIntegracoesForm() {
   _garantirApiCfg();
+  delete S.cfg.provedorFiscalToken;
+  delete S.cfg.senhaCertificado;
+  if (S.cfg.integracoes && S.cfg.integracoes.fiscal) delete S.cfg.integracoes.fiscal.apiKey;
+  const tokPendente = typeof globalThis !== 'undefined' ? String(globalThis.__fiscalTokenPendente || '').trim() : '';
+  if (tokPendente && typeof fetch === 'function') {
+    try {
+      const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
+      const r = await fetch('/api/fiscal/credenciais', { method: 'POST', headers, body: JSON.stringify({ provider: 'focus_nfe', providerToken: tokPendente }) });
+      const data = await r.json().catch(() => ({}));
+      S.cfg.fiscalCofre = Object.assign({}, S.cfg.fiscalCofre || {}, { hasProviderToken: Boolean(data?.hasProviderToken || r.ok), pendenteServidor: !r.ok });
+    } catch (_) {
+      S.cfg.fiscalCofre = Object.assign({}, S.cfg.fiscalCofre || {}, { pendenteServidor: true });
+    }
+    if (typeof globalThis !== 'undefined') globalThis.__fiscalTokenPendente = '';
+  }
   if (typeof salvar === 'function') salvar();
   const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
   if (typeof abrirTelaRetornoOperacao === 'function') {
@@ -309,7 +309,7 @@ function salvarConfigApiIntegracoesForm() {
       titulo: 'Credenciais de API Salvas', status: 'sucesso', mensagem: 'Credenciais de integração gravadas na configuração da oficina.',
       requisitos: [
         { label: 'WhatsApp Gateway', ok: Boolean(diag.whatsappApi), detalhe: diag.whatsappApi ? 'Configurado' : 'Pendente' },
-        { label: 'Provedor Fiscal SEFAZ', ok: Boolean(diag.provedorFiscal), detalhe: diag.provedorFiscal ? 'Token presente' : 'Pendente' },
+        { label: 'Provedor Fiscal SEFAZ', ok: Boolean(diag.provedorFiscal), detalhe: diag.provedorFiscal ? 'Token protegido no cofre' : 'Pendente' },
         { label: 'Consulta Placa (CheckPlaca)', ok: Boolean(diag.apiPlacas), detalhe: diag.apiPlacas ? 'Token presente' : 'Pendente' },
         { label: 'Serasa Experian', ok: Boolean(diag.serasa), detalhe: diag.serasa ? 'Configurado' : 'Pendente' }
       ]

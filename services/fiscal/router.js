@@ -34,6 +34,21 @@ function createFiscalRouter(){
     await require('../../db').run("INSERT INTO security_audit_log(id,tenant_id,actor_id,actor_type,action,entity,entity_id,details_json,created_at) VALUES(?,?,?,'user','FISCAL_CONFIG_UPDATED','fiscal_config',?,'{}',?)",[require('crypto').randomUUID(),req.securityContext.tenantId,req.securityContext.actorId,req.securityContext.tenantId,new Date().toISOString()]);
     res.json(await config.getPublicFiscalConfig(req.securityContext.tenantId));
   }));
+  router.post('/credenciais',wrap(async(req,res)=>{
+    if(!['admin','tenant_admin'].includes(req.securityContext.role))return res.status(403).json({error:'Custódia fiscal restrita ao administrador da oficina.'});
+    const encKey=process.env.FISCAL_ENCRYPTION_KEY||'';
+    if(!/^[a-fA-F0-9]{64}$/.test(encKey))return res.status(503).json({error:'FISCAL_ENCRYPTION_KEY (64 hex) não configurada no servidor para custódia criptografada.'});
+    const {provider,providerToken,certA1Base64,certPassword}=req.body||{};
+    const payload={};
+    if(provider!==undefined){if(typeof provider!=='string')return res.status(400).json({error:'Provedor inválido.'});payload.provider=provider;}
+    if(providerToken!==undefined){if(typeof providerToken!=='string'||providerToken.length>2048)return res.status(400).json({error:'Token do provedor inválido.'});payload.providerToken=providerToken.trim();if(!payload.provider&&payload.providerToken)payload.provider='focus_nfe';}
+    if(certA1Base64!==undefined){if(typeof certA1Base64!=='string'||Buffer.byteLength(certA1Base64,'utf8')>2621440)return res.status(400).json({error:'Certificado A1 inválido ou acima do limite (2.5 MB).'});payload.certA1Base64=certA1Base64;}
+    if(certPassword!==undefined){if(typeof certPassword!=='string'||certPassword.length>512)return res.status(400).json({error:'Senha do certificado inválida.'});payload.certPassword=certPassword;}
+    if(Object.keys(payload).length===0)return res.status(400).json({error:'Nenhuma credencial fiscal informada.'});
+    await config.saveFiscalConfig(req.securityContext.tenantId,payload);
+    await require('../../db').run("INSERT INTO security_audit_log(id,tenant_id,actor_id,actor_type,action,entity,entity_id,details_json,created_at) VALUES(?,?,?,'user','FISCAL_CREDENTIALS_UPDATED','fiscal_config',?,'{}',?)",[require('crypto').randomUUID(),req.securityContext.tenantId,req.securityContext.actorId,req.securityContext.tenantId,new Date().toISOString()]);
+    res.json(await config.getPublicFiscalConfig(req.securityContext.tenantId));
+  }));
   router.get('/documentos',wrap(async(req,res)=>res.json(await lifecycle.listarDocumentosFiscais({tenantId:req.securityContext.tenantId,limit:Math.max(1,Math.min(100,Number(req.query.limit)||50)),offset:Math.max(0,Number(req.query.offset)||0)}))));
   router.post('/documentos',wrap(async(req,res)=>{
     const {modelo,destinatario,itens,descontoGeral,freteGeral,outrasDespesasGeral,idempotencyKey}=req.body;

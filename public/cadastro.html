@@ -12,9 +12,14 @@
     .auth-logo p { margin: 6px 0 0 0; color: #cbd5e1; font-size: 0.95rem; }
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; color: #e2e8f0; }
+    .input-row { display: flex; gap: 8px; }
     .form-control { width: 100%; box-sizing: border-box; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 12px 14px; color: #ffffff; font-size: 0.95rem; }
     .form-control::placeholder { color: #94a3b8; }
     .form-control:focus-visible { border-color: #60a5fa; outline: 2px solid #60a5fa; outline-offset: 1px; }
+    .btn-toggle-pw { background: #334155; border: 1px solid #475569; color: #e2e8f0; border-radius: 8px; padding: 0 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .pw-meter { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pw-chip { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: #0f172a; border: 1px solid #334155; color: #94a3b8; }
+    .pw-chip.ok { background: #064e3b; border-color: #10b981; color: #d1fae5; }
     .terms-box { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 24px; line-height: 1.45; }
     .terms-box input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
     .btn-submit { width: 100%; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 0.16s ease; }
@@ -33,36 +38,40 @@
     </div>
 
     <div class="badge-trial">14 dias de Trial Pro grátis · Sem cartão de crédito</div>
-    <div id="msgError" class="alert-error" role="alert"></div>
+    <div id="msgError" class="alert-error" role="alert" aria-live="assertive"></div>
 
     <form id="formCadastro">
       <div class="form-group">
         <label for="nome">Seu Nome Completo</label>
-        <input type="text" id="nome" class="form-control" placeholder="Ex: Carlos Silva" required>
+        <input type="text" id="nome" name="name" autocomplete="name" enterkeyhint="next" class="form-control" placeholder="Ex: Carlos Silva" minlength="2" maxlength="120" required>
       </div>
 
       <div class="form-group">
         <label for="empresa">Nome da sua Oficina Mecânica</label>
-        <input type="text" id="empresa" class="form-control" placeholder="Ex: Auto Molas São Cristóvão" required>
+        <input type="text" id="empresa" name="organization" autocomplete="organization" enterkeyhint="next" class="form-control" placeholder="Ex: Auto Molas São Cristóvão" minlength="2" maxlength="120" required>
       </div>
 
       <div class="form-group">
         <label for="whatsapp">WhatsApp / Celular da Oficina</label>
-        <input type="tel" id="whatsapp" class="form-control" placeholder="62999998888" required>
+        <input type="tel" id="whatsapp" name="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" class="form-control" placeholder="62999998888" maxlength="30" required>
       </div>
 
       <div class="form-group">
         <label for="email">E-mail Profissional</label>
-        <input type="email" id="email" class="form-control" placeholder="contato@suaoficina.com.br" required>
+        <input type="email" id="email" name="email" autocomplete="username" spellcheck="false" enterkeyhint="next" class="form-control" placeholder="contato@suaoficina.com.br" maxlength="160" required>
       </div>
 
       <div class="form-group">
         <label for="senha">Crie uma Senha de Acesso Forte</label>
-        <input type="password" id="senha" class="form-control" placeholder="Mínimo 12 caracteres (maiúsculas, números e símbolos)" minlength="12" required>
+        <div class="input-row">
+          <input type="password" id="senha" name="new-password" autocomplete="new-password" enterkeyhint="done" class="form-control" placeholder="Mínimo 12 caracteres" minlength="12" maxlength="128" required>
+          <button type="button" id="btnTogglePw" class="btn-toggle-pw" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+        </div>
+        <div id="pwMeter" class="pw-meter" aria-live="polite"></div>
       </div>
 
       <div class="terms-box">
-        <input type="checkbox" id="aceitouTermos" required checked>
+        <input type="checkbox" id="aceitouTermos" required>
         <label for="aceitouTermos">Li e concordo com os <a href="/termos" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:underline">Termos de Uso</a> e a <a href="/privacidade" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:underline">Política de Privacidade</a> do Pátio CRM em conformidade com a LGPD.</label>
       </div>
 
@@ -78,6 +87,36 @@
     const form = document.getElementById('formCadastro');
     const msgError = document.getElementById('msgError');
     const btnSubmit = document.getElementById('btnSubmit');
+    const senhaInput = document.getElementById('senha');
+    const btnTogglePw = document.getElementById('btnTogglePw');
+    const pwMeter = document.getElementById('pwMeter');
+
+    function renderMeter(val) {
+      const s = String(val || '');
+      const rules = [
+        ['12+ caracteres', s.length >= 12 && s.length <= 128],
+        ['Maiúscula', /[A-Z]/.test(s)],
+        ['Minúscula', /[a-z]/.test(s)],
+        ['Número', /[0-9]/.test(s)],
+        ['Símbolo', /[^A-Za-z0-9]/.test(s)]
+      ];
+      pwMeter.replaceChildren(...rules.map(([label, ok]) => {
+        const span = document.createElement('span');
+        span.className = ok ? 'pw-chip ok' : 'pw-chip';
+        span.textContent = (ok ? '✔ ' : '○ ') + label;
+        return span;
+      }));
+    }
+
+    renderMeter('');
+    senhaInput.addEventListener('input', () => renderMeter(senhaInput.value));
+    btnTogglePw.addEventListener('click', () => {
+      const show = senhaInput.type === 'password';
+      senhaInput.type = show ? 'text' : 'password';
+      btnTogglePw.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btnTogglePw.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+      btnTogglePw.textContent = show ? 'Ocultar' : 'Mostrar';
+    });
 
     const urlParams = new URLSearchParams(window.location.search);
     const utmSource = urlParams.get('utm_source');
@@ -97,7 +136,7 @@
         empresa: document.getElementById('empresa').value.trim(),
         whatsapp: document.getElementById('whatsapp').value.trim(),
         email: document.getElementById('email').value.trim(),
-        senha: document.getElementById('senha').value,
+        senha: senhaInput.value,
         aceitouTermos: document.getElementById('aceitouTermos').checked,
         utm_source: utmSource,
         utm_medium: utmMedium,
@@ -110,6 +149,7 @@
         const res = await fetch('/api/auth/signup', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
           body: JSON.stringify(payload)
         });
         const data = await res.json();
@@ -118,8 +158,10 @@
           throw new Error(data.error || 'Erro ao criar conta.');
         }
 
-        localStorage.setItem('patio_tenant_id', data.tenantId);
-        localStorage.setItem('patio_username', data.user.username);
+        if (data.token) sessionStorage.setItem('patio_auth_token', data.token);
+        if (data.tenantId) sessionStorage.setItem('patio_tenant', data.tenantId);
+        if (data.user?.username) sessionStorage.setItem('patio_user', data.user.username);
+        localStorage.removeItem('patio_auth_token');
         window.location.href = data.redirect || '/#onboarding';
       } catch (err) {
         msgError.innerText = err.message;

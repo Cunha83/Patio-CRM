@@ -202,7 +202,10 @@ router.get('/api/integracao/erp/outbox', requirePermission('erp:sync', 'admin:se
 router.post('/api/integracao/erp/outbox/processar', requirePermission('erp:sync', 'admin:settings'), async (req, res) => {
   try {
     const tenantId = req.securityContext?.tenantId || 'default';
-    const result = await erpIntegrationService.processarFilaOutbox({ tenantId });
+    const state = await getOrLoadState(req);
+    const cfgErp = erpIntegrationService.resolverConfigErpDispatcher(state);
+    const dispatcherFn = erpIntegrationService.criarDespachanteHttpErp(cfgErp);
+    const result = await erpIntegrationService.processarFilaOutbox({ tenantId, dispatcherFn });
     res.json({ success: true, ...result });
   } catch (err) {
     res.status(500).json({ error: err.message });

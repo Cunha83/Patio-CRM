@@ -85,7 +85,9 @@ async function obterGruposWhatsApp() {
               if (coll && coll.Chat) {
                 chatModels = typeof coll.Chat.getModelsArray === 'function' ? coll.Chat.getModelsArray() : (coll.Chat.models || []);
               }
-            } catch (eColl) {}
+            } catch (eColl) {
+              console.debug('[WhatsApp] WAWebCollections indisponível:', eColl?.message);
+            }
           }
           if (!chatModels || chatModels.length === 0) {
             if (window.Store && window.Store.Chat) {
@@ -111,10 +113,13 @@ async function obterGruposWhatsApp() {
                 const name = c.formattedTitle || c.name || (c.contact ? (c.contact.formattedName || c.contact.name) : '') || 'Grupo';
                 resultado.push({ id: idStr, name: String(name) });
               }
-            } catch (errItem) {}
+            } catch (errItem) {
+              console.debug('[WhatsApp] Grupo ignorado:', errItem?.message);
+            }
           }
           return resultado;
         } catch (errEval) {
+          console.debug('[WhatsApp] Falha no evaluate de grupos:', errEval?.message);
           return [];
         }
       });
@@ -160,7 +165,7 @@ async function fecharModaisWhatsAppWeb() {
           if (aria.includes('fechar') || aria.includes('close') ||
               title.includes('fechar') || title.includes('close') ||
               text === 'ok' || text === 'entendi' || text === 'fechar' || text === 'continuar' || text.includes('continuar')) {
-            try { el.click(); clicked = true; } catch (_) {}
+            try { el.click(); clicked = true; } catch (clickErr) { console.debug('[WhatsApp] Clique ignorado:', clickErr?.message); }
             break;
           }
         }
@@ -206,7 +211,9 @@ async function registrarIdMensagem(sent, targetChatId, messageIds) {
             const match = allMsgs.slice().reverse().find(m => m && m.id && (m.id.fromMe === true || m.fromMe === true) && String(m.id.remote || '').includes(cleanTarget) && !currentIds.includes(m.id._serialized || m.id));
             if (match) return match.id._serialized || (typeof match.id === 'string' ? match.id : match.id.id);
           }
-        } catch (_) {}
+        } catch (errMsg) {
+          console.debug('[WhatsApp] Falha ao ler Store.Msg:', errMsg?.message);
+        }
         return null;
       }, targetChatId, messageIds);
     } catch (ePup) {
@@ -242,7 +249,9 @@ async function resolverTenantPorChatId(chatId, senderPhone = '') {
             }
           }
         }
-      } catch (_) {}
+      } catch (errState) {
+        console.debug('[resolverTenantPorChatId] Registro JSON inválido ignorado:', errState?.message);
+      }
     }
   } catch (err) {
     console.warn('[resolverTenantPorChatId] Erro ao consultar kv:', err.message);

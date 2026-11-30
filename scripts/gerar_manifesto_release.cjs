@@ -15,7 +15,12 @@ const rootDir = path.resolve(__dirname, '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
 
 function computeSha256(filePath) {
-  const content = fs.readFileSync(filePath);
+  const ext = path.extname(filePath).toLowerCase();
+  const textExts = new Set(['.js', '.cjs', '.mjs', '.json', '.css', '.html', '.md', '.txt', '.svg', '.yml', '.yaml', '.xml']);
+  const raw = fs.readFileSync(filePath);
+  const content = textExts.has(ext)
+    ? Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
+    : raw;
   return crypto.createHash('sha256').update(content).digest('hex');
 }
 

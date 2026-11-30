@@ -243,8 +243,9 @@ function importarXmlParaEstoqueEFinanceiro(state, chaveOuId, options = {}) {
     }
   });
 
-  // 2. Geração Automática de Contas a Pagar
+  // 2. Geração Automática de Contas a Pagar (schema canônico S.contas + retrocompatível S.contasPagar)
   state.contasPagar = state.contasPagar || [];
+  state.contas = Array.isArray(state.contas) ? state.contas : [];
   const dataVenc = new Date();
   dataVenc.setDate(dataVenc.getDate() + 28); // Prazo padrão fornecedor: 28 dias
 
@@ -257,12 +258,17 @@ function importarXmlParaEstoqueEFinanceiro(state, chaveOuId, options = {}) {
     valor: xml.valorTotal,
     venc: dataVenc.toISOString().substring(0, 10),
     tipo: 'pagar',
+    pago: false,
     st: 'pendente',
+    cat: 'Fornecedores',
     origem: 'nfe_xml_destinatario',
     chaveNFe: xml.chave,
     criadoEm: new Date().toISOString()
   };
   state.contasPagar.unshift(novaConta);
+  if (!state.contas.some(c => c.id === contaPagarId || (xml.chave && c.chaveNFe === xml.chave))) {
+    state.contas.unshift({ ...novaConta });
+  }
 
   // 3. Marcação do XML como importado
   xml.importado = true;

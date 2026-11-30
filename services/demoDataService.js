@@ -13,7 +13,6 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
   const agora = new Date().toISOString();
   const hojeStr = agora.slice(0, 10);
 
-  // 1. Cliente Demo
   const cliId = `${prefix}_cli_1`;
   const clienteDemo = {
     id: cliId,
@@ -29,7 +28,6 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
     criadoEm: agora
   };
 
-  // 2. Veículo Demo
   const veiId = `${prefix}_vei_1`;
   const veiculoDemo = {
     id: veiId,
@@ -45,7 +43,6 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
     criadoEm: agora
   };
 
-  // 3. Peça Demo
   const pecaId = `${prefix}_peca_1`;
   const pecaDemo = {
     id: pecaId,
@@ -59,7 +56,6 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
     _isDemo: true
   };
 
-  // 4. Serviço Demo
   const srvId = `${prefix}_srv_1`;
   const servicoDemo = {
     id: srvId,
@@ -72,7 +68,6 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
     _isDemo: true
   };
 
-  // 5. Ordem de Serviço Demo
   const osId = `${prefix}_os_1`;
   const osDemo = {
     id: osId,
@@ -93,7 +88,6 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
     _isDemo: true
   };
 
-  // Insere nas coleções garantindo que não duplicará caso já exista
   if (!state.clientes) state.clientes = [];
   if (!state.veiculos) state.veiculos = [];
   if (!state.pecas) state.pecas = [];
@@ -127,6 +121,7 @@ function carregarDadosDemonstracao({ tenantId, state, ator = 'administrador' }) 
 
   return {
     ok: true,
+    sucesso: true,
     mensagem: 'Dados de demonstração carregados com sucesso!',
     clienteId: cliId,
     veiculoId: veiId,
@@ -138,7 +133,7 @@ function removerDadosDemonstracao({ tenantId, state, ator = 'administrador' }) {
   if (!tenantId || !state) throw new Error('tenantId e state são obrigatórios.');
 
   const colecoes = [
-    'clientes', 'veiculos', 'pecas', 'servicos', 'os',
+    'clientes', 'veiculos', 'pecas', 'servicos', 'os', 'vendas', 'compras',
     'quotations', 'maintenancePlans', 'opportunities', 'appointments', 'afterSales', 'preOS'
   ];
 
@@ -163,6 +158,7 @@ function removerDadosDemonstracao({ tenantId, state, ator = 'administrador' }) {
 
   return {
     ok: true,
+    sucesso: true,
     mensagem: 'Dados de demonstração removidos com sucesso.',
     totalRemovidos
   };
@@ -172,9 +168,17 @@ function zerarBaseOperacional({ tenantId, state, ator = 'administrador' }) {
   if (!tenantId || !state) throw new Error('tenantId e state são obrigatórios.');
 
   const colecoesOperacionais = [
-    'os', 'vendas', 'clientes', 'veiculos', 'pecas', 'servicos',
-    'contasReceber', 'contasPagar', 'lancamentosCaixa', 'movimentacoesEstoque',
-    'quotations', 'maintenancePlans', 'opportunities', 'appointments', 'afterSales', 'preOS'
+    'os', 'vendas', 'devolucoes', 'compras',
+    'clientes', 'veiculos', 'pecas', 'servicos',
+    'fornecedores', 'transportadores', 'suppliers',
+    'contas', 'contasReceber', 'contasPagar',
+    'movimentos', 'lancamentosCaixa', 'historicoCaixa', 'extrato', 'borderos',
+    'movimentacoesEstoque', 'inventoryMovements', 'partRequirements',
+    'purchaseQuotes', 'purchaseOrders', 'quotations', 'inspections',
+    'laborEntries', 'pricingOverrides', 'fleets', 'maintenancePlans',
+    'opportunities', 'appointments', 'afterSales', 'preOS',
+    'intakeSessions', 'operationalEvents', 'operationalSnapshots',
+    'fiscalXmlsRecebidos', 'notasFiscais', 'campanhasCobranca', 'whatsappLogs'
   ];
 
   let totalExcluidos = 0;
@@ -183,6 +187,13 @@ function zerarBaseOperacional({ tenantId, state, ator = 'administrador' }) {
       totalExcluidos += state[col].length;
       state[col] = [];
     }
+  }
+
+  if (state.caixa && typeof state.caixa === 'object') {
+    state.caixa = { saldo: 0, entradas: 0, saidas: 0, aberto: false };
+  }
+  if (state.financeiro && typeof state.financeiro === 'object') {
+    state.financeiro = { faturamentoTotal: 0, custosTotal: 0, margemOperacional: 0 };
   }
 
   if (!state.auditoria) state.auditoria = [];
@@ -197,7 +208,8 @@ function zerarBaseOperacional({ tenantId, state, ator = 'administrador' }) {
 
   return {
     ok: true,
-    mensagem: 'Base operacional zerada com sucesso! Cadastros e ordens foram limpos mantendo as configurações da oficina.',
+    sucesso: true,
+    mensagem: 'Base operacional zerada com sucesso! Cadastros, vendas, compras, contas e ordens foram limpos mantendo as configurações da oficina.',
     totalExcluidos
   };
 }

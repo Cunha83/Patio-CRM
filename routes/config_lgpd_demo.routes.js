@@ -100,18 +100,17 @@ router.delete('/api/onboarding/demo-data', requirePermission('company:settings',
 
 router.post('/api/onboarding/zerar-base', requirePermission('company:settings', 'admin:settings'), async (req, res) => {
   try {
-    const state = await getOrLoadState(req);
     const tenantId = extractTenantId(req);
-    const resultado = demoDataService.zerarBaseOperacional({
+    const ator = req.securityContext?.actorId || 'administrador';
+    const mutRes = await mutateTenantState(req, (draft) => demoDataService.zerarBaseOperacional({
       tenantId,
-      state,
-      ator: req.securityContext?.actorId || 'administrador'
-    });
-    const saveRes = await persistTenantState(req, state);
-    if (!saveRes || !saveRes.ok) {
-      return res.status(saveRes?.status || 500).json({ success: false, error: saveRes?.error || 'Falha ao zerar base operacional.' });
+      state: draft,
+      ator
+    }));
+    if (!mutRes || !mutRes.ok) {
+      return res.status(mutRes?.status || 500).json({ success: false, error: mutRes?.error || 'Falha ao zerar base operacional.' });
     }
-    res.json(resultado);
+    res.json({ ...(mutRes.mutatorResult || {}), ok: true, sucesso: true, versao: mutRes.versao });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }

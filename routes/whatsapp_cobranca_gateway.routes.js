@@ -38,6 +38,10 @@ const {
 } = require('../services/whatsapp/whatsappGatewayAdapterService');
 
 const {
+  processarFilaOutboundRealWhatsApp
+} = require('../services/whatsapp/whatsappOutboundHttpTransport');
+
+const {
   executarCicloAutonomoDiarioAgenteWhatsApp
 } = require('../services/whatsapp/whatsappAutonomousCommandCenterService');
 
@@ -113,7 +117,7 @@ router.post('/api/whatsapp/gateway/webhook-inbound', async (req, res) => {
       result = receberWebhookRealGatewayWhatsApp(draft, req.body, {
         signatureHeader: signature,
         rawBody: req.rawBody,
-        ignorarAssinatura: req.query.ignorarAssinatura === 'true'
+        ignorarAssinatura: process.env.NODE_ENV === 'test' && req.query.ignorarAssinatura === 'true'
       });
     });
     res.json({ success: true, ...result });
@@ -122,13 +126,28 @@ router.post('/api/whatsapp/gateway/webhook-inbound', async (req, res) => {
   }
 });
 
-// 7. Processar fila de retentativas outbound
+// 7. Processar fila de retentativas outbound (HTTP real quando gateway configurado)
 router.post('/api/whatsapp/gateway/processar-fila', requirePermission('whatsapp:write'), async (req, res) => {
   try {
+    const snap = await getOrLoadState(req);
+    const temGatewayReal = Boolean((snap?.whatsappGatewayConfig?.apiKey && snap?.whatsappGatewayConfig?.baseUrl) || req.body?.modoReal === true);
     let result = null;
-    await mutateTenantState(req, draft => {
-      result = processarFilaRetentativasOutboundWhatsApp(draft, req.body);
-    });
+    if (temGatewayReal) {
+      const copia = {
+        whatsappGatewayConfig: snap?.whatsappGatewayConfig ? { ...snap.whatsappGatewayConfig } : {},
+        whatsappOutboundQueue: Array.isArray(snap?.whatsappOutboundQueue) ? snap.whatsappOutboundQueue.map(i => ({ ...i })) : []
+      };
+      result = await processarFilaOutboundRealWhatsApp(copia, req.body || {});
+      const porId = new Map(copia.whatsappOutboundQueue.map(i => [i.id, i]));
+      await mutateTenantState(req, draft => {
+        if (!Array.isArray(draft.whatsappOutboundQueue)) return;
+        draft.whatsappOutboundQueue = draft.whatsappOutboundQueue.map(orig => porId.get(orig.id) || orig);
+      });
+    } else {
+      await mutateTenantState(req, draft => {
+        result = processarFilaRetentativasOutboundWhatsApp(draft, req.body);
+      });
+    }
     res.json({ success: true, ...result });
   } catch (err) {
     res.status(err.status || 400).json({ success: false, code: 'QUEUE_PROCESS_ERROR', error: err.message });

@@ -26,6 +26,10 @@ const {
 } = require('../services/whatsapp/whatsappLocalLlmNluService');
 
 const {
+  consultarOllamaNluReal
+} = require('../services/whatsapp/whatsappOllamaRealClient');
+
+const {
   gerarConfiguracaoStackProducao,
   executarHealthcheckIntegradoProducao
 } = require('../services/ops/productionDockerStackService');
@@ -43,12 +47,26 @@ router.post('/api/whatsapp/nlu/configurar', requirePermission('whatsapp:admin'),
   }
 });
 
-// 2. Interpretar com NLU e executar skill correspondente
+// 2. Interpretar com NLU e executar skill correspondente (Ollama real fora do lock + fallback determinístico)
 router.post('/api/whatsapp/nlu/interpretar-executar', async (req, res) => {
   try {
+    const snap = await getOrLoadState(req);
+    const cfg = snap?.whatsappNluConfig || {};
+    const body = req.body || {};
+    let payloadExec = { ...body };
+
+    const usarOllamaReal = !body.respostaLlmSimulada && !body.simularFalhaOllama && !body.anexoExtrato &&
+      cfg.ativo !== false && Boolean(cfg.ollamaBaseUrl || process.env.OLLAMA_BASE_URL);
+    if (usarOllamaReal) {
+      const resOllama = await consultarOllamaNluReal(cfg, body.mensagem || '');
+      payloadExec = resOllama.ok
+        ? { ...body, respostaLlmSimulada: resOllama.respostaLlm }
+        : { ...body, simularFalhaOllama: true };
+    }
+
     let result = null;
     await mutateTenantState(req, draft => {
-      result = rotearMensagemComNluParaSkill(draft, req.body);
+      result = rotearMensagemComNluParaSkill(draft, payloadExec);
     });
     res.json({ success: true, ...result });
   } catch (err) {

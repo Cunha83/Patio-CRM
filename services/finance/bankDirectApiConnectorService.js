@@ -57,7 +57,7 @@ function configurarCredenciaisApiBanco(state, payload = {}) {
     clientSecret: payload.clientSecret || null,
     certificadoMtlsAtivo: payload.certificadoMtlsAtivo !== false,
     webhookSecret: payload.webhookSecret || null,
-    chavePixPadrao: payload.chavePixPadrao || 'financeiro@automolasfort.com.br',
+    chavePixPadrao: payload.chavePixPadrao || state?.cfg?.chavePix || state?.cfg?.pix?.chavePix || '',
     contaCorrente: payload.contaCorrente || null,
     ambiente: payload.ambiente || 'producao',
     status: 'ativa',

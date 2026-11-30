@@ -41,18 +41,11 @@ function renderAbaGeral() {
             <div style="display:flex;gap:18px;margin-top:14px;align-items:center;flex-wrap:wrap">
               <div style="display:flex;align-items:center;gap:8px">
                 <input type="color" id="cfg_picker_primaria" value="${corPrimariaAtual}" onchange="atualizarCorManual('--brand-primary', this.value)" style="width:34px;height:34px;border:none;border-radius:6px;cursor:pointer">
-                <div>
-                  <div style="font-size:12px;font-weight:700;color:#0f172a">Cor Primária (Header/Bordas)</div>
-                  <div style="font-size:11px;color:#64748b">${corPrimariaAtual}</div>
-                </div>
+                <div><div style="font-size:12px;font-weight:700;color:#0f172a">Cor Primária (Header/Bordas)</div><div style="font-size:11px;color:#64748b">${corPrimariaAtual}</div></div>
               </div>
-
               <div style="display:flex;align-items:center;gap:8px">
                 <input type="color" id="cfg_picker_accent" value="${corAccentAtual}" onchange="atualizarCorManual('--brand-accent', this.value)" style="width:34px;height:34px;border:none;border-radius:6px;cursor:pointer">
-                <div>
-                  <div style="font-size:12px;font-weight:700;color:#0f172a">Cor Secundária (Accent / Destaques)</div>
-                  <div style="font-size:11px;color:#64748b">${corAccentAtual}</div>
-                </div>
+                <div><div style="font-size:12px;font-weight:700;color:#0f172a">Cor Secundária (Accent / Destaques)</div><div style="font-size:11px;color:#64748b">${corAccentAtual}</div></div>
               </div>
             </div>
           </div>
@@ -62,31 +55,33 @@ function renderAbaGeral() {
       <!-- Dados Cadastrais da Empresa -->
       <div class="card" style="padding:20px;border:1px solid #cbd5e1;background:#ffffff;border-radius:10px">
         <h3 style="margin:0 0 14px 0;font-size:16px;font-weight:700;color:#0f172a">🏢 Dados da Empresa & Cabeçalho de Impressão</h3>
-        
+        ${(() => {
+          const nomeEmpresa = typeof cfg.empresa === 'string' ? cfg.empresa : (cfg.empresa?.nome || '');
+          return `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Nome Fantasia:</label>
-            <input type="text" id="cfg_empresa_nome" class="campo-texto" value="${esc(cfg.empresa || 'Auto Molas Fort')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_empresa_nome" class="campo-texto" value="${esc(nomeEmpresa)}" placeholder="Nome fantasia da oficina" style="width:100%;height:36px;font-size:13px">
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Razão Social:</label>
-            <input type="text" id="cfg_razao_social" class="campo-texto" value="${esc(cfg.razaoSocial || 'Auto Molas Fortaleza Suspensões Ltda')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_razao_social" class="campo-texto" value="${esc(cfg.razaoSocial || '')}" placeholder="Razão social registrada no CNPJ" style="width:100%;height:36px;font-size:13px">
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">CNPJ:</label>
-            <input type="text" id="cfg_cnpj" class="campo-texto" value="${esc(cfg.cnpj || '12.345.678/0001-90')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_cnpj" class="campo-texto" value="${esc(cfg.cnpj || '')}" placeholder="00.000.000/0001-00" style="width:100%;height:36px;font-size:13px">
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Inscrição Estadual (IE):</label>
-            <input type="text" id="cfg_ie" class="campo-texto" value="${esc(cfg.ie || '06.123.456-7')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_ie" class="campo-texto" value="${esc(cfg.ie || '')}" placeholder="Inscrição Estadual ou ISENTO" style="width:100%;height:36px;font-size:13px">
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Telefone / WhatsApp Comercial:</label>
-            <input type="text" id="cfg_fone" class="campo-texto" value="${esc(cfg.fone || '(85) 3456-7890 / (85) 99876-5432')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_fone" class="campo-texto" value="${esc(cfg.fone || '')}" placeholder="(00) 00000-0000" style="width:100%;height:36px;font-size:13px">
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">E-mail Comercial:</label>
-            <input type="text" id="cfg_email" class="campo-texto" value="${esc(cfg.email || 'contato@automolasfort.com.br')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_email" class="campo-texto" value="${esc(cfg.email || '')}" placeholder="contato@suaoficina.com.br" style="width:100%;height:36px;font-size:13px">
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Markup Padrão da Empresa (% Margem):</label>
@@ -94,9 +89,10 @@ function renderAbaGeral() {
           </div>
           <div>
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Endereço Completo (Pátio / Oficina):</label>
-            <input type="text" id="cfg_endereco" class="campo-texto" value="${esc(cfg.endereco || 'Rodovia BR-116, Km 14, Nº 4500 - Distrito Industrial')}" style="width:100%;height:36px;font-size:13px">
+            <input type="text" id="cfg_endereco" class="campo-texto" value="${esc(cfg.endereco || '')}" placeholder="Logradouro, número, bairro, cidade/UF" style="width:100%;height:36px;font-size:13px">
           </div>
-        </div>
+        </div>`;
+        })()}
 
         <div style="margin-top:16px;display:flex;justify-content:flex-end">
           <button class="btn btn-primario" onclick="salvarConfigGeralForm()" style="font-weight:700;padding:10px 20px">
@@ -111,31 +107,12 @@ function renderAbaGeral() {
 }
 
 function renderAbaPlanoContas() {
-  if (typeof viewPlanoContas === 'function') {
-    return viewPlanoContas();
-  }
-  return `
-    <div class="card" style="padding:20px">
-      <div class="entre">
-        <div>
-          <h3 style="margin:0 0 4px 0;font-size:16px;font-weight:700">Estrutura do Plano de Contas</h3>
-          <div class="mini">Centros de custo e classificação para DRE e conciliação bancária</div>
-        </div>
-        <button type="button" class="btn btn-primario" onclick="if(typeof abrirFolhaPlanoConta==='function')abrirFolhaPlanoConta()">+ Nova Conta</button>
-      </div>
-    </div>`;
+  if (typeof viewPlanoContas === 'function') return viewPlanoContas();
+  return `<div class="card" style="padding:20px"><div class="entre"><div><h3 style="margin:0 0 4px 0;font-size:16px;font-weight:700">Estrutura do Plano de Contas</h3><div class="mini">Centros de custo e classificação para DRE e conciliação bancária</div></div><button type="button" class="btn btn-primario" onclick="if(typeof abrirFolhaPlanoConta==='function')abrirFolhaPlanoConta()">+ Nova Conta</button></div></div>`;
 }
 
 function renderAbaContasCaixa() {
-  const cfg = S.cfg || {};
-  if (!S.contasCaixa || !S.contasCaixa.length) {
-    S.contasCaixa = [
-      { id: 'cx_1', tipo: 'banco', nome: 'Banco Bradesco S.A.', subtitulo: 'Conta Principal', ag: '2341', cc: '98765-4', saldo: 84190.00 },
-      { id: 'cx_2', tipo: 'banco', nome: 'Banco Itaú Unibanco', subtitulo: 'Conta Secundária', ag: '0450', cc: '33412-1', saldo: 42600.00 },
-      { id: 'cx_3', tipo: 'caixa', nome: 'Caixa Físico do Pátio', subtitulo: 'Caixa Balcão', ag: '—', cc: 'Dinheiro', saldo: 4250.00 }
-    ];
-  }
-  const contas = S.contasCaixa;
+  const contas = Array.isArray(S.contasCaixa) ? S.contasCaixa : [];
 
   return `
     <div class="card" style="padding:20px;border:1px solid #cbd5e1;background:#ffffff;border-radius:10px">
@@ -147,16 +124,22 @@ function renderAbaContasCaixa() {
         <button class="btn btn-primario" data-act="nova-conta-caixa" onclick="abrirModalNovaContaCaixa()">+ Nova Conta Caixa</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:14px">
-        ${contas.map(c => `
-          <div style="background:#f8fafc;padding:16px;border-radius:8px;border:1px solid #e2e8f0">
-            <div style="font-size:11px;font-weight:800;color:${c.tipo === 'banco' ? '#2563eb' : '#64748b'};text-transform:uppercase">${esc(c.subtitulo || (c.tipo === 'banco' ? 'Conta Bancária' : 'Caixa Físico'))}</div>
-            <div style="font-size:16px;font-weight:800;color:#0f172a;margin:4px 0">${esc(c.nome)}</div>
-            <div style="font-size:12px;color:#64748b">${c.ag && c.ag !== '—' ? 'Ag: ' + esc(c.ag) + ' · ' : ''}${esc(c.cc || '')}</div>
-            <div style="font-size:18px;font-weight:800;color:#10b981;margin-top:10px">${typeof brl === 'function' ? brl(c.saldo || 0) : 'R$ ' + Number(c.saldo || 0).toFixed(2)}</div>
-          </div>
-        `).join('')}
-      </div>
+      ${contas.length ? `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:14px">
+          ${contas.map(c => `
+            <div style="background:#f8fafc;padding:16px;border-radius:8px;border:1px solid #e2e8f0">
+              <div style="font-size:11px;font-weight:800;color:${c.tipo === 'banco' ? '#2563eb' : '#64748b'};text-transform:uppercase">${esc(c.subtitulo || (c.tipo === 'banco' ? 'Conta Bancária' : 'Caixa Físico'))}</div>
+              <div style="font-size:16px;font-weight:800;color:#0f172a;margin:4px 0">${esc(c.nome)}</div>
+              <div style="font-size:12px;color:#64748b">${c.ag && c.ag !== '—' ? 'Ag: ' + esc(c.ag) + ' · ' : ''}${esc(c.cc || '')}</div>
+              <div style="font-size:18px;font-weight:800;color:#10b981;margin-top:10px">${typeof brl === 'function' ? brl(c.saldo || 0) : 'R$ ' + Number(c.saldo || 0).toFixed(2)}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div style="padding:28px;text-align:center;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;color:#64748b">
+          Nenhuma conta bancária ou caixa físico cadastrado nesta oficina. Clique em <b>+ Nova Conta Caixa</b> para iniciar.
+        </div>
+      `}
     </div>`;
 }
 
@@ -238,9 +221,12 @@ function salvarConfigOperacoesForm() {
 
 function renderAbaFiscalConfig() {
   const cfg = S.cfg || {};
+  const cofre = cfg.fiscalCofre || {};
   const amb = cfg.ambienteNfe || 'Homologação (Teste)';
   const certNome = cfg.certificadoA1Nome || '';
-  const tokenAtual = (cfg.integracoes && cfg.integracoes.fiscal && cfg.integracoes.fiscal.apiKey) || cfg.provedorFiscalToken || '';
+  const certOk = Boolean(cofre.hasCertA1 || certNome);
+  const phSenha = cofre.hasCertPassword ? 'Senha protegida no cofre do servidor (digite para alterar)' : 'Informe a senha do certificado A1';
+  const phToken = cofre.hasProviderToken ? 'Token protegido no cofre do servidor (digite para alterar)' : 'Cole o token do provedor Focus NF-e';
   return `
     <div class="card" style="padding:20px;border:1px solid #cbd5e1;background:#ffffff;border-radius:10px">
       <div class="entre" style="margin-bottom:14px;gap:8px;flex-wrap:wrap">
@@ -259,11 +245,11 @@ function renderAbaFiscalConfig() {
           <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Certificado Digital A1 (.pfx / .p12):</label>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <input type="file" id="input-cfg-cert-a1" accept=".pfx,.p12" style="font-size:12px" onchange="if(typeof selecionarCertificadoA1==='function')selecionarCertificadoA1(this)">
-            <span class="selo ${certNome ? 'selo-bom' : 'selo-alerta'}">${certNome ? 'Anexado: ' + esc(certNome) : 'Certificado A1 Pendente (.pfx)'}</span>
+            <span class="selo ${certOk ? 'selo-bom' : 'selo-alerta'}">${certNome ? 'Anexado: ' + esc(certNome) : (cofre.hasCertA1 ? 'Custodiado no cofre' : 'Certificado A1 Pendente (.pfx)')}</span>
           </div>
         </div>
-        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Senha do Certificado A1:</label><input type="password" id="cfg_fisc_senha_cert" class="campo-texto" value="${esc(cfg.senhaCertificado || '')}" style="width:100%;height:36px;font-size:13px"></div>
-        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Token Provedor Fiscal (Focus NF-e / SEFAZ):</label><input type="password" id="cfg_fisc_token" class="campo-texto" value="${esc(tokenAtual)}" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Senha do Certificado A1:</label><input type="password" id="cfg_fisc_senha_cert" class="campo-texto" value="" placeholder="${esc(phSenha)}" autocomplete="new-password" style="width:100%;height:36px;font-size:13px"></div>
+        <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Token Provedor Fiscal (Focus NF-e / SEFAZ):</label><input type="password" id="cfg_fisc_token" class="campo-texto" value="" placeholder="${esc(phToken)}" autocomplete="new-password" style="width:100%;height:36px;font-size:13px"></div>
         <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Série NF-e (Mod. 55):</label><input type="text" id="cfg_fisc_serie" class="campo-texto" value="${esc(cfg.serieNfe || '1')}" style="width:100%;height:36px;font-size:13px"></div>
         <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Próximo Número NF-e:</label><input type="number" id="cfg_fisc_numero" class="campo-texto" value="${Number(cfg.numeroNfe || 1)}" style="width:100%;height:36px;font-size:13px"></div>
         <div><label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Série NFC-e (Mod. 65):</label><input type="text" id="cfg_fisc_serie_nfce" class="campo-texto" value="${esc(cfg.serieNfce || '1')}" style="width:100%;height:36px;font-size:13px"></div>
@@ -278,30 +264,65 @@ function renderAbaFiscalConfig() {
     </div>`;
 }
 
-function salvarConfigFiscalForm() {
+async function salvarConfigFiscalForm() {
   S.cfg = S.cfg || {};
-  S.cfg.integracoes = S.cfg.integracoes || {};
-  S.cfg.integracoes.fiscal = S.cfg.integracoes.fiscal || {};
   const g = id => typeof document !== 'undefined' ? document.getElementById(id) : null;
   if (g('cfg_fisc_ambiente')) S.cfg.ambienteNfe = g('cfg_fisc_ambiente').value;
   if (g('cfg_fisc_serie')) S.cfg.serieNfe = String(g('cfg_fisc_serie').value || '1').trim();
   if (g('cfg_fisc_numero')) S.cfg.numeroNfe = Math.max(1, Number(g('cfg_fisc_numero').value) || 1);
   if (g('cfg_fisc_serie_nfce')) S.cfg.serieNfce = String(g('cfg_fisc_serie_nfce').value || '1').trim();
   if (g('cfg_fisc_numero_nfce')) S.cfg.numeroNfce = Math.max(1, Number(g('cfg_fisc_numero_nfce').value) || 1);
-  if (g('cfg_fisc_senha_cert')) S.cfg.senhaCertificado = g('cfg_fisc_senha_cert').value;
   if (g('cfg_fisc_cfop')) S.cfg.cfopPadrao = String(g('cfg_fisc_cfop').value || '5102').trim();
   if (g('cfg_fisc_cfop_serv')) S.cfg.cfopServico = String(g('cfg_fisc_cfop_serv').value || '5933').trim();
-  if (g('cfg_fisc_token')) { S.cfg.provedorFiscalToken = g('cfg_fisc_token').value.trim(); S.cfg.integracoes.fiscal.apiKey = S.cfg.provedorFiscalToken; }
+
+  const senhaDigitada = g('cfg_fisc_senha_cert') ? String(g('cfg_fisc_senha_cert').value || '') : '';
+  const tokenDigitado = g('cfg_fisc_token') ? String(g('cfg_fisc_token').value || '').trim() : '';
+  const certBase64 = typeof globalThis !== 'undefined' ? globalThis.__certA1PendenteBase64 : null;
+
+  delete S.cfg.senhaCertificado;
+  delete S.cfg.provedorFiscalToken;
+  if (S.cfg.integracoes && S.cfg.integracoes.fiscal) delete S.cfg.integracoes.fiscal.apiKey;
+
+  const credPayload = {};
+  if (tokenDigitado) { credPayload.provider = 'focus_nfe'; credPayload.providerToken = tokenDigitado; }
+  if (certBase64) credPayload.certA1Base64 = certBase64;
+  if (senhaDigitada) credPayload.certPassword = senhaDigitada;
+
+  let srv = null, resOk = false, erroServidor = '';
+  if (Object.keys(credPayload).length > 0 && typeof fetch === 'function') {
+    try {
+      const headers = typeof obterHeadersRequisicao === 'function'
+        ? obterHeadersRequisicao({ 'Content-Type': 'application/json' })
+        : { 'Content-Type': 'application/json' };
+      const r = await fetch('/api/fiscal/credenciais', { method: 'POST', headers, body: JSON.stringify(credPayload) });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) { resOk = true; srv = data; } else { erroServidor = data.error || `HTTP ${r.status}`; }
+    } catch (err) { erroServidor = err.message; }
+    S.cfg.fiscalCofre = Object.assign({}, S.cfg.fiscalCofre || {}, {
+      hasCertA1: Boolean(srv?.hasCertA1 || S.cfg.fiscalCofre?.hasCertA1 || certBase64 || S.cfg.certificadoA1Nome),
+      hasCertPassword: Boolean(srv?.hasCertPassword || S.cfg.fiscalCofre?.hasCertPassword || (resOk && senhaDigitada)),
+      hasProviderToken: Boolean(srv?.hasProviderToken || S.cfg.fiscalCofre?.hasProviderToken || (resOk && tokenDigitado)),
+      pendenteServidor: !resOk
+    });
+    if (typeof globalThis !== 'undefined') globalThis.__certA1PendenteBase64 = null;
+    if (g('cfg_fisc_senha_cert')) g('cfg_fisc_senha_cert').value = '';
+    if (g('cfg_fisc_token')) g('cfg_fisc_token').value = '';
+  }
+
   if (typeof salvar === 'function') salvar();
   const diag = typeof obterDiagnosticoIntegracoes === 'function' ? obterDiagnosticoIntegracoes() : {};
+  const cofre = S.cfg.fiscalCofre || {};
   if (typeof abrirTelaRetornoOperacao === 'function') {
     return abrirTelaRetornoOperacao({
-      titulo: 'Parâmetros Fiscais Salvos', status: (diag.certificadoA1 && diag.provedorFiscal) ? 'sucesso' : 'alerta',
-      mensagem: `Ambiente "${S.cfg.ambienteNfe}" gravado (NF-e Série ${S.cfg.serieNfe} Nº ${S.cfg.numeroNfe}, CFOP ${S.cfg.cfopPadrao}).`,
+      titulo: 'Parâmetros Fiscais Salvos',
+      status: erroServidor ? 'alerta' : ((diag.certificadoA1 && diag.provedorFiscal) ? 'sucesso' : 'alerta'),
+      mensagem: erroServidor
+        ? `Parâmetros gravados, mas o cofre fiscal do servidor retornou: ${erroServidor}`
+        : `Ambiente "${S.cfg.ambienteNfe}" gravado (NF-e Série ${S.cfg.serieNfe} Nº ${S.cfg.numeroNfe}, CFOP ${S.cfg.cfopPadrao}).`,
       requisitos: [
         { label: 'CNPJ do Emitente', ok: Boolean(diag.cnpjValido), detalhe: diag.cnpj || 'Pendente nos dados da empresa' },
-        { label: 'Certificado Digital A1 (.pfx)', ok: Boolean(diag.certificadoA1), detalhe: diag.certificadoNome || 'Anexe o arquivo .pfx acima' },
-        { label: 'Provedor Fiscal SEFAZ (Focus NF-e)', ok: Boolean(diag.provedorFiscal), detalhe: diag.provedorFiscal ? 'Token configurado' : 'Token pendente acima ou em APIs' }
+        { label: 'Certificado Digital A1 (.pfx)', ok: Boolean(cofre.hasCertA1 || diag.certificadoA1), detalhe: cofre.hasCertA1 ? 'Custodiado no cofre do servidor' : (diag.certificadoNome || 'Anexe o arquivo .pfx acima') },
+        { label: 'Provedor Fiscal SEFAZ (Focus NF-e)', ok: Boolean(cofre.hasProviderToken || diag.provedorFiscal), detalhe: cofre.hasProviderToken ? 'Token protegido no cofre do servidor' : 'Token pendente acima ou em APIs' }
       ]
     });
   }

@@ -147,7 +147,14 @@
       btn.disabled = true;
       btn.innerText = 'Processando...';
 
-      const tenantId = localStorage.getItem('patio_tenant_id') || 'oficina_demo';
+      const params = new URLSearchParams(window.location.search);
+      const tenantId = (params.get('tenant') || params.get('tenantId') || localStorage.getItem('patio_tenant_id') || localStorage.getItem('patio_tenant') || '').trim();
+      if (!tenantId) {
+        alert('Identificador da oficina não encontrado. Faça o cadastro da sua oficina antes de concluir a assinatura.');
+        btn.disabled = false;
+        btn.innerText = 'Confirmar Assinatura';
+        return;
+      }
       const payload = {
         tenantId,
         plan: planoAtual,
@@ -177,8 +184,10 @@
           window.open(data.checkout.paymentDetails.boletoUrl, '_blank');
           alert('Boleto gerado com sucesso! Efetue o pagamento até o vencimento.');
         } else {
+          const cardUrl = data.checkout.paymentDetails.invoiceUrl || data.checkout.paymentDetails.providerHostedUrl;
+          if (!cardUrl) throw new Error('Link de pagamento em cartão não retornado pelo gateway.');
           alert('Redirecionando para interface segura de cartão...');
-          window.location.href = data.checkout.paymentDetails.providerHostedUrl;
+          window.location.href = cardUrl;
         }
       } catch (err) {
         alert(err.message);

@@ -141,14 +141,14 @@ function emvField(id, value) {
 // Gera Payload Pix Híbrido EMVCo Dinâmico (Pix Copia e Cola)
 function gerarPayloadPixHibrido({ chavePix, recebedorNome, cidade, valor, txid }) {
   const gui = emvField('00', 'br.gov.bcb.pix');
-  const chave = emvField('01', chavePix || 'pix@molasfort.com.br');
+  const chave = emvField('01', chavePix || 'financeiro@oficina.local');
   const merchantAccount = emvField('26', `${gui}${chave}`);
   const merchantCategory = emvField('52', '0000');
   const currency = emvField('53', '986'); // BRL
   const amount = emvField('54', (Number(valor) || 0).toFixed(2));
   const country = emvField('58', 'BR');
-  const name = emvField('59', (recebedorNome || 'AUTO MOLAS FORT').slice(0, 25).normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
-  const city = emvField('60', (cidade || 'FORTALEZA').slice(0, 15).normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  const name = emvField('59', (recebedorNome || 'OFICINA MECANICA').slice(0, 25).normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  const city = emvField('60', (cidade || 'BRASIL').slice(0, 15).normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
   const tx = emvField('05', (txid || 'BORD' + Date.now()).replace(/[^a-zA-Z0-9]/g, '').slice(0, 25));
   const additionalData = emvField('62', tx);
 
@@ -224,7 +224,7 @@ function gerarBoletoCompleto(params) {
   const pix = gerarPayloadPixHibrido({
     chavePix: chavePix || beneficiario.chavePix,
     recebedorNome: beneficiario.nome,
-    cidade: beneficiario.cidade || 'FORTALEZA',
+    cidade: beneficiario.cidade || 'BRASIL',
     valor,
     txid
   });

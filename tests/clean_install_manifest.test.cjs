@@ -21,11 +21,20 @@ test('P1: Validação de Instalação Limpa a Partir do Manifesto de Release', a
 
   const cleanRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'patio-clean-install-'));
 
+  const TEXT_EXTENSIONS = new Set(['.js', '.cjs', '.mjs', '.json', '.css', '.html', '.md', '.txt', '.svg', '.yml', '.yaml', '.xml']);
+  const hashArquivoNormalizado = (fullPath) => {
+    const raw = fs.readFileSync(fullPath);
+    const payload = TEXT_EXTENSIONS.has(path.extname(fullPath).toLowerCase())
+      ? Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
+      : raw;
+    return crypto.createHash('sha256').update(payload).digest('hex');
+  };
+
   await t.test('1. Todos os arquivos mapeados conferem SHA-256 no repositório', () => {
     for (const [relPath, expectedSha] of Object.entries(manifestData.arquivos)) {
       const fullPath = path.join(rootDir, relPath);
       assert.ok(fs.existsSync(fullPath), `Arquivo deve existir: ${relPath}`);
-      const actualSha = crypto.createHash('sha256').update(fs.readFileSync(fullPath)).digest('hex');
+      const actualSha = hashArquivoNormalizado(fullPath);
       assert.equal(actualSha, expectedSha, `Hash SHA-256 divergente para ${relPath}`);
     }
   });

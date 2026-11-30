@@ -25,18 +25,19 @@
       (typeof S !== 'undefined' && S && (S.empresa || (S.config && S.config.empresa) || S.emitente)) || {};
     const cnpjLimpo = String(emp.cnpj || emp.doc || cfg.cnpj || '').replace(/\D/g, '');
     const intg = cfg.integracoes || {};
+    const cofre = cfg.fiscalCofre || {};
     const zapApi = (typeof S !== 'undefined' && S && S.zap && S.zap.api) || {};
 
     return {
       cnpjValido: cnpjLimpo.length === 14,
       cnpj: cnpjLimpo,
-      certificadoA1: Boolean(cfg.certificadoA1Nome || cfg.certificadoA1Arquivo || cfg.senhaCertificado),
+      certificadoA1: Boolean(cofre.hasCertA1 || cfg.certificadoA1Nome || cfg.certificadoA1Arquivo),
       certificadoNome: cfg.certificadoA1Nome || '',
-      provedorFiscal: Boolean((intg.fiscal && intg.fiscal.apiKey) || cfg.provedorFiscalToken),
+      provedorFiscal: Boolean(cofre.hasProviderToken || (intg.fiscal && intg.fiscal.apiKey) || cfg.provedorFiscalToken),
       apiPlacas: Boolean(intg.placas && intg.placas.apiKey),
       serasa: Boolean(intg.serasa && intg.serasa.clientId && intg.serasa.clientSecret),
       whatsappApi: Boolean((intg.whatsapp && intg.whatsapp.deviceToken) || zapApi.url),
-      bancoPix: Boolean((cfg.pix && cfg.pix.chavePix) || cfg.pixChave)
+      bancoPix: Boolean((cfg.pix && cfg.pix.chavePix) || cfg.chavePix || cfg.pixChave)
     };
   }
 

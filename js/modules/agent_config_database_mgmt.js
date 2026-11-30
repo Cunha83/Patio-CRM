@@ -18,21 +18,19 @@
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <!-- Ação 1: Zerar Base Operacional -->
         <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:16px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
             <span style="font-size:22px">🧹</span>
             <div style="font-weight:700;font-size:14px;color:#9f1239">Limpar Todos os Dados Fictícios / Zerar Base</div>
           </div>
           <p style="font-size:12px;color:#881337;line-height:1.5;margin:0 0 14px 0">
-            Remove todas as Ordens de Serviço, vendas balcão, clientes, veículos, estoque e movimentações de teste. <b>Mantém intactas as configurações da sua oficina e o usuário administrador.</b>
+            Remove todas as Ordens de Serviço, vendas balcão, compras, clientes, fornecedores, veículos, estoque, títulos financeiros e movimentações de teste. <b>Mantém intactas as configurações da sua oficina e os usuários cadastrados.</b>
           </p>
           <button type="button" class="btn btn-perigo" onclick="abrirModalConfirmacaoZerarBase()" style="font-size:12px;font-weight:700;padding:8px 14px;width:100%;justify-content:center">
             Zerar Base Operacional
           </button>
         </div>
 
-        <!-- Ação 2: Restaurar Dados Demo -->
         <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
             <span style="font-size:22px">✨</span>
@@ -55,7 +53,7 @@
       <div style="font-size:40px;margin-bottom:8px">⚠️</div>
       <h3 style="font-size:18px;font-weight:800;color:#dc2626;margin:0 0 10px 0">Zerar Base Operacional da Oficina</h3>
       <p style="font-size:13px;color:var(--aco-700);line-height:1.5;margin:0 0 20px 0">
-        Esta ação excluirá permanentemente todos os registros operacionais simulados (OSs, vendas, clientes, caminhões, peças e lançamentos). Os dados da empresa e o seu login continuarão preservados.
+        Esta ação excluirá permanentemente todos os registros operacionais (OSs, vendas, compras, clientes, fornecedores, caminhões, peças, contas e lançamentos). Os dados da empresa e os usuários continuarão preservados.
       </p>
       <div style="display:flex;justify-content:center;gap:12px">
         <button class="btn btn-secundario" data-act="fechar">Manter Dados Atuais</button>
@@ -96,32 +94,18 @@
     try {
       const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
       const res = await fetch('/api/onboarding/zerar-base', { method: 'POST', headers, credentials: 'same-origin' });
-      const d = await res.json();
+      const d = await res.json().catch(() => ({}));
       if (res.ok && (d.ok || d.sucesso)) {
+        if (typeof limparCacheLocalEstado === 'function') limparCacheLocalEstado();
         if (typeof fecharFolha === 'function') fecharFolha();
         if (typeof torrar === 'function') torrar('Base operacional zerada com sucesso! Oficina limpa.', 'sucesso');
-        setTimeout(() => location.reload(), 600);
-      } else {
-        // Fallback local se rota backend indisponível
-        if (typeof S !== 'undefined') {
-          S.os = []; S.vendas = []; S.clientes = []; S.veiculos = []; S.pecas = []; S.servicos = [];
-          S.contasReceber = []; S.contasPagar = []; S.lancamentosCaixa = []; S.movimentacoesEstoque = [];
-          if (typeof salvar === 'function') salvar();
-          if (typeof fecharFolha === 'function') fecharFolha();
-          if (typeof torrar === 'function') torrar('Base operacional zerada localmente!', 'sucesso');
-          setTimeout(() => location.reload(), 600);
-          return;
-        }
-        if (typeof torrar === 'function') torrar(d.erro || d.error || 'Erro ao zerar base.', 'erro');
+        setTimeout(() => location.reload(), 400);
+        return;
       }
-    } catch (err) {
-      if (typeof S !== 'undefined') {
-        S.os = []; S.vendas = []; S.clientes = []; S.veiculos = []; S.pecas = []; S.servicos = [];
-        if (typeof salvar === 'function') salvar();
-        if (typeof fecharFolha === 'function') fecharFolha();
-        if (typeof torrar === 'function') torrar('Base zerada com sucesso!', 'sucesso');
-        setTimeout(() => location.reload(), 600);
-      }
+      const msgErro = d.erro || d.error || d.message || `Falha ao zerar base no servidor (HTTP ${res.status}).`;
+      if (typeof torrar === 'function') torrar(msgErro, 'erro');
+    } catch (_) {
+      if (typeof torrar === 'function') torrar('Erro de comunicação com o servidor ao zerar a base.', 'erro');
     }
   }
 
@@ -130,20 +114,20 @@
     try {
       const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
       const res = await fetch('/api/onboarding/demo-data', { method: 'POST', headers, credentials: 'same-origin' });
-      const d = await res.json();
+      const d = await res.json().catch(() => ({}));
       if (res.ok && (d.ok || d.sucesso)) {
+        if (typeof limparCacheLocalEstado === 'function') limparCacheLocalEstado();
         if (typeof fecharFolha === 'function') fecharFolha();
         if (typeof torrar === 'function') torrar('Dados de demonstração restaurados com sucesso!', 'sucesso');
-        setTimeout(() => location.reload(), 600);
+        setTimeout(() => location.reload(), 400);
       } else {
-        if (typeof torrar === 'function') torrar(d.erro || d.error || 'Erro ao restaurar demo.', 'erro');
+        if (typeof torrar === 'function') torrar(d.erro || d.error || d.message || 'Erro ao restaurar demo.', 'erro');
       }
-    } catch (err) {
+    } catch (_) {
       if (typeof torrar === 'function') torrar('Erro de comunicação ao restaurar dados demo.', 'erro');
     }
   }
 
-  // Aliases para retrocompatibilidade
   const modalConfirmacaoRemoverDemo = modalConfirmacaoZerarBase;
   const abrirModalConfirmacaoRemoverDemo = abrirModalConfirmacaoZerarBase;
   const executarLimpezaDadosDemoConfirmada = executarZerarBaseOperacionalConfirmada;

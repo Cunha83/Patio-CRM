@@ -58,15 +58,7 @@ function salvarNovaDevolucao() {
 }
 
 function viewVendas() {
-  if (!S.vendas || S.vendas.length === 0) {
-    S.vendas = [
-      { id: 'v101', codigo: 'V-101', clienteNome: 'Transportes Rodoviários Silva Ltda', clienteDoc: '12.345.678/0001-90', clienteFone: '11988887777', vendedorNome: 'Marcos Diesel', data: hoje(), prev: hoje(), tipo: 'Balcão / OS', situacao: 'Finalizada', total: 4850.00, temFinanceiroPendente: true, temAnexoNfe: true, itens: [{ cod: 'MOL-01', nome: 'Feixe de Molas Scania R440 Traseiro Reforçado', qtd: 2, valor: 2100.00 }, { cod: 'BUC-04', nome: 'Bucha de Bronze do Eixo Tensor', qtd: 4, valor: 162.50 }] },
-      { id: 'v102', codigo: 'V-102', clienteNome: 'Expresso Rodoviário Cordeiro', clienteDoc: '98.765.432/0001-10', clienteFone: '19999881122', vendedorNome: 'Roberto Molas', data: hoje(), prev: hoje(), tipo: 'Peças Balcão', situacao: 'Entregue', total: 3200.00, temFinanceiroPendente: false, temAnexoNfe: true, itens: [{ cod: 'FRE-02', nome: 'Jogo de Lonas de Freio Master Volvo FH', qtd: 4, valor: 450.00 }, { cod: 'TAM-01', nome: 'Tambor de Freio Dianteiro Volvo', qtd: 2, valor: 700.00 }] },
-      { id: 'v103', codigo: 'V-103', clienteNome: 'Logística Brasul Frotas', clienteDoc: '33.444.555/0001-22', clienteFone: '11977776655', vendedorNome: 'Marcos Diesel', data: hoje(), prev: hoje(), tipo: 'Ordem de Serviço', situacao: 'Em espera', total: 5400.00, temFinanceiroPendente: true, temAnexoNfe: false, itens: [{ cod: 'EMB-01', nome: 'Kit Embreagem Sachs 430mm Mercedes Actros', qtd: 1, valor: 4200.00 }, { cod: 'SRV-02', nome: 'Mão de Obra Troca de Embreagem Pesada', qtd: 1, valor: 1200.00 }] }
-    ];
-  }
-
-  const vendas = S.vendas || [];
+  const vendas = Array.isArray(S.vendas) ? S.vendas : [];
   const filtro = S.ui.filtroVendas || 'todas';
   const busca = (S.ui.buscaVendas || '').toLowerCase().trim();
   const subAbaVendas = S.ui.subAbaVendas || 'vendas';

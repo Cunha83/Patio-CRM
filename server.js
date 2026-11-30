@@ -36,6 +36,7 @@ const {
 const { resolverTenantPorChatId } = require('./services/whatsapp/whatsappState');
 const { iniciarWhatsApp, finalizarProcessosFilhos } = require('./services/whatsapp/whatsappClient');
 const { iniciarAgendadorRelatorioDiario, pararAgendadorRelatorioDiario } = require('./services/whatsapp/whatsappScheduler');
+const erpIntegrationService = require('./services/erpIntegrationService');
 const { mountRoutes } = require('./routes');
 
 // Inicializa cliente Gemini AI se configurado
@@ -56,7 +57,21 @@ app.use(correlationMiddleware);
 
 /* ── Headers de Segurança & CORS ─────────────────────────── */
 app.use(helmet({
-  contentSecurityPolicy: false,
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrcAttr: ["'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+      connectSrc: ["'self'", 'https://viacep.com.br', 'https://brasilapi.com.br', 'https://gateway.apibrasil.io'],
+      fontSrc: ["'self'", 'data:'],
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'self'"]
+    }
+  },
   crossOriginEmbedderPolicy: false,
   xFrameOptions: { action: 'sameorigin' },
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
@@ -250,10 +265,20 @@ serverInitializationPromise.then(() => initDB()).then(async () => {
     });
 
     if (process.env.DISABLE_INTEGRATIONS !== 'true') {
-      if (process.env.DISABLE_WHATSAPP !== 'true') {
+      if (process.env.DISABLE_WHATSAPP !== 'true' && process.env.WHATSAPP_GATEWAY_MODE !== 'api') {
         iniciarWhatsApp();
       }
       iniciarAgendadorRelatorioDiario();
+      if (process.env.ERP_OUTBOX_WORKER === 'true' && process.env.ERP_WEBHOOK_URL) {
+        const cfgErp = erpIntegrationService.resolverConfigErpDispatcher(null);
+        const dispatcherFn = erpIntegrationService.criarDespachanteHttpErp(cfgErp);
+        if (dispatcherFn) {
+          erpWorker = erpIntegrationService.iniciarWorkerOutboxErp({
+            intervalMs: Number(process.env.ERP_OUTBOX_INTERVAL_MS) || 60000,
+            processarFn: () => erpIntegrationService.processarFilaOutbox({ dispatcherFn })
+          });
+        }
+      }
     }
   }
 }).catch(err => {
@@ -262,10 +287,12 @@ serverInitializationPromise.then(() => initDB()).then(async () => {
 });
 
 /* ── Encerramento Gracioso ─────────────────────────────────── */
+let erpWorker = null;
 let shuttingDown = false;
 async function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
+  if (erpWorker) erpWorker.stop();
   pararAgendadorRelatorioDiario();
   await finalizarProcessosFilhos(signal);
   if (patioSupport) await patioSupport.close();

@@ -16,33 +16,9 @@ function viewContatosUnificados(abaAtiva) {
   const subAba = abaAtiva || (S.ui && S.ui.subAbaContatos) || 'clientes';
   if (S.ui) S.ui.subAbaContatos = subAba;
 
-  // Garante dados mockados para veículos pesados se vazios
-  if (!S.clientes || S.clientes.length === 0) {
-    S.clientes = [
-      { id: 'cli1', codigo: 'CLI-001', nome: 'Transportes Rodoviários Silva Ltda', fantasia: 'TransSilva Logística', doc: '12.345.678/0001-90', fone: '(11) 98888-7777', cidade: 'São Paulo', uf: 'SP', tags: ['Frota Scania', 'Bitrem Graneleiro', 'Linha Pesada'], contato: 'Sr. Marcos' },
-      { id: 'cli2', codigo: 'CLI-002', nome: 'Expresso Rodoviário Cordeiro S.A.', fantasia: 'Expresso Cordeiro', doc: '98.765.432/0001-10', fone: '(19) 99988-1122', cidade: 'Campinas', uf: 'SP', tags: ['Volvo FH 540', 'Câmara Frigorífica', 'Pesado'], contato: 'Dona Helena' },
-      { id: 'cli3', codigo: 'CLI-003', nome: 'Logística Brasul Frotas e Cargas', fantasia: 'Brasul Frotas', doc: '33.444.555/0001-22', fone: '(11) 97777-6655', cidade: 'Guarulhos', uf: 'SP', tags: ['Mercedes Actros', 'Baú Carga Geral'], contato: 'Dr. Paulo' }
-    ];
-  }
-
-  if (!S.fornecedores || S.fornecedores.length === 0) {
-    S.fornecedores = [
-      { id: 'for1', codigo: 'FOR-001', nome: 'Suspentech Indústria e Comércio de Autopeças', fantasia: 'Suspentech Suspensões', doc: '05.123.456/0001-88', fone: '(54) 3211-9000', cidade: 'Caxias do Sul', uf: 'RS', tags: ['Molas Parabólicas', 'Suspensão a Ar', 'Pinos Cementados'], contato: 'Depto Vendas' },
-      { id: 'for2', codigo: 'FOR-002', nome: 'Fras-le Componentes de Fricção e Freios S.A.', fantasia: 'Fras-le Freios', doc: '88.765.432/0001-99', fone: '(54) 3289-1000', cidade: 'Caxias do Sul', uf: 'RS', tags: ['Lonas Heavy Duty', 'Pastilhas Freio', 'Tambores'], contato: 'Comercial' },
-      { id: 'for3', codigo: 'FOR-003', nome: 'Cindumel Molas e Componentes Automotivos', fantasia: 'Cindumel Molas', doc: '61.222.333/0001-44', fone: '(11) 2468-1200', cidade: 'Guarulhos', uf: 'SP', tags: ['Lâminas Mestra', 'Grampos Aço 1045'], contato: 'Vendas SP' }
-    ];
-  }
-
-  if (!S.transportadores || S.transportadores.length === 0) {
-    S.transportadores = [
-      { id: 'tra1', codigo: 'TRA-001', nome: 'TransVale Cargas Pesadas & Pranchas Especiais', fantasia: 'TransVale Log', doc: '14.555.666/0001-77', fone: '(41) 98765-4321', cidade: 'Curitiba', uf: 'PR', tags: ['Prancha Rebaixada', 'Transporte Chassi', 'Socorro Pesado'], contato: 'Operações' },
-      { id: 'tra2', codigo: 'TRA-002', nome: 'RodoExpress Logística e Distribuição Rodoviária', fantasia: 'RodoExpress', doc: '22.333.444/0001-55', fone: '(11) 99123-4567', cidade: 'São Bernardo do Campo', uf: 'SP', tags: ['Truck 6x2', 'Entrega Expressa Peças'], contato: 'Expedição' }
-    ];
-  }
-
-  const clientes = S.clientes || [];
-  const fornecedores = S.fornecedores || [];
-  const transportadores = S.transportadores || [];
+  const clientes = Array.isArray(S.clientes) ? S.clientes : [];
+  const fornecedores = Array.isArray(S.fornecedores) ? S.fornecedores : [];
+  const transportadores = Array.isArray(S.transportadores) ? S.transportadores : [];
   const busca = ((S.ui && S.ui.buscaCad) || '').toLowerCase().trim();
 
   let listaAtual = [];

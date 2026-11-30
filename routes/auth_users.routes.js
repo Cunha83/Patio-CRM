@@ -1,67 +1,91 @@
+'use strict';
+
 const express = require('express');
 const router = express.Router();
-const crypto = require('crypto');
 const {
-  salvarEstado,
   identityRegistry,
   recordSecurityAudit
 } = require('../lib/serverContext');
-const { getDefaultState } = require('../lib/repository/stateRepository');
 const userRepository = require('../lib/auth/userRepository');
-const subscriptionService = require('../services/subscriptionService');
-const billingService = require('../services/billing/billingService');
-const saasTelemetry = require('../services/billing/saasTelemetryService');
-const { BILLING_CONFIG } = require('../services/billing/billingConfig');
-const tokenService = require('../lib/auth/tokenService');
+const sessionStore = require('../lib/auth/sessionStore');
+const { sanitizeObject } = require('../lib/security/logSanitizer');
+
+const PLATFORM_ONLY_ROLES = new Set(['platform_admin', 'platform_support']);
+
+function isAdminContext(ctx) {
+  if (!ctx) return false;
+  const perms = Array.isArray(ctx.permissions) ? ctx.permissions : [];
+  return ctx.role === 'admin' ||
+    ctx.role === 'tenant_admin' ||
+    ctx.role === 'platform_admin' ||
+    perms.includes('*') ||
+    perms.includes('admin:settings');
+}
+
+function isPlatformAdmin(ctx) {
+  if (!ctx) return false;
+  const perms = Array.isArray(ctx.permissions) ? ctx.permissions : [];
+  return ctx.role === 'platform_admin' || perms.includes('platform:manage');
+}
 
 router.get('/api/usuarios', async (req, res) => {
-  if (!req.securityContext || (req.securityContext.role !== 'admin' && !req.securityContext.permissions.includes('*') && !req.securityContext.permissions.includes('admin:settings'))) {
+  if (!isAdminContext(req.securityContext)) {
     return res.status(403).json({ success: false, error: 'Acesso negado: requer privilégios de Administrador.' });
   }
   try {
-    const usuarios = await userRepository.listUsers(req.securityContext.tenantId);
+    const scopeTenant = isPlatformAdmin(req.securityContext) ? null : req.securityContext.tenantId;
+    const usuarios = await userRepository.listUsers(scopeTenant);
     return res.json({ success: true, usuarios });
   } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
+    return res.status(500).json({ success: false, error: 'Erro ao listar usuários.' });
   }
 });
 
 router.post('/api/usuarios', async (req, res) => {
-  if (!req.securityContext || (req.securityContext.role !== 'admin' && !req.securityContext.permissions.includes('*') && !req.securityContext.permissions.includes('admin:settings'))) {
+  if (!isAdminContext(req.securityContext)) {
     return res.status(403).json({ success: false, error: 'Acesso negado: requer privilégios de Administrador.' });
   }
-  const { username, email, nome, role, senha, password, phone } = req.body || {};
+
+  const { username, email, nome, role, senha, password, phone, mustChangePassword } = req.body || {};
   const pass = senha || password;
   if (!username || !pass) {
     return res.status(400).json({ success: false, error: 'Usuário e senha são obrigatórios.' });
   }
+
   const cleanUser = String(username).trim().toLowerCase();
-  const cleanRole = role || 'vendedor';
+  const cleanRole = String(role || 'vendedor').trim();
+  const tenantId = req.securityContext.tenantId;
+
+  if (!userRepository.ROLE_PERMISSIONS[cleanRole]) {
+    return res.status(400).json({ success: false, error: 'Perfil de acesso inválido.' });
+  }
+  if (PLATFORM_ONLY_ROLES.has(cleanRole) && !isPlatformAdmin(req.securityContext)) {
+    return res.status(403).json({
+      success: false,
+      error: 'Acesso negado: apenas administradores da plataforma podem atribuir este perfil.'
+    });
+  }
+
   const isTest = process.env.NODE_ENV !== 'production';
-  const tenantId = req.securityContext.tenantId || 'automolas_fort';
+  const rolePermissions = userRepository.ROLE_PERMISSIONS[cleanRole];
 
   try {
     const novoUser = await userRepository.createUser({
       username: cleanUser,
-      email: email || (cleanUser.includes('@') ? cleanUser : `${cleanUser}@automolas.com.br`),
-      name: nome || cleanUser,
-      phone: phone || '',
+      email: email || cleanUser,
+      name: nome ? String(nome).trim() : cleanUser,
+      phone: phone ? String(phone).trim() : '',
       password: pass,
       role: cleanRole,
       tenantId,
+      mustChangePassword: Boolean(mustChangePassword),
       allowWeakInTest: isTest,
       memberships: [
-        { tenantId, role: cleanRole, permissions: tokenService.BASE_ROLES[cleanRole]?.permissions || ['os:read'] }
+        { tenantId, role: cleanRole, permissions: rolePermissions }
       ]
     });
 
-    identityRegistry.registerUser({
-      username: cleanUser,
-      password: pass,
-      passwordHash: novoUser.password_hash,
-      salt: novoUser.password_salt,
-      memberships: novoUser.memberships
-    });
+    await identityRegistry.syncUser(cleanUser);
 
     await recordSecurityAudit({
       tenantId,
@@ -69,7 +93,7 @@ router.post('/api/usuarios', async (req, res) => {
       action: 'USER_CREATED',
       entity: 'user',
       entityId: novoUser.id,
-      details: { username: cleanUser, role: cleanRole }
+      details: { username: cleanUser, role: cleanRole, mustChangePassword: Boolean(mustChangePassword) }
     });
 
     return res.status(201).json({ success: true, user: novoUser });
@@ -79,34 +103,58 @@ router.post('/api/usuarios', async (req, res) => {
 });
 
 router.put('/api/usuarios/:id', async (req, res) => {
-  if (!req.securityContext || (req.securityContext.role !== 'admin' && !req.securityContext.permissions.includes('*') && !req.securityContext.permissions.includes('admin:settings'))) {
+  const ctx = req.securityContext;
+  if (!isAdminContext(ctx)) {
     return res.status(403).json({ success: false, error: 'Acesso negado: requer privilégios de Administrador.' });
   }
+
   const { id } = req.params;
-  const { nome, role, status, phone, senha, password } = req.body || {};
+  const { nome, role, status, phone, senha, password, mustChangePassword, unlock } = req.body || {};
   const pass = senha || password;
 
   try {
+    if (!isPlatformAdmin(ctx)) {
+      const sameTenant = await userRepository.userBelongsToTenant(id, ctx.tenantId);
+      if (!sameTenant) {
+        return res.status(403).json({ success: false, error: 'Acesso negado: usuário não pertence à sua oficina.' });
+      }
+      if (role && PLATFORM_ONLY_ROLES.has(String(role).trim())) {
+        return res.status(403).json({ success: false, error: 'Acesso negado: perfil restrito à plataforma.' });
+      }
+    }
+
+    if (id === ctx.userId && status && status !== 'active') {
+      return res.status(400).json({ success: false, error: 'Você não pode desativar sua própria conta.' });
+    }
+
+    const isTest = process.env.NODE_ENV !== 'production';
     const userAtualizado = await userRepository.updateUser(id, {
       name: nome,
       role,
       status,
       phone,
       password: pass,
-      tenantId: req.securityContext.tenantId
+      mustChangePassword,
+      unlock: Boolean(unlock),
+      tenantId: ctx.tenantId,
+      allowWeakInTest: isTest
     });
+
+    if (pass || role || (status && status !== 'active')) {
+      await sessionStore.revokeAllUserSessions(id);
+    }
 
     if (userAtualizado) {
       await identityRegistry.syncUser(userAtualizado.username);
     }
 
     await recordSecurityAudit({
-      tenantId: req.securityContext.tenantId,
-      actorId: req.securityContext.actorId,
+      tenantId: ctx.tenantId,
+      actorId: ctx.actorId,
       action: 'USER_UPDATED',
       entity: 'user',
       entityId: id,
-      details: { role, status }
+      details: { role, status, unlock: Boolean(unlock), passwordChanged: Boolean(pass) }
     });
 
     return res.json({ success: true, user: userAtualizado });
@@ -116,15 +164,34 @@ router.put('/api/usuarios/:id', async (req, res) => {
 });
 
 router.delete('/api/usuarios/:id', async (req, res) => {
-  if (!req.securityContext || (req.securityContext.role !== 'admin' && !req.securityContext.permissions.includes('*') && !req.securityContext.permissions.includes('admin:settings'))) {
+  const ctx = req.securityContext;
+  if (!isAdminContext(ctx)) {
     return res.status(403).json({ success: false, error: 'Acesso negado: requer privilégios de Administrador.' });
   }
+
   const { id } = req.params;
+  if (id === ctx.userId) {
+    return res.status(400).json({ success: false, error: 'Você não pode excluir ou desativar sua própria conta.' });
+  }
+
   try {
+    if (!isPlatformAdmin(ctx)) {
+      const sameTenant = await userRepository.userBelongsToTenant(id, ctx.tenantId);
+      if (!sameTenant) {
+        return res.status(403).json({ success: false, error: 'Acesso negado: usuário não pertence à sua oficina.' });
+      }
+    }
+
+    const target = await userRepository.getUserById(id);
     await userRepository.deleteUser(id);
+    await sessionStore.revokeAllUserSessions(id);
+    if (target) {
+      await identityRegistry.syncUser(target.username);
+    }
+
     await recordSecurityAudit({
-      tenantId: req.securityContext.tenantId,
-      actorId: req.securityContext.actorId,
+      tenantId: ctx.tenantId,
+      actorId: ctx.actorId,
       action: 'USER_DELETED',
       entity: 'user',
       entityId: id
@@ -135,18 +202,26 @@ router.delete('/api/usuarios/:id', async (req, res) => {
   }
 });
 
-// ── Trilha de Auditoria (Admin) ──────────────────────────────
+// ── Trilha de Auditoria (Admin isolado por Tenant) ───────────
 router.get('/api/auditoria', async (req, res) => {
-  if (!req.securityContext || (req.securityContext.role !== 'admin' && !req.securityContext.permissions.includes('*') && !req.securityContext.permissions.includes('admin:settings'))) {
+  const ctx = req.securityContext;
+  if (!isAdminContext(ctx)) {
     return res.status(403).json({ success: false, error: 'Acesso negado: requer privilégios de Administrador.' });
   }
   try {
     const { all } = require('../db');
-    const rows = await all('SELECT * FROM security_audit_log ORDER BY created_at DESC LIMIT 100');
+    const platform = isPlatformAdmin(ctx);
+    const rows = platform
+      ? await all('SELECT * FROM security_audit_log ORDER BY created_at DESC LIMIT 100')
+      : await all(
+        'SELECT * FROM security_audit_log WHERE tenant_id = ? ORDER BY created_at DESC LIMIT 100',
+        [ctx.tenantId]
+      );
+
     const logs = (rows || []).map(r => {
       let detalhes = {};
       try {
-        detalhes = r.details_json ? JSON.parse(r.details_json) : {};
+        detalhes = r.details_json ? sanitizeObject(JSON.parse(r.details_json)) : {};
       } catch (_) {}
       return {
         id: r.id,
@@ -161,9 +236,8 @@ router.get('/api/auditoria', async (req, res) => {
     });
     return res.json({ success: true, total: logs.length, auditoria: logs });
   } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
+    return res.status(500).json({ success: false, error: 'Erro ao consultar auditoria.' });
   }
 });
-
 
 module.exports = router;

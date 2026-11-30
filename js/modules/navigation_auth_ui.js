@@ -96,85 +96,59 @@ if (typeof document !== 'undefined') {
   });
 }
 
+function _sanitizarLogoUrlLogin(url) {
+  const raw = String(url || '').trim();
+  if (!raw) return '';
+  if (/^(https:\/\/|\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(raw)) {
+    return raw;
+  }
+  return '';
+}
+
 function abrirModalLogin() {
   const empresa = (S && S.cfg && S.cfg.empresa) || 'PÁTIO CRM';
-  const logoSrc = (S && S.cfg && S.cfg.identidadeVisual && (S.cfg.identidadeVisual.logoUrl || S.cfg.identidadeVisual.logo)) || '';
+  const rawLogo = (S && S.cfg && S.cfg.identidadeVisual && (S.cfg.identidadeVisual.logoUrl || S.cfg.identidadeVisual.logo)) || '';
+  const logoSrc = _sanitizarLogoUrlLogin(rawLogo);
 
   const html = `
-  <div class="login-modal-overlay" id="patio-login-overlay" style="position:fixed;inset:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:999999;padding:16px">
-    <div class="login-modal-card" style="background:#ffffff;border-radius:14px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);width:100%;max-width:460px;overflow:hidden;border:1px solid #e2e8f0">
-      
+  <div class="login-modal-overlay" id="patio-login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-modal-titulo" style="position:fixed;inset:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:999999;padding:16px">
+    <div class="login-modal-card" style="background:#ffffff;border-radius:14px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);width:100%;max-width:440px;overflow:hidden;border:1px solid #e2e8f0">
+
       <!-- Topo com Identidade White-Label -->
       <div style="background:linear-gradient(135deg, var(--brand-primary, #0f766e), #042f2e);padding:24px;text-align:center;color:#ffffff">
         <div style="width:56px;height:56px;border-radius:12px;background:#ffffff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,0.15);overflow:hidden">
-          ${logoSrc ? `<img src="${logoSrc}" style="max-width:85%;max-height:85%;object-fit:contain">` : '<span style="font-size:28px">🚛</span>'}
+          ${logoSrc ? `<img src="${esc(logoSrc)}" alt="${esc(empresa)}" style="max-width:85%;max-height:85%;object-fit:contain">` : '<span style="font-size:28px" aria-hidden="true">🚛</span>'}
         </div>
-        <h2 style="margin:0 0 4px 0;font-size:19px;font-weight:800;letter-spacing:-0.02em">${esc(empresa)}</h2>
-        <div style="font-size:12px;color:rgba(255,255,255,0.8);font-weight:500">Gestão de Oficina Pesada · Autenticação Segura</div>
+        <h2 id="login-modal-titulo" style="margin:0 0 4px 0;font-size:19px;font-weight:800;letter-spacing:-0.02em">${esc(empresa)}</h2>
+        <div style="font-size:12px;color:rgba(255,255,255,0.85);font-weight:500">Gestão de Oficina Pesada · Acesso Protegido</div>
       </div>
 
       <div style="padding:22px 24px">
-        <!-- Formulário de Login -->
-        <form id="form-login-patio" onsubmit="event.preventDefault();submeterFormLogin()" style="display:flex;flex-direction:column;gap:12px">
-          <div id="login-alerta-erro" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 12px;border-radius:6px;font-size:12.5px;font-weight:600"></div>
+        <form id="form-login-patio" method="post" onsubmit="event.preventDefault();submeterFormLogin()" style="display:flex;flex-direction:column;gap:12px">
+          <div id="login-alerta-erro" role="alert" aria-live="assertive" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 12px;border-radius:6px;font-size:12.5px;font-weight:600"></div>
 
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px">Usuário ou E-mail:</label>
-            <input type="text" id="login-campo-user" class="campo-texto" placeholder="admin, vendedor, caixa, mecanico" style="width:100%;height:38px;font-size:13.5px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px" required autofocus>
+            <label for="login-campo-user" style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px">Usuário ou E-mail</label>
+            <input type="text" id="login-campo-user" name="username" autocomplete="username" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="next" class="campo-texto" placeholder="seu.email@oficina.com.br" style="width:100%;height:40px;font-size:13.5px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px" required autofocus>
           </div>
 
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px">Senha de Acesso:</label>
-            <input type="password" id="login-campo-pass" class="campo-texto" placeholder="••••••••" style="width:100%;height:38px;font-size:13.5px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px" required>
+            <label for="login-campo-pass" style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px">Senha de Acesso</label>
+            <div style="display:flex;gap:6px">
+              <input type="password" id="login-campo-pass" name="password" autocomplete="current-password" enterkeyhint="done" maxlength="128" class="campo-texto" placeholder="••••••••••••" style="flex:1;height:40px;font-size:13.5px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px" required>
+              <button type="button" class="btn btn-neutro btn-pequeno" onclick="toggleVisibilidadeSenha('login-campo-pass', this)" aria-label="Mostrar senha" aria-pressed="false" style="padding:0 12px">Mostrar</button>
+            </div>
           </div>
 
-          <button type="submit" id="btn-login-entrar" class="btn btn-primario" style="height:40px;font-size:14px;font-weight:700;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px">
-            <span>Entrar no Sistema</span> <span>➔</span>
+          <button type="submit" id="btn-login-entrar" class="btn btn-primario" style="height:42px;font-size:14px;font-weight:700;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px">
+            <span>Entrar no Sistema</span> <span aria-hidden="true">➔</span>
           </button>
         </form>
 
-        <!-- Divisor 1-Click Teste -->
-        <div style="display:flex;align-items:center;margin:18px 0 14px 0">
-          <div style="flex:1;height:1px;background:#e2e8f0"></div>
-          <span style="padding:0 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;font-weight:700">Acesso Rápido de Teste (1-Click)</span>
-          <div style="flex:1;height:1px;background:#e2e8f0"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:12.5px">
+          <button type="button" onclick="abrirModalRecuperarSenha()" style="background:none;border:none;color:#2563eb;font-weight:600;cursor:pointer;padding:0;text-decoration:underline">Esqueci minha senha</button>
+          <a href="/cadastro" style="color:#0f766e;font-weight:600;text-decoration:underline">Criar conta da oficina</a>
         </div>
-
-        <!-- 4 Botões de Teste Rápido -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <button type="button" onclick="loginRapido('admin', 'admin123')" class="btn-login-rapido" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px">
-            <span style="font-size:18px">👑</span>
-            <div>
-              <div style="font-size:12px;font-weight:700;color:#0f172a">Gerente Geral</div>
-              <div style="font-size:10px;color:#64748b">admin (tudo liberado)</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="loginRapido('vendedor', 'vendedor123')" class="btn-login-rapido" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px">
-            <span style="font-size:18px">💼</span>
-            <div>
-              <div style="font-size:12px;font-weight:700;color:#0f172a">Consultor Vendas</div>
-              <div style="font-size:10px;color:#64748b">vendedor (comercial)</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="loginRapido('caixa', 'caixa123')" class="btn-login-rapido" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px">
-            <span style="font-size:18px">💳</span>
-            <div>
-              <div style="font-size:12px;font-weight:700;color:#0f172a">Caixa / Fin.</div>
-              <div style="font-size:10px;color:#64748b">caixa (pagar/receber)</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="loginRapido('mecanico', 'mecanico123')" class="btn-login-rapido" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px">
-            <span style="font-size:18px">🔧</span>
-            <div>
-              <div style="font-size:12px;font-weight:700;color:#0f172a">Mecânico Box</div>
-              <div style="font-size:10px;color:#64748b">mecanico (pátio/peças)</div>
-            </div>
-          </button>
-        </div>
-
       </div>
     </div>
   </div>
@@ -200,14 +174,6 @@ async function submeterFormLogin() {
   await fazerLogin(u, p);
 }
 
-function loginRapido(user, pass) {
-  const userInput = document.getElementById('login-campo-user');
-  const passInput = document.getElementById('login-campo-pass');
-  if (userInput) userInput.value = user;
-  if (passInput) passInput.value = pass;
-  fazerLogin(user, pass);
-}
-
 async function fazerLogin(username, password) {
   const alerta = document.getElementById('login-alerta-erro');
   const btn = document.getElementById('btn-login-entrar');
@@ -218,17 +184,19 @@ async function fazerLogin(username, password) {
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password })
+      credentials: 'same-origin',
+      body: JSON.stringify({ username: String(username || '').trim(), password })
     });
     const data = await res.json();
     if (!res.ok || !data.success) {
-      throw new Error(data.error || data.message || 'Credenciais inválidas.');
+      throw new Error(data.message || data.error || 'Credenciais inválidas.');
     }
 
-    if (typeof localStorage !== 'undefined') localStorage.setItem('patio_auth_token', data.token);
+    if (typeof localStorage !== 'undefined') localStorage.removeItem('patio_auth_token');
     if (typeof sessionStorage !== 'undefined') {
       sessionStorage.setItem('patio_auth_token', data.token);
       if (data.user?.tenantId) sessionStorage.setItem('patio_tenant', data.user.tenantId);
+      if (data.user?.username) sessionStorage.setItem('patio_user', data.user.username);
     }
 
     S.user = data.user;
@@ -242,7 +210,11 @@ async function fazerLogin(username, password) {
       torrar(`Conectado como ${data.user.nome} (${data.user.cargo || data.user.role})`, 'sucesso');
     }
 
-    // Recarrega estado sincronizado
+    if (data.user?.mustChangePassword && typeof abrirModalAlterarSenha === 'function') {
+      abrirModalAlterarSenha({ obrigatoria: true });
+      return;
+    }
+
     if (typeof armazem !== 'undefined' && armazem.ler) {
       const fresh = await armazem.ler();
       if (fresh) {
@@ -253,7 +225,7 @@ async function fazerLogin(username, password) {
         S.perfil = data.user.role;
       }
     }
-    render();
+    if (typeof render === 'function') render();
   } catch (err) {
     if (alerta) {
       alerta.textContent = err.message;
@@ -266,31 +238,41 @@ async function fazerLogin(username, password) {
   }
 }
 
-function fazerLogout() {
+async function fazerLogout() {
+  const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao() : {};
+  try {
+    await fetch('/api/auth/logout', {
+      method: 'POST',
+      headers,
+      credentials: 'same-origin'
+    });
+  } catch (_) {}
+
   if (typeof localStorage !== 'undefined') localStorage.removeItem('patio_auth_token');
-  if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem('patio_auth_token');
-  fetch('/api/auth/logout', { method: 'POST', headers: typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao() : {} }).catch(() => {});
+  if (typeof sessionStorage !== 'undefined') {
+    sessionStorage.removeItem('patio_auth_token');
+    sessionStorage.removeItem('patio_tenant');
+    sessionStorage.removeItem('patio_user');
+  }
+  if (typeof S !== 'undefined' && S) {
+    S.user = null;
+  }
+  if (typeof window !== 'undefined') {
+    window.__PATIO_USUARIOS_CACHE__ = null;
+    window.__PATIO_AUDITORIA_CACHE__ = null;
+  }
   if (typeof torrar === 'function') torrar('Sessão encerrada com sucesso.', 'neutro');
   abrirModalLogin();
 }
 
-if (typeof window !== 'undefined') {
-  window.renderOnboardingBanner = renderOnboardingBanner;
-  window.toggleDropdownUsuario = toggleDropdownUsuario;
-  window.abrirModalLogin = abrirModalLogin;
-  window.fecharModalLogin = fecharModalLogin;
-  window.submeterFormLogin = typeof submeterFormLogin === 'function' ? submeterFormLogin : undefined;
-  window.loginRapido = loginRapido;
-  window.fazerLogin = typeof fazerLogin === 'function' ? fazerLogin : undefined;
-  window.fazerLogout = fazerLogout;
-}
-if (typeof globalThis !== 'undefined') {
-  globalThis.renderOnboardingBanner = renderOnboardingBanner;
-  globalThis.toggleDropdownUsuario = toggleDropdownUsuario;
-  globalThis.abrirModalLogin = abrirModalLogin;
-  globalThis.fecharModalLogin = fecharModalLogin;
-  globalThis.submeterFormLogin = typeof submeterFormLogin === 'function' ? submeterFormLogin : undefined;
-  globalThis.loginRapido = loginRapido;
-  globalThis.fazerLogin = typeof fazerLogin === 'function' ? fazerLogin : undefined;
-  globalThis.fazerLogout = fazerLogout;
-}
+const exportsAuthUi = {
+  renderOnboardingBanner,
+  toggleDropdownUsuario,
+  abrirModalLogin,
+  fecharModalLogin,
+  submeterFormLogin,
+  fazerLogin,
+  fazerLogout
+};
+if (typeof window !== 'undefined') Object.assign(window, exportsAuthUi);
+if (typeof globalThis !== 'undefined') Object.assign(globalThis, exportsAuthUi);

@@ -267,7 +267,8 @@ function salvarNovaContaCaixa() {
     saldo
   });
 
-  if (typeof salvarLocal === 'function') salvarLocal();
+  if (typeof salvar === 'function') salvar();
+  else if (typeof salvarLocal === 'function') salvarLocal();
   if (typeof fecharFolha === 'function') fecharFolha();
   if (typeof render === 'function') render();
   if (typeof torrar === 'function') torrar(`Conta "${nome}" cadastrada com sucesso!`, 'sucesso');

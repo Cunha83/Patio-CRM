@@ -44,7 +44,9 @@ async function sincronizarGruposAutomaticamente(wppClient) {
             }
           });
         }
-      } catch (_) {}
+      } catch (errParse) {
+        console.warn('[WhatsApp] Registro de estado ignorado ao sincronizar grupos:', errParse.message);
+      }
     }
   } catch (err) {
     console.warn('[WhatsApp] Erro na auto-sincronização de grupos:', err.message);
@@ -81,7 +83,8 @@ function iniciarWhatsApp() {
     wppStatus.qr = qr;
     try {
       wppStatus.qrImage = await QRCode.toDataURL(qr, { width: 340, margin: 2 });
-    } catch (e) {
+    } catch (qrErr) {
+      console.warn('[WhatsApp] Aviso ao gerar QR Code:', qrErr.message);
       wppStatus.qrImage = null;
     }
     wppStatus.ultimoUpdate = new Date().toISOString();
@@ -116,7 +119,9 @@ function iniciarWhatsApp() {
           clearInterval(monitorPronto);
           await sincronizarGruposAutomaticamente(wppClient);
         }
-      } catch (e) {}
+      } catch (pollErr) {
+        console.debug('[WhatsApp] Aguardando sessão ficar pronta:', pollErr.message);
+      }
       if (tentativasReady > 30) clearInterval(monitorPronto);
     }, 2000);
   });
@@ -170,7 +175,9 @@ async function finalizarProcessosFilhos(sinal) {
   console.log(`\n[Servidor] Recebido sinal ${sinal}. Limpando recursos e processos em segundo plano...`);
   try {
     await closeRenderBrowser();
-  } catch (_) {}
+  } catch (errBrowser) {
+    console.warn('[Servidor] Aviso ao fechar browser de relatório:', errBrowser.message);
+  }
   try {
     if (activeClient) {
       console.log('[WhatsApp] Desconectando sessão com segurança...');
@@ -178,7 +185,9 @@ async function finalizarProcessosFilhos(sinal) {
       activeClient = null;
       setWppClient(null);
     }
-  } catch (_) {}
+  } catch (errWpp) {
+    console.warn('[Servidor] Aviso ao desconectar WhatsApp:', errWpp.message);
+  }
 }
 
 module.exports = {

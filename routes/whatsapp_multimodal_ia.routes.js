@@ -17,7 +17,8 @@ const router = express.Router();
 const {
   getOrLoadState,
   mutateTenantState,
-  requirePermission
+  requirePermission,
+  getAiClient
 } = require('../lib/serverContext');
 
 const {
@@ -26,6 +27,12 @@ const {
   processarImagemOcrWhatsApp,
   obterTelemetriaMultimodalWhatsApp
 } = require('../services/whatsapp/whatsappMultimodalAudioVisionService');
+
+const {
+  transcreverAudioRealHttp,
+  extrairTextoImagemRealHttp,
+  verificarSaudeProvedoresMultimodais
+} = require('../services/whatsapp/whatsappMultimodalRealClient');
 
 // 1. Configurar provedores multimodais (Whisper ASR e Visão OCR)
 router.post('/api/whatsapp/multimodal/configurar', requirePermission('whatsapp:admin'), async (req, res) => {
@@ -40,15 +47,24 @@ router.post('/api/whatsapp/multimodal/configurar', requirePermission('whatsapp:a
   }
 });
 
-// 2. Processar Áudio/Voz: transcrição ASR e disparo do Motor NLU
+// 2. Processar Áudio/Voz: transcrição ASR real e disparo do Motor NLU
 router.post('/api/whatsapp/multimodal/processar-audio', async (req, res) => {
   try {
+    const body = req.body || {};
+    let textoTranscrito = body.textoTranscrito;
+    if (!textoTranscrito && !body.transcricaoMock && !body.mensagem && body.audioBase64) {
+      const snap = await getOrLoadState(req);
+      const trans = await transcreverAudioRealHttp(snap?.whatsappMultimodalConfig || {}, body, { aiClient: getAiClient() });
+      textoTranscrito = trans.textoTranscrito;
+    }
+
     let result = null;
     await mutateTenantState(req, draft => {
       const payload = {
-        ...req.body,
-        perfilRemetente: req.user?.role || req.body.perfilRemetente || 'cliente',
-        telefoneRemetente: req.body.telefoneRemetente || req.body.remetente || '5585999990000'
+        ...body,
+        ...(textoTranscrito ? { textoTranscrito } : {}),
+        perfilRemetente: req.user?.role || body.perfilRemetente || 'cliente',
+        telefoneRemetente: body.telefoneRemetente || body.remetente || '5585999990000'
       };
       result = transcreverAudioEExecutarSkillWhatsApp(draft, payload);
     });
@@ -61,12 +77,21 @@ router.post('/api/whatsapp/multimodal/processar-audio', async (req, res) => {
 // 3. Processar Imagem/Foto OCR: PIX, DANFE, Portaria e Peça Condenada
 router.post('/api/whatsapp/multimodal/processar-imagem-ocr', async (req, res) => {
   try {
+    const body = req.body || {};
+    let textoBrutoOcr = body.textoBrutoOcr;
+    if (!textoBrutoOcr && !body.dadosExtraidosOcr && !body.mensagem && body.imagemBase64) {
+      const snap = await getOrLoadState(req);
+      const ext = await extrairTextoImagemRealHttp(snap?.whatsappMultimodalConfig || {}, body, { aiClient: getAiClient() });
+      textoBrutoOcr = ext.textoBrutoOcr;
+    }
+
     let result = null;
     await mutateTenantState(req, draft => {
       const payload = {
-        ...req.body,
-        perfilRemetente: req.user?.role || req.body.perfilRemetente || 'cliente',
-        telefoneRemetente: req.body.telefoneRemetente || req.body.remetente || '5585999990000'
+        ...body,
+        ...(textoBrutoOcr ? { textoBrutoOcr } : {}),
+        perfilRemetente: req.user?.role || body.perfilRemetente || 'cliente',
+        telefoneRemetente: body.telefoneRemetente || body.remetente || '5585999990000'
       };
       result = processarImagemOcrWhatsApp(draft, payload);
     });
@@ -81,6 +106,10 @@ router.get('/api/whatsapp/multimodal/telemetria', async (req, res) => {
   try {
     const state = await getOrLoadState(req);
     const telemetria = obterTelemetriaMultimodalWhatsApp(state);
+    if (req.query.live === 'true') {
+      const live = await verificarSaudeProvedoresMultimodais(state?.whatsappMultimodalConfig || {}, { aiClient: getAiClient() });
+      Object.assign(telemetria, live);
+    }
     res.json({ success: true, telemetria });
   } catch (err) {
     res.status(err.status || 500).json({ success: false, code: 'TELEMETRIA_MULTIMODAL_ERROR', error: err.message });

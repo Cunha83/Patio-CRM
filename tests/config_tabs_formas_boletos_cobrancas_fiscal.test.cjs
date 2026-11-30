@@ -12,6 +12,7 @@ const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 function criarSandboxConfig(cfgInicial = {}) {
   const salvos = [];
   const retornos = [];
+  const chamadasFetch = [];
   const elements = {};
   const ctx = vm.createContext({
     S: { ui: {}, cfg: cfgInicial },
@@ -28,9 +29,9 @@ function criarSandboxConfig(cfgInicial = {}) {
     abrirTelaRetornoOperacao: opts => retornos.push(opts),
     obterDiagnosticoIntegracoes: () => ({
       cnpjValido: true, cnpj: '12345678000190',
-      certificadoA1: Boolean(ctx.S.cfg.certificadoA1Nome),
+      certificadoA1: Boolean((ctx.S.cfg.fiscalCofre && ctx.S.cfg.fiscalCofre.hasCertA1) || ctx.S.cfg.certificadoA1Nome),
       certificadoNome: ctx.S.cfg.certificadoA1Nome || '',
-      provedorFiscal: Boolean(ctx.S.cfg.provedorFiscalToken),
+      provedorFiscal: Boolean(ctx.S.cfg.fiscalCofre && ctx.S.cfg.fiscalCofre.hasProviderToken),
       whatsappApi: Boolean(ctx.S.cfg.integracoes && ctx.S.cfg.integracoes.whatsapp && ctx.S.cfg.integracoes.whatsapp.deviceToken),
       bancoPix: Boolean(ctx.S.cfg.chavePix),
       apiPlacas: false,
@@ -48,7 +49,15 @@ function criarSandboxConfig(cfgInicial = {}) {
     salvarConfigAssistenteModal: () => {},
     gerarEVisualizarBriefing: () => {},
     getComputedStyle: () => ({ getPropertyValue: () => '#0f766e' }),
-    fetch: async () => ({ ok: true, json: async () => ({}) }),
+    fetch: async (url, init = {}) => {
+      chamadasFetch.push({ url, init });
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ hasProviderToken: true, hasCertPassword: true, hasCertA1: false })
+      };
+    },
+    chamadasFetch,
     document: {
       documentElement: {},
       getElementById: id => elements[id] || null
@@ -140,7 +149,7 @@ test('Boletos & Cobranças — Parametrização bancária e régua funcionam com
   assert.match(ctx.retornos[ctx.retornos.length - 1].titulo, /Régua de Cobrança Salva/);
 });
 
-test('Fiscal, Contábil e APIs — Persistência completa sem crash com estado mínimo e zero chave falsa', () => {
+test('Fiscal, Contábil e APIs — Persistência completa sem crash com estado mínimo e zero chave falsa', async () => {
   const ctx = criarSandboxConfig({});
   assert.match(ctx.renderAbaFiscalConfig(), /Senha do Certificado A1/);
   ctx.setElements({
@@ -151,12 +160,15 @@ test('Fiscal, Contábil e APIs — Persistência completa sem crash com estado m
     cfg_fisc_cfop: { value: '5405' },
     cfg_fisc_token: { value: 'focus_tok_real' }
   });
-  ctx.salvarConfigFiscalForm();
+  await ctx.salvarConfigFiscalForm();
   assert.equal(ctx.S.cfg.ambienteNfe, 'Produção');
   assert.equal(ctx.S.cfg.numeroNfe, 450);
-  assert.equal(ctx.S.cfg.senhaCertificado, 'segredo-a1');
+  assert.equal(ctx.S.cfg.senhaCertificado, undefined);
   assert.equal(ctx.S.cfg.cfopPadrao, '5405');
-  assert.equal(ctx.S.cfg.provedorFiscalToken, 'focus_tok_real');
+  assert.equal(ctx.S.cfg.provedorFiscalToken, undefined);
+  assert.equal(ctx.S.cfg.fiscalCofre.hasProviderToken, true);
+  assert.equal(ctx.S.cfg.fiscalCofre.hasCertPassword, true);
+  assert.ok(ctx.chamadasFetch.some(c => c.url === '/api/fiscal/credenciais' && JSON.parse(c.init.body).providerToken === 'focus_tok_real'));
 
   assert.match(ctx.viewContabil(), /Escritório de Contabilidade/);
   ctx.setElements({

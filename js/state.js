@@ -230,6 +230,27 @@ function normalizarPlanoDeContas(lista) {
   });
 }
 
+function estadoVazioInicial() {
+  return {
+    os: [],
+    vendas: [],
+    devolucoes: [],
+    compras: [],
+    boxes: [],
+    veiculos: [],
+    clientes: [],
+    fornecedores: [],
+    transportadores: [],
+    pecas: [],
+    servicos: [],
+    contas: [],
+    movimentos: [],
+    extrato: [],
+    ui: { filtro: 'todos', buscaPlaca: '' },
+    cfg: { empresa: 'Oficina Pátio' }
+  };
+}
+
 function sementes() {
   return {
     os: [
@@ -246,6 +267,7 @@ function sementes() {
 }
 
 if (typeof window !== 'undefined') {
+  window.estadoVazioInicial = estadoVazioInicial;
   window.sementes = sementes;
   window.obterContasUnificadas = obterContasUnificadas;
   window.obterMovimentosUnificados = obterMovimentosUnificados;

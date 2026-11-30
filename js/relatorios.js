@@ -57,7 +57,7 @@ function toggleFavoritoRelatorio(id, ev) {
     S.relatoriosFavoritos.push(id);
     torrar('Relatório adicionado aos favoritos ★', 'sucesso');
   }
-  salvarLocal();
+  if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
   render();
 }
 

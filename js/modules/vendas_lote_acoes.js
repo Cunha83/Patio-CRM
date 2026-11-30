@@ -153,7 +153,7 @@
     if (acao === 'excluir') {
       if (confirm(`Deseja realmente excluir as ${selecionados.length} vendas selecionadas?`)) {
         S.vendas = (S.vendas || []).filter(v => !selecionados.includes(v.id));
-        salvarLocal();
+        if (typeof salvar === 'function') salvar();
         render();
         torrar(`${selecionados.length} vendas excluídas com sucesso.`, 'sucesso');
       }
@@ -168,7 +168,7 @@
         copia.situacao = 'Pendente';
         copia.temFinanceiroPendente = true;
         S.vendas.unshift(copia);
-        salvarLocal();
+        if (typeof salvar === 'function') salvar();
         render();
         torrar(`Venda #${original.codigo || original.id} duplicada com sucesso!`, 'sucesso');
       }
@@ -181,7 +181,7 @@
       const venda = (S.vendas || []).find(v => v.id === selecionados[0]);
       if (venda) {
         venda.temAnexoNfe = true;
-        salvarLocal();
+        if (typeof salvar === 'function') salvar();
         render();
         torrar(`NF-e gerada para a venda #${venda.codigo || venda.id}!`, 'sucesso');
       }

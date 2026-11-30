@@ -25,31 +25,8 @@
   }
 
   function viewEstoque() {
-    // Garante dados mockados realistas para o setor pesado se vazio
-    if (!S.pecas || S.pecas.length === 0) {
-      S.pecas = [
-        { id: 'p1', cod: 'MOL-SC-01', nome: 'Feixe de Molas Scania R440 Traseiro Reforçado', cat: 'Molas', custo: 1350.00, venda: 2100.00, qtd: 8, min: 2, un: 'feixe', loc: 'Rua A-01' },
-        { id: 'p2', cod: 'FRE-VO-02', nome: 'Jogo de Lonas de Freio Master Volvo FH Heavy Duty', cat: 'Freio', custo: 260.00, venda: 450.00, qtd: 24, min: 6, un: 'jogo', loc: 'Prat. B-03' },
-        { id: 'p3', cod: 'TAM-VO-01', nome: 'Tambor de Freio Dianteiro Volvo FH/FM 10 Furos', cat: 'Freio', custo: 420.00, venda: 700.00, qtd: 0, min: 2, un: 'peça', loc: 'Rua C-02' },
-        { id: 'p4', cod: 'EMB-MB-01', nome: 'Kit Embreagem Sachs 430mm Mercedes Actros / Axor', cat: 'Embreagem', custo: 2800.00, venda: 4200.00, qtd: 3, min: 1, un: 'kit', loc: 'Box Central' },
-        { id: 'p5', cod: 'BUC-SC-04', nome: 'Bucha de Bronze do Eixo Tensor Scania 30mm', cat: 'Componentes Embuchamento de Eixo', custo: 85.00, venda: 162.50, qtd: 16, min: 4, un: 'un', loc: 'Gaveta D-12' },
-        { id: 'p6', cod: 'SUS-MB-09', nome: 'Amortecedor Dianteiro Pesado Monroe Mercedes Axor', cat: 'Suspensão', custo: 320.00, venda: 580.00, qtd: 6, min: 2, un: 'par', loc: 'Rua A-04' },
-        { id: 'p7', cod: 'CAR-SP-03', nome: 'Cruzeta do Cardan Spicer Heavy Duty Série 1810', cat: 'Cardan', custo: 180.00, venda: 340.00, qtd: 12, min: 3, un: 'un', loc: 'Prat. E-01' }
-      ];
-    }
-
-    if (!S.servicos || S.servicos.length === 0) {
-      S.servicos = [
-        { id: 'srv1', cod: 'SRV-01', nome: 'Alinhamento e Geometria a Laser Eixo Dianteiro e Tração', cat: 'Suspensão', preco: 450.00, tempo: '2h' },
-        { id: 'srv2', cod: 'SRV-02', nome: 'Substituição de Kit de Embreagem Pesada e Rolamento', cat: 'Embreagem', preco: 1200.00, tempo: '5h' },
-        { id: 'srv3', cod: 'SRV-03', nome: 'Arqueamento e Troca de Lâminas de Feixe de Molas', cat: 'Molas', preco: 680.00, tempo: '3h30' },
-        { id: 'srv4', cod: 'SRV-04', nome: 'Rebitagem de Lonas e Retífica de Tambores de Freio', cat: 'Freio', preco: 380.00, tempo: '2h' },
-        { id: 'srv5', cod: 'SRV-05', nome: 'Embuchamento Completo de Eixo Dianteiro Manga de Eixo', cat: 'Componentes Embuchamento de Eixo', preco: 950.00, tempo: '4h' }
-      ];
-    }
-
-    const pecas = S.pecas || [];
-    const servicos = S.servicos || [];
+    const pecas = Array.isArray(S.pecas) ? S.pecas : [];
+    const servicos = Array.isArray(S.servicos) ? S.servicos : [];
     const subAba = S.ui.subAbaEstoque || 'produtos';
     const filtro = S.ui.filtroEstoque || 'todos';
     const busca = (S.ui.buscaEstoque || '').toLowerCase().trim();

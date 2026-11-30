@@ -4,15 +4,7 @@
 ===================================================================== */
 
 function viewCompras() {
-  if (!S.compras || S.compras.length === 0) {
-    S.compras = [
-      { id: 'c201', codigo: 'C-201', fornecedorNome: 'Suspentech Indústria de Peças para Suspensão Pesada', fornecedorDoc: '05.123.456/0001-88', num: '18492', serie: '1', data: hoje(), situacao: 'Concluída', total: 12450.00, temFinanceiroPendente: false, itens: [{ cod: 'MOL-SC-01', nome: 'Mola Parabólica Scania Dianteira', qtd: 6, valor: 1450.00 }, { cod: 'PIN-03', nome: 'Pino de Mola Scania 30mm Cementado', qtd: 12, valor: 125.00 }] },
-      { id: 'c202', codigo: 'C-202', fornecedorNome: 'Fras-le Componentes de Fricção e Freios S.A.', fornecedorDoc: '88.765.432/0001-99', num: '94201', serie: '1', data: hoje(), situacao: 'Concluída', total: 8790.00, temFinanceiroPendente: true, itens: [{ cod: 'LON-FH-01', nome: 'Jogo Lona Freio Volvo FH/FM Standard', qtd: 10, valor: 520.00 }, { cod: 'REM-02', nome: 'Rebites de Alumínio para Lona Pacote 500un', qtd: 4, valor: 95.00 }] },
-      { id: 'c203', codigo: 'C-203', fornecedorNome: 'Cindumel Molas e Peças Automotivas', fornecedorDoc: '61.222.333/0001-44', num: '10542', serie: '2', data: hoje(), situacao: 'Pendente', total: 6400.00, temFinanceiroPendente: true, itens: [{ cod: 'LAM-05', nome: 'Lâmina Mestra Traseira Mercedes Axor', qtd: 4, valor: 850.00 }, { cod: 'ABR-08', nome: 'Grampo / Abraçadeira de Mola Aço 1045', qtd: 8, valor: 150.00 }] }
-    ];
-  }
-
-  const compras = S.compras || [];
+  const compras = Array.isArray(S.compras) ? S.compras : [];
   const filtro = S.ui.filtroCompras || 'todas';
   const busca = (S.ui.buscaCompras || '').toLowerCase().trim();
   const subAbaCompras = S.ui.subAbaCompras || 'compras';
@@ -132,7 +124,7 @@ function viewCompras() {
     <div class="kpi bom"><div class="r">${ico('caixa', 14)} Compras no Período</div><div class="v">${brlCurto(totalMes)}</div><div class="d">${filtradas.length} compras</div></div>
     <div class="kpi ${pendentes > 0 ? 'alerta' : 'bom'}"><div class="r">${ico('relogio', 14)} Pendentes</div><div class="v">${pendentes}</div><div class="d">Aguardando conferência</div></div>
     <div class="kpi bom"><div class="r">${ico('check', 14)} Concluídas</div><div class="v">${concluidas}</div><div class="d">Estoque atualizado</div></div>
-    <div class="kpi neutro"><div class="r">${ico('cad', 14)} Fornecedores</div><div class="v">${(S.fornecedores || []).length || 8}</div><div class="d">Cadastrados</div></div>
+    <div class="kpi neutro"><div class="r">${ico('cad', 14)} Fornecedores</div><div class="v">${(S.fornecedores || S.suppliers || []).length}</div><div class="d">Cadastrados</div></div>
   </div>
 
   <div class="folder-tabs">
@@ -153,7 +145,8 @@ function acaoEmLoteCompras(acao) {
   if (acao === 'excluir') {
     if (confirm(`Deseja realmente excluir as ${selecionados.length} compras selecionadas?`)) {
       S.compras = (S.compras || []).filter(c => !selecionados.includes(c.id));
-      salvarLocal(); render();
+      if (typeof salvar === 'function') salvar();
+      render();
       torrar(`${selecionados.length} compras excluídas com sucesso.`, 'sucesso');
     }
   } else if (acao === 'duplicar') {
@@ -163,7 +156,7 @@ function acaoEmLoteCompras(acao) {
       copia.id = 'c' + Date.now().toString().slice(-4);
       copia.codigo = 'C-' + Math.floor(100 + Math.random() * 900);
       copia.data = hoje(); copia.situacao = 'Pendente'; copia.temFinanceiroPendente = true;
-      S.compras.unshift(copia); salvarLocal(); render();
+      S.compras.unshift(copia); if (typeof salvar === 'function') salvar(); render();
       torrar(`Compra #${original.codigo || original.id} duplicada com sucesso!`, 'sucesso');
     }
   } else if (acao === 'imprimir') {

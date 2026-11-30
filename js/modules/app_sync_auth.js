@@ -1,6 +1,6 @@
 /**
  * Módulo: app_sync_auth.js
- * Pátio-CRM — Sincronização em Tempo Real, Autenticação JWT Automática e Status de Conexão
+ * Pátio-CRM — Sincronização em Tempo Real, Autenticação JWT/Cookie e Status de Conexão
  * Arquitetura Modular (< 350 linhas).
  */
 
@@ -11,8 +11,8 @@
 
   function obterTokenSessao() {
     try {
-      return (typeof localStorage !== 'undefined' && localStorage.getItem('patio_auth_token')) ||
-             (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('patio_auth_token')) || '';
+      return (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('patio_auth_token')) ||
+             (typeof localStorage !== 'undefined' && localStorage.getItem('patio_auth_token')) || '';
     } catch (_) {
       return '';
     }
@@ -94,16 +94,10 @@
 
   async function verificarAutenticacaoAtiva() {
     try {
-      const token = obterTokenSessao();
-      if (!token) {
-        if (typeof abrirModalLogin === 'function') {
-          setTimeout(abrirModalLogin, 60);
-        }
-        return false;
-      }
-
+      const reqHeaders = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao() : {};
       const meRes = await fetch('/api/auth/me', {
-        headers: typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao() : { 'Authorization': `Bearer ${token}` }
+        credentials: 'same-origin',
+        headers: reqHeaders
       });
 
       if (meRes.ok) {
@@ -113,6 +107,12 @@
           S.perfil = meData.user.role;
           S.ui = S.ui || {};
           S.ui.perfilAtivo = meData.user.role;
+          if (meData.user.tenantId && typeof sessionStorage !== 'undefined') {
+            sessionStorage.setItem('patio_tenant', meData.user.tenantId);
+          }
+          if (meData.user.mustChangePassword && typeof abrirModalAlterarSenha === 'function') {
+            setTimeout(() => abrirModalAlterarSenha({ obrigatoria: true }), 80);
+          }
           return true;
         }
       } else if (meRes.status === 401 || meRes.status === 403) {
@@ -137,8 +137,10 @@
 
     try {
       const reqHeaders = obterHeadersRequisicao();
-      const fetchOpts = Object.keys(reqHeaders).length > 0 ? { headers: reqHeaders } : undefined;
-      const res = fetchOpts ? await fetch('/api/versao', fetchOpts) : await fetch('/api/versao');
+      const fetchOpts = Object.keys(reqHeaders).length > 0
+        ? { headers: reqHeaders, credentials: 'same-origin' }
+        : { credentials: 'same-origin' };
+      const res = await fetch('/api/versao', fetchOpts);
       if (res.ok) {
         const info = await res.json();
         const versaoLocal = (S && S.versao) || 0;
@@ -146,7 +148,7 @@
         const veiLocal = (S && S.veiculos || []).length;
 
         if ((info.versao && info.versao > versaoLocal) || info.totalOS !== osLocal || info.totalVei !== veiLocal) {
-          const resEst = fetchOpts ? await fetch('/api/estado', fetchOpts) : await fetch('/api/estado');
+          const resEst = await fetch('/api/estado', fetchOpts);
           if (resEst.ok) {
             const novo = await resEst.json();
             if (novo && novo.os) {

@@ -45,7 +45,7 @@ function processarUploadLogoCamaleao(input) {
         if (typeof aplicarTemaDinamico === 'function') {
           aplicarTemaDinamico(paleta);
         }
-        salvarLocal();
+        if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
         render();
         torrar('✨ Logotipo processado! Cores Camaleão extraídas e aplicadas em tempo real.', 'sucesso');
       });
@@ -53,7 +53,7 @@ function processarUploadLogoCamaleao(input) {
       S.cfg = S.cfg || {};
       S.cfg.identidadeVisual = S.cfg.identidadeVisual || {};
       S.cfg.identidadeVisual.logo = base64;
-      salvarLocal();
+      if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
       render();
       torrar('Logotipo salvo com sucesso!', 'sucesso');
     }
@@ -71,7 +71,7 @@ function atualizarCorManual(varName, cor) {
   if (varName === '--brand-primary') {
     document.documentElement.style.setProperty('--brand-primary-hover', cor);
   }
-  salvarLocal();
+  if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
   torrar(`Cor ${varName} atualizada para ${cor}`, 'neutro');
 }
 
@@ -87,7 +87,7 @@ function restaurarCoresPadrao() {
     delete S.cfg.identidadeVisual.coresManuais;
     delete S.cfg.identidadeVisual.paleta;
   }
-  salvarLocal();
+  if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
   render();
   torrar('Paleta restaurada para o padrão Pátio CRM!', 'sucesso');
 }
@@ -111,7 +111,7 @@ function salvarConfigGeralForm() {
     if (S.empresa) S.empresa.markupPadrao = mkVal;
   }
 
-  salvarLocal();
+  if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
   torrar('Configurações gerais salvas com sucesso!', 'sucesso');
 }
 

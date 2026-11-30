@@ -3,6 +3,7 @@
 const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
+const QRCode = require('qrcode');
 const {
   getOrLoadState,
   mutateTenantState,
@@ -10,6 +11,7 @@ const {
   requirePermission
 } = require('../lib/serverContext');
 const { salvarSnapshotDatabase } = require('../lib/persistence/jsonDatabase');
+const { emitirCobrancaComercialAsaas } = require('../services/billing/commercialChargeService');
 
 /* ── Utilitários Pix EMV (BR Code) ─────────────────────────── */
 function calcularCRC16(str) {
@@ -34,10 +36,10 @@ function formatarTLV(id, valor) {
 }
 
 function gerarPayloadPix({ chavePix, nomeRecebedor, cidadeRecebedor, valor, txid, descricao }) {
-  const chaveNorm = String(chavePix || 'financeiro@oficina.com.br').trim();
+  const chaveNorm = String(chavePix || 'financeiro@oficina.local').trim();
   const nomeNorm = String(nomeRecebedor || 'PATIO CRM OFICINA')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().slice(0, 25);
-  const cidadeNorm = String(cidadeRecebedor || 'SAO PAULO')
+  const cidadeNorm = String(cidadeRecebedor || 'BRASIL')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().slice(0, 15);
   const txidNorm = String(txid || '***').replace(/[^a-zA-Z0-9]/g, '').slice(0, 25) || '***';
   const valNorm = (Number(valor) > 0) ? Number(valor).toFixed(2) : null;
@@ -65,6 +67,40 @@ function gerarPayloadPix({ chavePix, nomeRecebedor, cidadeRecebedor, valor, txid
   return raw + crc;
 }
 
+function _compararSeguro(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (!bufA.length || bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function validarWebhookPix(req, state) {
+  const segredo = (state?.cfg?.pix && state.cfg.pix.webhookSecret) || process.env.PIX_WEBHOOK_SECRET || '';
+  if (!segredo) {
+    if (process.env.NODE_ENV === 'production') {
+      return { ok: false, status: 503, code: 'PIX_WEBHOOK_SECRET_NOT_CONFIGURED', error: 'Segredo de webhook Pix não configurado no servidor.' };
+    }
+    return { ok: true };
+  }
+
+  const tokenHdr = req.headers['x-webhook-token'];
+  if (tokenHdr && _compararSeguro(String(tokenHdr).trim(), String(segredo).trim())) {
+    return { ok: true };
+  }
+
+  const sigHdr = req.headers['x-webhook-signature'] || req.headers['x-pix-signature'];
+  if (sigHdr) {
+    const raw = req.rawBody || JSON.stringify(req.body || {});
+    const esperado = crypto.createHmac('sha256', String(segredo)).update(String(raw)).digest('hex');
+    const recebido = String(sigHdr).replace(/^sha256=/i, '').trim().toLowerCase();
+    if (_compararSeguro(recebido, esperado)) {
+      return { ok: true };
+    }
+  }
+
+  return { ok: false, status: 401, code: 'WEBHOOK_SIGNATURE_INVALID', error: 'Assinatura de webhook Pix ausente ou inválida.' };
+}
+
 /* ── 1. White-Label: GET & POST /api/tenant/theme ──────────── */
 
 router.post('/api/financeiro/pix/gerar', async (req, res) => {
@@ -76,14 +112,18 @@ router.post('/api/financeiro/pix/gerar', async (req, res) => {
     const state = await getOrLoadState(req);
 
     const cfg = state.cfg || {};
-    const chavePix = cfg.chavePix || cfg.pix || 'financeiro@patiocrm.com.br';
-    const empresaNome = cfg.empresa || 'PATIO CRM OFICINA';
+    const chavePix = (typeof cfg.chavePix === 'string' && cfg.chavePix.trim()) ||
+      (cfg.pix && typeof cfg.pix === 'object' && typeof cfg.pix.chavePix === 'string' && cfg.pix.chavePix.trim()) ||
+      (typeof cfg.pix === 'string' && cfg.pix.trim()) ||
+      'financeiro@oficina.local';
+    const empresaNome = (typeof cfg.empresa === 'string' ? cfg.empresa : cfg.empresa?.nome) || 'PATIO CRM OFICINA';
+    const cidadeRecebedor = cfg.cidade || (cfg.empresa && cfg.empresa.cidade) || 'BRASIL';
 
     const txid = 'OS' + String(osId || '0').replace(/\D/g, '').slice(-8) + Date.now().toString(36).toUpperCase().slice(-6);
     const pixCopiaECola = gerarPayloadPix({
       chavePix,
       nomeRecebedor: empresaNome,
-      cidadeRecebedor: 'SAO PAULO',
+      cidadeRecebedor,
       valor: Number(valor) || 0,
       txid,
       descricao: descricao || `Pagamento OS #${osId}`
@@ -102,10 +142,18 @@ router.post('/api/financeiro/pix/gerar', async (req, res) => {
       });
     });
 
+    let qrCodeDataUrl = null;
+    try {
+      qrCodeDataUrl = await QRCode.toDataURL(pixCopiaECola, { width: 240, margin: 1 });
+    } catch (_) {
+      qrCodeDataUrl = null;
+    }
+
     res.json({
       success: true,
       txid,
       pixCopiaECola,
+      qrCodeDataUrl,
       chavePix,
       valor: Number(valor) || 0
     });
@@ -116,12 +164,19 @@ router.post('/api/financeiro/pix/gerar', async (req, res) => {
 
 router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
   try {
-    const { txid, status, valor, pagoEm } = req.body || {};
+    const { txid, valor, pagoEm } = req.body || {};
     if (!txid) {
       return res.status(400).json({ success: false, error: 'txid é obrigatório.' });
     }
 
+    const currentState = await getOrLoadState(req);
+    const validacao = validarWebhookPix(req, currentState);
+    if (!validacao.ok) {
+      return res.status(validacao.status).json({ success: false, code: validacao.code, error: validacao.error });
+    }
+
     let conciliado = null;
+    let duplicateSkipped = false;
 
     const saveRes = await mutateTenantState(req, (draft) => {
       draft.pix_transacoes = Array.isArray(draft.pix_transacoes) ? draft.pix_transacoes : [];
@@ -130,6 +185,13 @@ router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
       draft.movimentos = Array.isArray(draft.movimentos) ? draft.movimentos : [];
 
       const tx = draft.pix_transacoes.find(t => t.txid === txid);
+      const jaLiquidado = (tx && tx.status === 'PAGO') || draft.movimentos.some(m => m.txid === txid);
+      if (jaLiquidado) {
+        duplicateSkipped = true;
+        conciliado = { txid, osId: tx?.osId || null, valor: tx?.valor || 0, status: 'PAGO' };
+        return;
+      }
+
       if (tx) {
         tx.status = 'PAGO';
         tx.pagoEm = pagoEm || new Date().toISOString();
@@ -140,11 +202,11 @@ router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
       if (osId) {
         targetOS = draft.os.find(o => o.id === osId || String(o.num) === String(osId));
       } else {
-        // Tenta achar pelo txid em campos da OS
         targetOS = draft.os.find(o => o.txid === txid);
       }
 
       const vlrPago = Number(valor || (tx ? tx.valor : (targetOS ? targetOS.total : 0))) || 0;
+      const pagoIso = pagoEm || new Date().toISOString();
 
       if (targetOS) {
         targetOS.pago = true;
@@ -153,16 +215,17 @@ router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
         targetOS.txid = txid;
       }
 
-      // Cria Conta a Receber Quitada
+      // Cria Conta a Receber Quitada no schema canônico
       const contaReceber = {
         id: 'rec_' + Date.now(),
-        tipo: 'receita',
+        tipo: 'receber',
         desc: `Recebimento Pix OS #${targetOS ? (targetOS.num || targetOS.id) : txid}`,
         parte: targetOS ? targetOS.cliente : (tx ? tx.cliente : 'Cliente'),
         valor: vlrPago,
-        venc: new Date().toISOString().slice(0, 10),
+        venc: pagoIso.slice(0, 10),
         pago: true,
-        pagoEm: new Date().toISOString(),
+        dataPgto: pagoIso.slice(0, 10),
+        pagoEm: pagoIso,
         formaPgto: 'pix',
         cat: 'Ordem de Serviço',
         txid
@@ -175,7 +238,7 @@ router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
         tipo: 'entrada',
         valor: vlrPago,
         desc: `Recebimento Pix OS #${targetOS ? (targetOS.num || targetOS.id) : txid}`,
-        data: new Date().toISOString(),
+        data: pagoIso,
         cat: 'OS',
         txid
       };
@@ -188,6 +251,15 @@ router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
       return res.status(saveRes?.status || 500).json({ success: false, error: saveRes?.error || 'Erro ao processar webhook Pix.' });
     }
 
+    if (duplicateSkipped) {
+      return res.json({
+        success: true,
+        duplicateSkipped: true,
+        message: 'Pagamento Pix já conciliado anteriormente (idempotência).',
+        conciliado
+      });
+    }
+
     res.json({
       success: true,
       message: 'Pagamento Pix conciliado e liquidado com sucesso!',
@@ -198,6 +270,49 @@ router.post(['/api/webhooks/pix', '/webhooks/pix'], async (req, res) => {
   }
 });
 
-/* ── 8. Elo 5: Duplicar e Ações em Lote ────────────────────── */
+/* ── 8. Elo 5: Emissão Comercial (Boleto / Cartão / Pix Asaas) ── */
+router.post('/api/financeiro/cobrancas/emitir', requirePermission('financial:write'), async (req, res) => {
+  try {
+    if (req.securityContext?.role === 'mecanico') {
+      return res.status(403).json({ success: false, error: 'Acesso negado ao módulo financeiro.' });
+    }
+    const tenantId = extractTenantId(req);
+    const state = await getOrLoadState(req);
+    const asaasCfg = state?.cfg?.integracoes?.asaas || {};
+    const { paymentMethod, valor, vencimento, cliente, descricao, referenciaId } = req.body || {};
+
+    const cobranca = await emitirCobrancaComercialAsaas({
+      tenantId,
+      paymentMethod,
+      valor,
+      vencimento,
+      cliente,
+      descricao,
+      referenciaId,
+      apiKey: asaasCfg.apiKey || process.env.ASAAS_API_KEY
+    });
+
+    await mutateTenantState(req, (draft) => {
+      draft.paymentCharges = Array.isArray(draft.paymentCharges) ? draft.paymentCharges : [];
+      draft.paymentCharges.unshift({
+        id: cobranca.chargeId,
+        provider: cobranca.provider,
+        paymentMethod: cobranca.paymentMethod,
+        valorCobrar: cobranca.valor,
+        vencimento: cobranca.vencimento,
+        status: 'ativa',
+        boletoUrl: cobranca.boletoUrl,
+        linhaDigitavel: cobranca.linhaDigitavel,
+        invoiceUrl: cobranca.invoiceUrl,
+        referenciaId: referenciaId || null,
+        criadoEm: new Date().toISOString()
+      });
+    });
+
+    res.json({ success: true, cobranca });
+  } catch (err) {
+    res.status(err.status || 400).json({ success: false, code: err.code || 'COMMERCIAL_CHARGE_ERROR', error: err.message });
+  }
+});
 
 module.exports = router;

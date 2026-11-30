@@ -30,6 +30,12 @@ const {
   processarFilaOutbox
 } = require('./erp/erpOutboxQueue');
 
+const {
+  resolverConfigErpDispatcher,
+  criarDespachanteHttpErp,
+  iniciarWorkerOutboxErp
+} = require('./erp/erpHttpDispatcher');
+
 module.exports = {
   SCHEMA_VERSION,
   exportarClientes,
@@ -45,5 +51,8 @@ module.exports = {
   reprocessarItemOutbox,
   adquirirProximoItemOutbox,
   finalizarItemOutbox,
-  processarFilaOutbox
+  processarFilaOutbox,
+  resolverConfigErpDispatcher,
+  criarDespachanteHttpErp,
+  iniciarWorkerOutboxErp
 };

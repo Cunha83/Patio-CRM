@@ -15,6 +15,7 @@
  */
 
 const express = require('express');
+const crypto = require('crypto');
 const router = express.Router();
 const {
   getOrLoadState,
@@ -138,10 +139,53 @@ router.post('/api/financeiro/banco-direto/sincronizar-api', requirePermission('f
   }
 });
 
+function _compararSeguroBanco(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (!bufA.length || bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function validarWebhookBanco(req, state) {
+  const conAtiva = Array.isArray(state?.bankApiConnections)
+    ? state.bankApiConnections.find(c => c.status === 'ativa' && c.webhookSecret)
+    : null;
+  const segredo = process.env.BANK_WEBHOOK_SECRET || conAtiva?.webhookSecret || '';
+  if (!segredo) {
+    if (process.env.NODE_ENV === 'production') {
+      return { ok: false, status: 503, code: 'BANK_WEBHOOK_SECRET_NOT_CONFIGURED', error: 'Segredo de webhook bancário não configurado no servidor.' };
+    }
+    return { ok: true };
+  }
+
+  const tokenHdr = req.headers['x-webhook-token'];
+  if (tokenHdr && _compararSeguroBanco(String(tokenHdr).trim(), String(segredo).trim())) {
+    return { ok: true };
+  }
+
+  const sigHdr = req.headers['x-webhook-signature'] || req.headers['x-bank-signature'];
+  if (sigHdr) {
+    const raw = req.rawBody || JSON.stringify(req.body || {});
+    const esperado = crypto.createHmac('sha256', String(segredo)).update(String(raw)).digest('hex');
+    const recebido = String(sigHdr).replace(/^sha256=/i, '').trim().toLowerCase();
+    if (_compararSeguroBanco(recebido, esperado)) {
+      return { ok: true };
+    }
+  }
+
+  return { ok: false, status: 401, code: 'WEBHOOK_SIGNATURE_INVALID', error: 'Assinatura de webhook bancário ausente ou inválida.' };
+}
+
 // 6. Webhook de Liquidação Instantânea PIX e Boleto
 router.post('/api/financeiro/banco-direto/webhook-pix-boleto', async (req, res) => {
   try {
     const tenantId = extractTenantId(req);
+    const currentState = await getOrLoadState(req);
+    const validacao = validarWebhookBanco(req, currentState);
+    if (!validacao.ok) {
+      return res.status(validacao.status).json({ success: false, code: validacao.code, error: validacao.error });
+    }
+
     let resultado = null;
 
     const saveRes = await mutateTenantState(req, (draft) => {

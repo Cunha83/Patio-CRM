@@ -24,9 +24,12 @@ async function abrirModalCheckoutPix(osId, valor, cliente) {
   `;
 
   try {
+    const headers = typeof obterHeadersRequisicao === 'function'
+      ? obterHeadersRequisicao({ 'Content-Type': 'application/json' })
+      : { 'Content-Type': 'application/json' };
     const resp = await fetch('/api/financeiro/pix/gerar', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ osId, valor, cliente })
     });
     const dados = await resp.json();
@@ -37,7 +40,7 @@ async function abrirModalCheckoutPix(osId, valor, cliente) {
       return;
     }
 
-    const { txid, pixCopiaECola, valor: valorFinal } = dados;
+    const { txid, pixCopiaECola, qrCodeDataUrl, valor: valorFinal } = dados;
 
     modalContainer.innerHTML = `
       <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.75);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px">
@@ -57,6 +60,7 @@ async function abrirModalCheckoutPix(osId, valor, cliente) {
           </div>
 
           <div style="margin-bottom:14px">
+            ${qrCodeDataUrl ? `<img src="${qrCodeDataUrl}" alt="QR Code Pix" style="width:180px;height:180px;display:block;margin:8px auto 12px;border:1px solid #e2e8f0;border-radius:8px">` : ''}
             <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Código Pix Copia e Cola:</label>
             <textarea id="pix-copia-cola-text" readonly style="width:100%;height:70px;font-size:11px;font-family:monospace;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;resize:none">${pixCopiaECola}</textarea>
             <button class="btn btn-primario" onclick="navigator.clipboard.writeText(document.getElementById('pix-copia-cola-text').value);if(typeof torrar==='function')torrar('Código Pix copiado!','sucesso')" style="width:100%;margin-top:6px;height:34px;font-size:13px;font-weight:600">

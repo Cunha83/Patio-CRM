@@ -184,7 +184,9 @@ function viewPainelInicial() {
 
 async function boot() {
   const salvo = await armazem.ler();
-  S = salvo && salvo.os ? salvo : sementes();
+  S = salvo && Array.isArray(salvo.os)
+    ? salvo
+    : (typeof estadoVazioInicial === 'function' ? estadoVazioInicial() : sementes());
   if (S.cfg && typeof normalizarPlanoDeContas === 'function') {
     S.cfg.planoDeContas = normalizarPlanoDeContas(S.cfg.planoDeContas);
   }

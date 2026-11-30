@@ -286,6 +286,9 @@ function renderTopo(roleOverride) {
               <option value="mecanico" ${(S.ui && S.ui.perfilAtivo) === 'mecanico' ? 'selected' : ''}>Mecânico / Box</option>
             </select>
           </div>` : ''}
+          <button type="button" class="dropdown-item" onclick="toggleDropdownUsuario();if(typeof abrirModalAlterarSenha==='function')abrirModalAlterarSenha()">
+            ${ico('cadeado', 14)} <span>Alterar Minha Senha</span>
+          </button>
           <button type="button" class="dropdown-item" onclick="toggleDropdownUsuario();abrirModalLogin()">
             ${ico('trocar', 14)} <span>Trocar Usuário / Login</span>
           </button>

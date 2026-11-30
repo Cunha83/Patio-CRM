@@ -71,11 +71,12 @@ function tratarEventosSistemaConfig(a, b, e, o) {
       fetch('/api/onboarding/demo-data', { method: 'POST', credentials: 'same-origin' })
         .then(r => r.json())
         .then(d => {
-          if (d.sucesso) {
+          if (d.ok || d.sucesso) {
+            if (typeof limparCacheLocalEstado === 'function') limparCacheLocalEstado();
             torrar('Dados de demonstração carregados!', 'sucesso');
-            setTimeout(() => location.reload(), 500);
+            setTimeout(() => location.reload(), 400);
           } else {
-            torrar(d.erro || 'Erro ao carregar dados de exemplo.', 'erro');
+            torrar(d.erro || d.error || 'Erro ao carregar dados de exemplo.', 'erro');
           }
         })
         .catch(() => torrar('Erro de comunicação ao carregar dados de exemplo.', 'erro'));
