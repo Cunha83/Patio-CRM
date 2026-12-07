@@ -128,7 +128,7 @@ function viewVendas() {
     <div class="entre" style="margin-bottom:12px;flex-wrap:wrap;gap:10px">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1">
         <input type="text" class="campo-texto" placeholder="Buscar por Cliente, Código ou Vendedor..." value="${esc(S.ui.buscaVendas || '')}" oninput="S.ui.buscaVendas=this.value;render()" style="max-width:400px;width:100%;height:36px">
-        <div class="chips" style="display:inline-flex;gap:4px">
+        <div class="chips" class="acoes-grupo">
           <button class="chip ${filtro === 'todas' ? 'ativo' : ''}" onclick="S.ui.filtroVendas='todas';render()">Todas (${vendas.length})</button>
           <button class="chip ${filtro === 'finalizada' ? 'ativo' : ''}" onclick="S.ui.filtroVendas='finalizada';render()">Finalizadas</button>
           <button class="chip ${filtro === 'em espera' ? 'ativo' : ''}" onclick="S.ui.filtroVendas='em espera';render()">Em espera (${emEspera})</button>
@@ -166,7 +166,7 @@ function viewVendas() {
                 <td style="text-align:center"><span class="badge-vivid ${badgeClass}">${sit}</span></td>
                 <td style="text-align:right;font-weight:700" class="num">${brl(v.total || 0)}</td>
                 <td style="text-align:center">
-                  <div style="display:inline-flex;gap:4px">
+                  <div class="acoes-grupo">
                     <button class="btn btn-neutro btn-pequeno" onclick="enviarVendaWhatsApp('${v.id}')" title="Enviar no WhatsApp">${ico('zap', 12)}</button>
                     <button class="btn btn-secundario btn-pequeno" onclick="abrirDetalhesVenda('${v.id}')">${ico('doc', 12)} Ver</button>
                     ${sit === 'Em espera' ? `<button class="btn btn-sucesso btn-pequeno" onclick="faturarVendaEmEspera('${v.id}')">${ico('check', 12)}</button>` : ''}

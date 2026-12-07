@@ -135,7 +135,7 @@ function viewContatosUnificados(abaAtiva) {
                 </div>
               </td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <button class="btn-icone" data-act="editar-cad" data-t="${singularTipo}" data-id="${item.id}" title="Editar Dados Cadastrais">
                     ${ico('edit', 14)}
                   </button>

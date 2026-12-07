@@ -136,7 +136,7 @@ function folhaImportacaoSistemas() {
       <div style="background:var(--aco-050);padding:14px;border-radius:10px;border:1px solid var(--aco-200)">
         <div style="font-weight:700;font-size:13.5px;margin-bottom:4px">Modelos Prontos para Preenchimento no Excel</div>
         <div class="mini" style="margin-bottom:12px">Baixe a planilha modelo correspondente, cole seus dados e importe diretamente acima:</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <div class="acoes-barra">
           <button class="btn btn-secundario" data-act="baixar-template-csv" data-tipo="clientes" style="font-size:12px;padding:6px 12px">
             ${ico('download', 13)} Planilha Clientes
           </button>

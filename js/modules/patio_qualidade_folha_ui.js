@@ -141,7 +141,7 @@
           <textarea id="txt-insp-obs" class="form-input" rows="2" style="width:100%" placeholder="Ex: Grampos torquiados a 650 Nm, alinhamento visual em esquadro.">${esc(insp.observacoes || '')}</textarea>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="acoes-barra-fim">
           <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>
           <button class="btn btn-primario" onclick="confirmarInspecaoQualidade('${os.id}')">Salvar Checklist e Liberar</button>
         </div>
@@ -200,7 +200,7 @@
           <textarea id="txt-ret-motivo" class="form-input" rows="2" style="width:100%" placeholder="Descreva o que ocorreu..."></textarea>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="acoes-barra-fim">
           <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>
           <button class="btn btn-primario" style="background:#dc2626" onclick="confirmarAbrirRetrabalho('${osOrigem.id}')">Abrir OS de Garantia</button>
         </div>
@@ -262,7 +262,7 @@
           ` : ''}
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="acoes-barra-fim">
           <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>
           <button class="btn btn-primario" onclick="confirmarFecharFolha('${mecId}', '${comp}')">Confirmar e Gerar Título a Pagar</button>
         </div>

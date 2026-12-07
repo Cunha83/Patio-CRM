@@ -237,7 +237,7 @@
           </div>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-prontuario">Cancelar</button>
           <button class="btn btn-sm btn-primary" data-act="salvar-intervencao-eixo">
             <i class="fas fa-save"></i> Salvar Intervenção
@@ -291,7 +291,7 @@
           <textarea id="laudo-recomendacoes" class="form-control form-control-sm" rows="3" placeholder="Observações periciais de segurança e alinhamento..." style="background:#0f172a;color:#fff;border-color:#334155;"></textarea>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-prontuario">Cancelar</button>
           <button class="btn btn-sm btn-warning" data-act="salvar-laudo-tecnico">
             <i class="fas fa-check-double"></i> Assinar Digitalmente (SHA-256)

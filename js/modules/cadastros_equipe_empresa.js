@@ -57,7 +57,7 @@ function tabelaMecanicos() {
                 <span class="selo ${osEmAndamento.length ? 'selo-executando' : 'selo-fila'}">${osEmAndamento.length} OS</span>
               </td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <button class="btn-icone" data-act="editar-cad" data-t="mecanico" data-id="${m.id}" title="Editar">${ico('edit', 14)}</button>
                   <button class="btn-icone-perigo" data-act="excluir-cad" data-t="mecanico" data-id="${m.id}" title="Excluir">${ico('lixo', 14)}</button>
                 </div>
@@ -98,7 +98,7 @@ function tabelaBoxes() {
                 </span>
               </td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <button class="btn-icone" data-act="editar-cad" data-t="box" data-id="${b.id}" title="Editar">${ico('edit', 14)}</button>
                   <button class="btn-icone-perigo" data-act="excluir-cad" data-t="box" data-id="${b.id}" title="Excluir">${ico('lixo', 14)}</button>
                 </div>
@@ -118,12 +118,14 @@ function viewEmpresa() {
 
   return `
   <div class="card card-p" style="max-width:880px;margin:0 auto">
-    <div style="margin-bottom:16px;border-bottom:1px solid var(--aco-150);padding-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+    <div class="acoes-barra-entre" style="margin-bottom:16px;border-bottom:1px solid var(--aco-150);padding-bottom:12px">
       <div>
         <h3 style="font-weight:700;font-size:17px;margin:0">Dados Cadastrais da Empresa</h3>
         <div class="mini" style="color:var(--aco-500)">Informações impressas em ordens de serviço, notas fiscais, orçamentos e relatórios.</div>
       </div>
-      <button class="btn btn-primario" data-act="salvar-cfg">${ico('check', 14)} Salvar Alterações</button>
+      <div class="acoes-barra-fim">
+        <button class="btn btn-primario" data-act="salvar-cfg">${ico('check', 14)} Salvar Alterações</button>
+      </div>
     </div>
 
     <!-- 1. IDENTIDADE VISUAL DUAL (LOGO + FACHADA) -->

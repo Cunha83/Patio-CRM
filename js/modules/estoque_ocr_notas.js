@@ -65,7 +65,7 @@
           </table>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="acoes-barra-fim">
           <button class="btn btn-secundario" data-act="fechar">Cancelar</button>
           <button class="btn btn-sucesso" data-act="confirmar-xml" style="font-weight:600;padding:0 18px">
             ${ico('check', 14)} Confirmar Entrada no Estoque & Contas a Pagar

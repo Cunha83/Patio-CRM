@@ -33,7 +33,7 @@ function blocoVeronicaAnalista() {
           <h2 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.5px">Parecer Executivo & Inteligência de Caixa</h2>
         </div>
         
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="acoes-barra">
           <button class="btn btn-primario" onclick="falarParecerVeronica('${esc(textoParecer)}')" style="background:#2563eb;border-color:#3b82f6;font-size:13px;display:inline-flex;align-items:center;gap:6px">
             🔊 Ouvir Parecer
           </button>

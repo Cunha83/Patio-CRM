@@ -66,7 +66,7 @@ function viewCompras() {
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <input type="text" class="campo-texto" placeholder="Buscar por Fornecedor, Nº da Nota ou Código..."
                  value="${esc(S.ui.buscaCompras || '')}" oninput="S.ui.buscaCompras=this.value;render()" style="width:340px;height:36px">
-          <div class="chips" style="display:inline-flex;gap:4px">
+          <div class="chips" class="acoes-grupo">
             <button class="chip ${filtro === 'todas' ? 'ativo' : ''}" onclick="S.ui.filtroCompras='todas';render()">Todas (${compras.length})</button>
             <button class="chip ${filtro === 'pendente' ? 'ativo' : ''}" onclick="S.ui.filtroCompras='pendente';render()">Pendentes (${pendentes})</button>
             <button class="chip ${filtro === 'concluída' ? 'ativo' : ''}" onclick="S.ui.filtroCompras='concluída';render()">Concluídas (${concluidas})</button>
@@ -105,7 +105,7 @@ function viewCompras() {
                   <td style="text-align:center"><span class="badge-vivid ${isConcluida ? 'badge-sucesso' : 'badge-alerta'}">${isConcluida ? 'Concluída' : 'Pendente'}</span></td>
                   <td style="text-align:right;font-weight:700" class="mono">${brl(c.total || 0)}</td>
                   <td style="text-align:center">
-                    <div style="display:inline-flex;gap:4px">
+                    <div class="acoes-grupo">
                       <button class="btn btn-secundario btn-pequeno" onclick="abrirDetalhesCompra('${c.id}')">${ico('doc', 12)} Ver</button>
                       ${!isConcluida ? `<button class="btn btn-sucesso btn-pequeno" onclick="darEntradaEstoqueCompra('${c.id}')">${ico('check', 12)} Entrada</button>` : ''}
                       <button class="btn-icone-perigo" onclick="excluirCompra('${c.id}')" title="Excluir">${ico('lixo', 14)}</button>

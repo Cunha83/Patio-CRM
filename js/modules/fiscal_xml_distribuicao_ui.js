@@ -129,7 +129,7 @@
             <span class="selo ${diag.provedorFiscal ? 'selo-bom' : 'selo-alerta'}">Provedor SEFAZ: ${diag.provedorFiscal ? 'Configurado' : 'Homologação Simulada'}</span>
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="acoes-barra">
           <button type="button" class="btn btn-secundario btn-pequeno" onclick="irParaConfiguracaoModulo('fiscal','subAbaFiscal','configuracoes')">Configurar Certificado A1</button>
           <button type="button" class="btn btn-primario" onclick="sincronizarXmlsSefazFrontend()">
             ${ico('nuvem', 14)} Buscar XMLs Emitidos Contra o CNPJ (SEFAZ)

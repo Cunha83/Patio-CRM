@@ -120,7 +120,7 @@ function radarLiberacaoPatioHtml() {
           </div>
           <div class="mini">Classifica as ordens de serviço quanto à quitação e faturamento formal para autorização de saída dos veículos da oficina.</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="acoes-barra">
           <span class="selo" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-weight:700">🟢 ${quitadas.length} Quitado(s)</span>
           <span class="selo" style="background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe;font-weight:700">🔵 ${faturadas.length} Faturado(s)</span>
           <span class="selo" style="background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;font-weight:700">🟣 ${excepcionais.length} Exceção</span>

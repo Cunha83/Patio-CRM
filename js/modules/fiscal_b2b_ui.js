@@ -150,7 +150,7 @@
           <textarea id="espelho-obs" class="form-control form-control-sm" rows="2" placeholder="Informações de retenção e dados bancários..." style="background:#0f172a;color:#fff;border:1px solid #475569;"></textarea>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-fiscal">Cancelar</button>
           <button class="btn btn-sm btn-primary" data-act="confirmar-espelho-fiscal-b2b">
             <i class="fas fa-check"></i> Calcular e Gerar Espelho
@@ -199,7 +199,7 @@
           </div>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-fiscal">Cancelar</button>
           <button class="btn btn-sm btn-success" data-act="confirmar-emitir-notas-b2b">
             <i class="fas fa-check-circle"></i> Confirmar Emissão e Ajustar Líquido

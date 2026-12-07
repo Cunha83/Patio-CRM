@@ -204,7 +204,7 @@
           <small style="color:#94a3b8;">O briefing será enviado para o canal oficial de WhatsApp da diretoria com Score de Saúde (${dados.scoreSaudeOperacional || 100}/100), KPIs dos 4 pilares e Top Alertas Críticos.</small>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-torre">Cancelar</button>
           <button class="btn btn-sm btn-success" data-act="confirmar-disparo-briefing-whatsapp">
             <i class="fas fa-paper-plane"></i> Confirmar e Disparar

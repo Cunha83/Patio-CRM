@@ -137,7 +137,7 @@ function folhaDisparo() {
       ${esc(textoPronto)}
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="acoes-barra-entre">
       <button class="btn btn-secundario" data-act="disparo-pular">Pular Contato</button>
       <div style="display:flex;gap:8px">
         <a href="${typeof linkZap === 'function' ? linkZap(cli.fone, textoPronto) : '#'}" target="_blank" class="btn btn-sucesso" data-act="disparo-enviar" style="text-decoration:none;font-weight:600;padding:0 16px">

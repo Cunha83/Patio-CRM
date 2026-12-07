@@ -51,7 +51,7 @@ function blocoCobranca() {
               </td>
               <td style="text-align:right;font-weight:700" class="num">${brl(item.conta.valor)}</td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <a href="${typeof linkZap === 'function' ? linkZap(item.cli ? item.cli.fone : '', item.texto) : '#'}" target="_blank" class="btn btn-sucesso" data-act="enviar-cob" data-k="${item.chave}" style="padding:4px 8px;font-size:12px;text-decoration:none">
                     ${ico('zap', 12)} Enviar
                   </a>
@@ -112,7 +112,7 @@ function blocoCampanhas() {
           <textarea class="campo-texto" data-act="camp" data-c="texto" rows="5" placeholder="Digite a mensagem ou use marcadores como {nome}, {placa}, {empresa}..." style="width:100%">${esc(camp.texto || '')}</textarea>
         </div>
 
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="acoes-barra">
           <span class="selo" style="cursor:pointer" data-act="copiar-var" data-v="{nome}">{nome}</span>
           <span class="selo" style="cursor:pointer" data-act="copiar-var" data-v="{placa}">{placa}</span>
           <span class="selo" style="cursor:pointer" data-act="copiar-var" data-v="{empresa}">{empresa}</span>

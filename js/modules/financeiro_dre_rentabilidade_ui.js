@@ -256,7 +256,7 @@
           <input type="number" id="simulador-meta-lucro" class="form-control form-control-sm" placeholder="Ex: 5000" value="${pe.metaLucroDesejado || 0}" style="background:#0f172a;color:#fff;border:1px solid #475569;">
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-simulador-pe">Fechar</button>
           <button class="btn btn-sm btn-primary" data-act="confirmar-simulacao-ponto-equilibrio">
             <i class="fas fa-calculator"></i> Calcular Break-Even

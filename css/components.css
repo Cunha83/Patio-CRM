@@ -173,6 +173,47 @@
   border: 1px solid var(--tijolo-borda); color: var(--tijolo-texto);
   display: inline-grid; place-items: center;
 }
+
+/* ---------- Barras e Grades Simétricas de Ações (Esquerda -> Direita, Cima -> Baixo) ---------- */
+.acoes-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.acoes-barra-entre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.acoes-barra-fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.acoes-grupo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.acoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+.acoes-barra > .btn,
+.acoes-barra-fim > .btn,
+.acoes-grupo > .btn,
+.acoes-grid > .btn {
+  min-height: 34px;
+}
 .btn-icone-perigo:hover { background: var(--tijolo-hover); color: #fff; }
 .btn-fechar {
   min-width: 32px; min-height: 32px; border-radius: 7px; background: var(--aco-150);

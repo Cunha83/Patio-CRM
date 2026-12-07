@@ -56,7 +56,7 @@ function blocoContasReceber() {
                 `}
               </td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   ${!c.pago ? `
                     <button class="btn btn-sucesso" data-act="baixar" data-id="${c.id}" style="padding:4px 8px;font-size:12px" title="Dar Baixa / Receber">
                       ${ico('check', 12)} Receber

@@ -115,7 +115,7 @@ function viewCadastros() {
     acoes = `<button class="btn btn-primario" data-act="salvar-cfg">${ico('check', 14)} Salvar Dados</button>`; 
   } else if (a === 'planocontas') {
     corpo = (typeof viewPlanoContas === 'function') ? viewPlanoContas() : '';
-    acoes = `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-neutro" onclick="restaurarPlanoContasPadrao()" title="Restaurar contas padrão">${ico('recarregar', 14) || '↺'} Restaurar Padrões</button><button class="btn btn-primario" onclick="abrirFolhaPlanoConta()" style="font-weight:600">${ico('mais', 14) || '+'} Nova Conta</button></div>`;
+    acoes = `<div class="acoes-barra"><button class="btn btn-neutro" onclick="restaurarPlanoContasPadrao()" title="Restaurar contas padrão">${ico('recarregar', 14) || '↺'} Restaurar Padrões</button><button class="btn btn-primario" onclick="abrirFolhaPlanoConta()" style="font-weight:600">${ico('mais', 14) || '+'} Nova Conta</button></div>`;
   } else if (a === 'contascaixa') { 
     corpo = (typeof viewContasCaixa === 'function') ? viewContasCaixa() : ''; 
   } else if (a === 'operacoes') { 

@@ -14,7 +14,7 @@ function renderCardGestaoCaixaVeronica(caixaAberto, movimentosCaixa) {
           <div class="mini">Abertura com saldo inicial, controle de entradas/saídas por forma de pagamento e conferência cega no fechamento.</div>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="acoes-barra">
           ${caixaAberto ? `
             <button class="btn btn-primario" onclick="abrirFolha(folhaLancamentoCaixaVeronica)" style="font-size:12.5px;font-weight:600">
               ➕ Lançar Movimentação

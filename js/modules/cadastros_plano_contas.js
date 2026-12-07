@@ -38,7 +38,7 @@ function viewPlanoContas() {
           ${lista.length} contas cadastradas (${totalReceitas} receitas, ${totalDespesas} custos/despesas)
         </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="acoes-barra">
         <button class="btn btn-neutro" onclick="restaurarPlanoContasPadrao()" title="Recupera ou atualiza as contas padrão do sistema">
           ${ico('recarregar', 14) || '↺'} Restaurar Padrões
         </button>

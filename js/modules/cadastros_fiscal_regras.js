@@ -78,7 +78,7 @@ function viewTributario() {
       <div><label class="mini">CSLL (%)</label><input type="number" class="campo-texto" data-act="cfg" data-c="aliqCSLL" data-tipo="number" value="${c.aliqCSLL||0}" step="0.01" style="width:100%"></div>
     </div>
     <div class="entre" style="margin-top:16px;border-top:1px solid var(--borda-suave);padding-top:12px;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="acoes-barra">
         <button type="button" class="btn btn-neutro btn-pequeno" onclick="S.ui.subAbaTributario='regras';if(S.ui.view!=='configuracoes')S.ui.abaCad='regras-tributarias';render()">Matriz de Regras CFOP</button>
         <button type="button" class="btn btn-secundario btn-pequeno" onclick="S.ui.subAbaTributario='simulador';if(S.ui.view!=='configuracoes')S.ui.abaCad='simulador-fiscal';render()">Simulador IVA Dual</button>
       </div>

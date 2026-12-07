@@ -51,7 +51,7 @@ function tabelaVeiculos() {
               <td><span class="selo">${esc(v.tipo || 'Cavalo')}</span></td>
               <td style="text-align:right" class="num">${(v.km || 0).toLocaleString('pt-BR')} km</td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <button class="btn btn-secundario" data-act="ver-historico-veiculo" data-id="${v.id}" style="padding:4px 8px;font-size:11px" title="Ver Histórico de OS">
                     ${ico('historico', 12)} OS
                   </button>
@@ -149,7 +149,7 @@ function tabelaProdutos() {
                 ${margem}%
               </td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <button class="btn-icone" data-act="editar-cad" data-t="produto" data-id="${p.id}" title="Editar">${ico('edit', 14)}</button>
                   <button class="btn-icone-perigo" data-act="excluir-cad" data-t="produto" data-id="${p.id}" title="Excluir">${ico('lixo', 14)}</button>
                 </div>
@@ -205,7 +205,7 @@ function tabelaServicos() {
               <td class="mini">CNAE: ${esc(s.cnae || '—')}<br>LC 116: ${esc(s.codServLC116 || '14.01')}</td>
               <td style="text-align:right;font-weight:700" class="num">${brl(s.valor)}</td>
               <td style="text-align:center">
-                <div style="display:inline-flex;gap:4px">
+                <div class="acoes-grupo">
                   <button class="btn-icone" data-act="editar-cad" data-t="servico" data-id="${s.id}" title="Editar">${ico('edit', 14)}</button>
                   <button class="btn-icone-perigo" data-act="excluir-cad" data-t="servico" data-id="${s.id}" title="Excluir">${ico('lixo', 14)}</button>
                 </div>

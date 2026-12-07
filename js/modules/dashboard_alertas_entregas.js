@@ -71,7 +71,7 @@
                     ${a.tempoDecorridoMinutos ? `Detectado há ${formatarTempoOp(a.tempoDecorridoMinutos)}` : ''}
                   </div>
                 </div>
-                <div class="acoes-alerta-op" style="display:flex;gap:6px;justify-content:flex-end">
+                <div class="acoes-alerta-op" class="acoes-barra-fim">
                   ${(a.osId || a.recurso?.osId) ? `
                     <button class="btn btn-pequeno btn-secundario" data-act="abrir-os-op" data-os="${esc(a.osId || a.recurso?.osId)}" style="font-size:11px;padding:3px 6px">
                       Ver OS

@@ -36,7 +36,7 @@ function radarGargalosPatioHtml() {
         <span style="font-weight:700;font-size:13.5px;color:var(--aco-900)">Radar Operacional de Boxes & Gargalos de Pátio</span>
         ${(osGargalos.length === 0 && osProntasRetidas.length === 0) ? `<span class="mini" style="color:var(--verde-texto);font-weight:600">· Fluxo equilibrado</span>` : ''}
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div class="acoes-barra">
         <button type="button" class="selo selo-neutro" data-act="filtro-patio" data-filtro="todos" title="Exibir todas as OS">Total: ${totalBoxes} boxes</button>
         <span class="selo selo-bom">${livres} Livre(s)</span>
         <button type="button" class="selo selo-info" data-act="filtro-patio" data-filtro="executando" title="Filtrar veículos em execução">${ocupadosExec} Em Execução</button>

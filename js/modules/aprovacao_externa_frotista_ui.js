@@ -154,7 +154,7 @@
           </select>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-aprovacao-externa">Cancelar</button>
           <button class="btn btn-sm btn-primary" data-act="confirmar-gerar-link-aprovacao">
             <i class="fas fa-check"></i> Gerar Link & Enviar
@@ -246,7 +246,7 @@
           </div>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <div class="acoes-barra-fim">
           <button class="btn btn-sm btn-secondary" data-act="fechar-modal-aprovacao-externa">Fechar</button>
           <button class="btn btn-sm btn-success" data-act="submeter-decisao-portal-publico">
             <i class="fas fa-check-double"></i> Confirmar Decisão com Assinatura Digital

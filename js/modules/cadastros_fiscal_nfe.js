@@ -83,7 +83,7 @@ function viewCentralFiscal() {
             <td style="text-align:center">${d.vendaCod ? `<a href="javascript:void(0)" onclick="S.ui.view='vendas';render()">#${esc(d.vendaCod)}</a>` : '—'}</td>
             <td>${esc(d.emissao || hoje())}</td><td style="text-align:right;font-weight:700" class="mono">${brl(d.total || 0)}</td>
             <td style="text-align:center"><span class="badge-vivid ${badgeClass}">${sit}</span></td>
-            <td style="text-align:center"><div style="display:inline-flex;gap:4px"><button class="btn btn-secundario btn-pequeno" onclick="imprimirDanfe('${d.id || d.numero}')">${ico('impressora', 12)} PDF</button>${d.destFone ? `<button class="btn btn-sucesso btn-pequeno" onclick="enviarNfeWhatsApp('${d.numero}','${d.destFone}','${esc(d.destNome)}')">${ico('zap', 12)}</button>` : ''}</div></td>
+            <td style="text-align:center"><div class="acoes-grupo"><button class="btn btn-secundario btn-pequeno" onclick="imprimirDanfe('${d.id || d.numero}')">${ico('impressora', 12)} PDF</button>${d.destFone ? `<button class="btn btn-sucesso btn-pequeno" onclick="enviarNfeWhatsApp('${d.numero}','${d.destFone}','${esc(d.destNome)}')">${ico('zap', 12)}</button>` : ''}</div></td>
           </tr>`;
         }).join('')}
       </tbody>

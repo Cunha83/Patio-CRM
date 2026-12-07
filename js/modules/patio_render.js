@@ -80,7 +80,7 @@ function radarGargalosPatioHtml() {
       <div style="display:flex;align-items:center;gap:8px">
         <span style="font-weight:700;font-size:13.5px;color:var(--aco-900)">Radar Operacional de Boxes & Gargalos de Pátio</span>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div class="acoes-barra">
         <span class="selo selo-neutro">Total: ${totalBoxes} boxes</span>
         <span class="selo selo-bom">${livres} Livre(s)</span>
         <span class="selo selo-info">${ocupadosExec} Em Execução</span>

@@ -78,7 +78,7 @@
 
       return `
         <div class="card card-box" style="${bgStyle};padding:12px;border-radius:8px">
-          <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="acoes-barra-entre">
             <span style="font-weight:700;font-size:13px">${esc(b.codigo)}</span>
             <span style="font-size:11px;font-weight:600;color:${statusColor}">${statusLabel}</span>
           </div>
@@ -168,7 +168,7 @@
             <label for="txt-motivo-transf" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Motivo da Transferência:</label>
             <input type="text" id="txt-motivo-transf" class="form-input" placeholder="Ex: Molas arqueadas; transferido para alinhamento" style="width:100%">
           </div>
-          <div style="display:flex;justify-content:flex-end;gap:8px">
+          <div class="acoes-barra-fim">
             <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>
             <button class="btn btn-primario" onclick="transferirVeiculoBoxAction('${esc(osIdAtual)}')">Confirmar Transferência</button>
           </div>
@@ -179,7 +179,7 @@
               ${opcoesOS || '<option value="">Nenhuma OS disponível para alocação</option>'}
             </select>
           </div>
-          <div style="display:flex;justify-content:flex-end;gap:8px">
+          <div class="acoes-barra-fim">
             <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>
             <button class="btn btn-primario" onclick="alocarVeiculoBoxAction('${esc(boxAlvo.id)}')">Confirmar Alocação</button>
           </div>
@@ -215,7 +215,7 @@
           <textarea id="txt-gargalo-obs" class="form-input" rows="2" style="width:100%" placeholder="Ex: Grampos 1 polegada encomendados do fornecedor"></textarea>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="acoes-barra-fim">
           <button class="btn btn-outline" onclick="fecharModalGenerico()">Cancelar</button>
           <button class="btn btn-primario" style="background:#dc2626" onclick="registrarGargaloParadaAction('${esc(osId)}', '${esc(boxId)}')">Registrar Gargalo</button>
         </div>

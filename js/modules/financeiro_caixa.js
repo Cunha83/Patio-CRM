@@ -86,7 +86,7 @@ function blocoFluxoCaixa() {
       <div style="font-weight:700;font-size:15px">Extrato e Movimentação de Caixa</div>
       <div class="mini">Saldo Atual: <b style="color:var(--verde)">${brl(saldoCaixa())}</b></div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="acoes-barra">
       <button class="btn btn-secundario" data-act="exportar-csv-financeiro" style="font-size:13px;padding:6px 14px" title="Exportar movimentações em CSV auditado com assinatura SHA-256">📥 Exportar CSV Auditado</button>
       <button class="btn btn-secundario" onclick="abrirBoletimFechamentoModal()" style="font-size:13px;padding:6px 14px">📜 Boletim de Fechamento</button>
       <button class="btn btn-primario" data-act="novo-mov" style="font-size:13px;padding:6px 14px">${ico('mais', 14)} Lançar Movimento Avulso</button>

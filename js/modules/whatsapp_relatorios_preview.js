@@ -54,7 +54,7 @@ function blocoRelatorioAdmin() {
           <h3 style="font-size:16px;font-weight:700;margin:0">Roteamento por Grupos & Relatórios Matinais</h3>
           <div class="mini" style="margin-top:2px">Configuração dos 2 grupos de WhatsApp (Administração vs Operação) e envio matinal às 07:30</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="acoes-barra">
           <button class="btn btn-secundario" data-act="ver-imagem-preview" style="font-size:12px;padding:5px 10px">
             🖼️ Ver Imagem JPG
           </button>
