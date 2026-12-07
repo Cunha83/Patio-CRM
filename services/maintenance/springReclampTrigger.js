@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Gatilho Operacional de Reaperto de Grampos de Mola (D+7 / 500 km)
+ * TorqOS — Gatilho Operacional de Reaperto de Grampos de Mola (D+7 / 500 km)
  * Submódulo de Linha Pesada (< 200 linhas).
  */
 
@@ -72,7 +72,7 @@ function formatarMensagemWhatsAppReaperto({
   const kmTexto = kmEstimado ? ` (aproximadamente ${kmEstimado.toLocaleString('pt-BR')} km)` : '';
 
   return (
-`🚛 *Aviso de Segurança e Garantia — Pátio CRM*
+`🚛 *Aviso de Segurança e Garantia — TorqOS*
 
 Olá, *${clienteNome}*!
 
@@ -87,7 +87,7 @@ O assentamento inicial das lâminas de mola é natural e o reaperto evita a queb
 ⏱️ Tempo estimado no pátio: *20 minutos*.
 
 Aguardamos você para garantir sua viagem segura!
-_Pátio CRM — Gestão de Oficina Pesada_`
+_TorqOS — Gestão de Oficina Pesada_`
   );
 }
 

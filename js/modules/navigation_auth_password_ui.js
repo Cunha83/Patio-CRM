@@ -1,5 +1,5 @@
 /* Submódulo de Troca/Recuperação de Senha e Indicador de Força: navigation_auth_password_ui.js */
-/* Pátio-CRM — UI acessível e segura conforme padrões OWASP / Modern Web (< 220 linhas) */
+/* TorqOS — UI acessível e segura conforme padrões OWASP / Modern Web (< 220 linhas) */
 
 function toggleVisibilidadeSenha(inputId, btnEl) {
   const input = document.getElementById(inputId);

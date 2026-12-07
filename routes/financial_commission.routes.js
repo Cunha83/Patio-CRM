@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Rotas Especializadas de Comissões de Mecânicos
+ * TorqOS — Rotas Especializadas de Comissões de Mecânicos
  * Sub-roteador financeiro (< 80 linhas).
  */
 

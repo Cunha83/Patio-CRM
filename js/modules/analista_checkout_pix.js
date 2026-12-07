@@ -1,7 +1,7 @@
 /**
  * Módulo: analista_checkout_pix.js
  * Modal e operações de checkout Pix em tempo real integrado ao financeiro.
- * Arquitetura Modular Pátio-CRM (< 350 linhas).
+ * Arquitetura Modular TorqOS (< 350 linhas).
  */
 
 async function abrirModalCheckoutPix(osId, valor, cliente) {

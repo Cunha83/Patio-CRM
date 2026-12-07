@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Cálculo e Rateio Tributário de Alta Precisão
+ * TorqOS — Motor de Cálculo e Rateio Tributário de Alta Precisão
  * Suporte a NF-e (Modelo 55), NFS-e (Serviços Mecânicos LC 116/2003) e Reforma Tributária (IVA Dual 2026).
  *
  * Fachada Modular (< 150 linhas).

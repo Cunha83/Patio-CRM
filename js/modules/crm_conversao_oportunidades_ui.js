@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — UI de Conversão de Demanda Reprimida & Fila Ativa de Follow-up
+ * TorqOS — UI de Conversão de Demanda Reprimida & Fila Ativa de Follow-up
  * Módulo de interface (< 250 linhas) para operação comercial B2B.
  */
 

@@ -1,6 +1,6 @@
 /**
  * Módulo: app_sync_auth.js
- * Pátio-CRM — Sincronização em Tempo Real, Autenticação JWT/Cookie e Status de Conexão
+ * TorqOS — Sincronização em Tempo Real, Autenticação JWT/Cookie e Status de Conexão
  * Arquitetura Modular (< 350 linhas).
  */
 

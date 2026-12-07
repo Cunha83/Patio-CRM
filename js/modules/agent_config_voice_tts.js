@@ -1,5 +1,5 @@
 /* Submódulo de Seleção de Voz e TTS do Assistente: agent_config_voice_tts.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
 
 function popularSelectVozesModal(selectId = 'modal-cfg-ass-voz') {
   const sel = document.getElementById(selectId);

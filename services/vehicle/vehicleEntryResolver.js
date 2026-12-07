@@ -52,7 +52,7 @@ async function resolverVeiculoECliente({ placa, clienteNome, clienteFone, textoO
     );
 
     if (!veiculo) {
-      console.log(`[Pátio CRM] Placa ${placaLimpa} não cadastrada internamente. Iniciando consulta online...`);
+      console.log(`[TorqOS] Placa ${placaLimpa} não cadastrada internamente. Iniciando consulta online...`);
       const dadosOnline = await consultarDadosVeiculoOnline(placaLimpa, targetState?.cfg);
 
       let cliente = targetState.clientes.find(c =>
@@ -86,10 +86,10 @@ async function resolverVeiculoECliente({ placa, clienteNome, clienteFone, textoO
       };
       targetState.veiculos.push(veiculo);
       statusCadastro = `🆕 *Veículo Cadastrado:* ${veiculo.marca} ${veiculo.modelo} (${dadosOnline.origem})`;
-      console.log(`[Pátio CRM] Veículo ${placaLimpa} cadastrado com sucesso via ${dadosOnline.origem}.`);
+      console.log(`[TorqOS] Veículo ${placaLimpa} cadastrado com sucesso via ${dadosOnline.origem}.`);
     } else {
       statusCadastro = `🔎 *Cadastro Interno:* Veículo já localizado na base de dados (${veiculo.marca || ''} ${veiculo.modelo || ''})`;
-      console.log(`[Pátio CRM] Placa ${placaLimpa} já existente no cadastro interno.`);
+      console.log(`[TorqOS] Placa ${placaLimpa} já existente no cadastro interno.`);
     }
   }
 

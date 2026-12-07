@@ -192,7 +192,7 @@ function gerarRelatorioFechamentoCaixaWhatsApp(state, options = {}) {
     || apurarPreviaFechamentoCaixaDiario(state, options);
 
   let msg = `📊 *Boletim de Fechamento de Caixa — ${dataCaixa}*\n`;
-  msg += `🏢 Pátio-CRM Gestão Financeira\n\n`;
+  msg += `🏢 TorqOS Gestão Financeira\n\n`;
   msg += `💵 Saldo Inicial: R$ ${(fechamento.saldoInicialInformado || 0).toFixed(2)}\n`;
   msg += `🟢 Entradas no Dia: R$ ${(fechamento.totalEntradasDia || 0).toFixed(2)}\n`;
   msg += `   • PIX: R$ ${(fechamento.detalhamentoMeios?.PIX || 0).toFixed(2)}\n`;

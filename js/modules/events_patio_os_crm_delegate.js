@@ -1,6 +1,6 @@
 /**
  * Módulo: events_patio_os_crm_delegate.js
- * Pátio-CRM — Handlers Delegados de CRM, Orçamentos Parciais e Apontamento de Pátio
+ * TorqOS — Handlers Delegados de CRM, Orçamentos Parciais e Apontamento de Pátio
  * Arquitetura Modular (< 250 linhas).
  */
 

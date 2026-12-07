@@ -1,5 +1,5 @@
 /* Submódulo de Autenticação, Onboarding e Sessão na UI: navigation_auth_ui.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/navigation.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/navigation.js (< 350 linhas) */
 
 function renderOnboardingBanner() {
   if (S.cfg && S.cfg.onboardingConcluido) return '';

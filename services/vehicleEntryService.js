@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Fluxo Completo de Entrada de Veículo e Abertura de OS
+ * TorqOS — Fluxo Completo de Entrada de Veículo e Abertura de OS
  * Fachada Modular (< 60 linhas).
  *
  * Submódulos:

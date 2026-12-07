@@ -1,6 +1,6 @@
 /**
  * Módulo: fiscal_xml_distribuicao_ui.js
- * Pátio-CRM — Interface da Aba "XMLs Recebidos (Contra CNPJ)" no Módulo Fiscal SPA
+ * TorqOS — Interface da Aba "XMLs Recebidos (Contra CNPJ)" no Módulo Fiscal SPA
  * Arquitetura Modular (< 250 linhas).
  */
 

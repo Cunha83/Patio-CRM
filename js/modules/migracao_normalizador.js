@@ -1,5 +1,5 @@
 /* Submódulo Normalizador de Dados Externos (Sistemas Legados): migracao_normalizador.js */
-/* Pátio-CRM — Submódulo extraído de js/relatorios.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/relatorios.js (< 350 linhas) */
 
   function normalizarDadosExternos(texto, nomeArquivo) {
   const ext = (nomeArquivo || '').split('.').pop().toLowerCase();

@@ -1,6 +1,6 @@
 /**
  * Módulo: vendas_lote_acoes.js
- * Pátio-CRM — Detalhes, Ações em Lote, WhatsApp e Faturamento de Vendas
+ * TorqOS — Detalhes, Ações em Lote, WhatsApp e Faturamento de Vendas
  * Arquitetura Modular (< 350 linhas).
  */
 

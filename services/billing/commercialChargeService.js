@@ -81,7 +81,7 @@ async function emitirCobrancaComercialAsaas({
       billingType,
       value: valorNum,
       dueDate,
-      description: String(descricao || `Cobrança Pátio CRM (${referenciaId || tenantId})`).slice(0, 250),
+      description: String(descricao || `Cobrança TorqOS (${referenciaId || tenantId})`).slice(0, 250),
       externalReference: String(referenciaId || tenantId)
     }
   });

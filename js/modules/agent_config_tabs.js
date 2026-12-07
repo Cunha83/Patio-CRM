@@ -1,5 +1,5 @@
 /* Submódulo de Renderização de Abas Gerais de Configurações: agent_config_tabs.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
 
 function renderAbaGeral() {
   const cfg = S.cfg || {};

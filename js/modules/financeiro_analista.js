@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada: financeiro_analista.js
- * Pátio-CRM — Painel e Inteligência Financeira Veronica
+ * TorqOS — Painel e Inteligência Financeira Veronica
  * Arquitetura Modular (< 120 linhas).
  *
  * Delegações para submódulos especializados:

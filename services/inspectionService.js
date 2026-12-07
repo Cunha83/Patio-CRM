@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Serviço de Inspeção Técnica e Laudos de Pátio
+ * TorqOS — Serviço de Inspeção Técnica e Laudos de Pátio
  * Fachada Modular (< 50 lines).
  *
  * Submódulos:

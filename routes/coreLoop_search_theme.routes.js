@@ -24,7 +24,7 @@ router.get('/api/tenant/theme', async (req, res) => {
       success: true,
       theme: paleta,
       logo: state.cfg?.identidadeVisual?.logo || null,
-      empresa: state.cfg?.empresa || 'Pátio CRM'
+      empresa: state.cfg?.empresa || 'TorqOS'
     });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });

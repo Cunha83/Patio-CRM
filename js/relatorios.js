@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada de Relatórios: relatorios.js
- * Pátio-CRM — Central de Relatórios Enterprise e Exportações
+ * TorqOS — Central de Relatórios Enterprise e Exportações
  * Arquitetura Modular (< 350 linhas).
  *
  * Submódulos especializados em js/modules/:

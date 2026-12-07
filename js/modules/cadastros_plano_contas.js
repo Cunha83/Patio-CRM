@@ -1,6 +1,6 @@
 /**
  * Módulo: cadastros_plano_contas.js
- * Pátio-CRM — Estrutura Contábil da Oficina: Visualização em Árvore e Folha de Conta
+ * TorqOS — Estrutura Contábil da Oficina: Visualização em Árvore e Folha de Conta
  * Arquitetura Modular (< 350 linhas).
  */
 

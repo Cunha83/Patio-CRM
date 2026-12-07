@@ -1,5 +1,5 @@
 /* Submódulo de Modais de Criação e Edição de Funcionários: agent_config_usuarios_modals.js */
-/* Pátio-CRM — Extraído de js/modules/agent_config_usuarios.js (< 220 linhas) */
+/* TorqOS — Extraído de js/modules/agent_config_usuarios.js (< 220 linhas) */
 
 const ROLE_OPTIONS_OFICINA = [
   ['vendedor', '💼 Consultor / Vendedor'],

@@ -14,7 +14,7 @@ const financialEngine = require('../services/financialEngine');
 const { notificarEventoCaixaWhatsApp } = require('../services/reportGenerationService');
 
 /**
- * Pátio CRM — Rotas de Faturamento, Cobrança e Liberação de OS
+ * TorqOS — Rotas de Faturamento, Cobrança e Liberação de OS
  * Sub-router extraído de routes/financial.routes.js (< 350 linhas)
  */
 

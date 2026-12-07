@@ -12,6 +12,23 @@ const { migrarSchemaEstado } = require('../lib/repository/migration');
 const { metrics } = require('../lib/metrics');
 
 
+function redactSensitiveCfg(filteredState) {
+  if (filteredState?.cfg && typeof filteredState.cfg === 'object') {
+    delete filteredState.cfg.apiKeyExterna;
+    delete filteredState.cfg.apiKey;
+    delete filteredState.cfg.asaasApiKey;
+    delete filteredState.cfg.geminiApiKey;
+    delete filteredState.cfg.token;
+    if (filteredState.cfg.smtp && typeof filteredState.cfg.smtp === 'object') {
+      filteredState.cfg.smtp = { ...filteredState.cfg.smtp };
+      if (filteredState.cfg.smtp.pass) {
+        filteredState.cfg.smtp.passConfigured = true;
+      }
+      delete filteredState.cfg.smtp.pass;
+    }
+  }
+}
+
 router.get('/api/estado', async (req, res) => {
   try {
     await enqueueWrite(async () => {});
@@ -20,13 +37,7 @@ router.get('/api/estado', async (req, res) => {
       state.versao = 0;
     }
     const filteredState = filterStateByRole(state || {}, req.securityContext);
-    if (filteredState?.cfg && typeof filteredState.cfg === 'object') {
-      delete filteredState.cfg.apiKeyExterna;
-      delete filteredState.cfg.apiKey;
-      delete filteredState.cfg.asaasApiKey;
-      delete filteredState.cfg.geminiApiKey;
-      delete filteredState.cfg.token;
-    }
+    redactSensitiveCfg(filteredState);
     if (req.securityContext) {
       filteredState.user = {
         id: req.securityContext.userId || req.securityContext.actorId,
@@ -65,6 +76,7 @@ router.post('/api/estado', async (req, res) => {
       return res.status(result.status || 400).json(result);
     }
     const filteredState = filterStateByRole(result.state, req.securityContext);
+    redactSensitiveCfg(filteredState);
     if (req.securityContext) {
       filteredState.user = {
         id: req.securityContext.userId || req.securityContext.actorId,

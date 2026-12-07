@@ -14,7 +14,7 @@ const financialEngine = require('../services/financialEngine');
 const { notificarEventoCaixaWhatsApp } = require('../services/reportGenerationService');
 
 /**
- * Pátio CRM — Rotas de Tesouraria, Sangria, Suprimento e Estornos
+ * TorqOS — Rotas de Tesouraria, Sangria, Suprimento e Estornos
  * Sub-router extraído de routes/financial.routes.js (< 350 linhas)
  */
 

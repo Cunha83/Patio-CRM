@@ -1,5 +1,5 @@
 /* Submódulo de Busca Global Omnibox: navigation_busca.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/navigation.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/navigation.js (< 350 linhas) */
 
 function executarBuscaGlobal(termo) {
   if (!termo || !termo.trim()) return;

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Governança Orçamentária de Centros de Custo B2B
+ * TorqOS — Governança Orçamentária de Centros de Custo B2B
  * Submódulo de regras orçamentárias, limites mensais e apuração de consumo.
  */
 

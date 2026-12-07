@@ -116,7 +116,7 @@ function gerarRelatorioExecutivo(state = {}, options = {}) {
 
   texto +=
 `════════════════════════════
-_📱 Relatório gerado automaticamente pelo Pátio CRM._
+_📱 Relatório gerado automaticamente pelo TorqOS._
 _💡 Comandos rápidos para admin: *!relatorio*, *!caixa* ou *!patio*_`;
 
   return {

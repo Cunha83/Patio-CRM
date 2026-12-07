@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Aprovação Parcial de Orçamentos e CRM de Demanda Reprimida
+ * TorqOS — Motor de Aprovação Parcial de Orçamentos e CRM de Demanda Reprimida
  * Arquitetura Modular (< 300 linhas).
  */
 

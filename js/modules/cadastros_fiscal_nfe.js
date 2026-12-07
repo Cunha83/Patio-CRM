@@ -1,6 +1,6 @@
 /**
  * Módulo: cadastros_fiscal_nfe.js
- * Pátio-CRM — Central Fiscal: NF-e, NFC-e, NFS-e, MDF-e, Transmissão SEFAZ e Certificados A1
+ * TorqOS — Central Fiscal: NF-e, NFC-e, NFS-e, MDF-e, Transmissão SEFAZ e Certificados A1
  * Arquitetura Modular (< 350 linhas).
  */
 

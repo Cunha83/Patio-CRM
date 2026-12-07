@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Ações Interativas de Produtividade de Pátio e Apontamento
+ * TorqOS — Ações Interativas de Produtividade de Pátio e Apontamento
  * Módulo de handlers e comunicação REST (< 200 linhas).
  */
 

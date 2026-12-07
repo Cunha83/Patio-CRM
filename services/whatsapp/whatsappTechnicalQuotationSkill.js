@@ -120,7 +120,7 @@ function gerarPreOrcamentoRapidoSuspensao(state, payload = {}) {
   const margemPercentual = valorTotal > 0 ? +((lucroBruto / valorTotal) * 100).toFixed(1) : 0;
 
   // Formatação de resposta humanizada para WhatsApp
-  let msgWpp = `📋 *Pré-Orçamento Técnico Pátio-CRM*\n🚛 Veículo: *${placa || 'A Definir'}* (${modeloVeiculo})\n👤 Cliente: *${clienteNome}*\n\n*Itens Orçados:*\n`;
+  let msgWpp = `📋 *Pré-Orçamento Técnico TorqOS*\n🚛 Veículo: *${placa || 'A Definir'}* (${modeloVeiculo})\n👤 Cliente: *${clienteNome}*\n\n*Itens Orçados:*\n`;
   for (const i of itensCalculados) {
     const statusDisp = i.tipo === 'peca' ? (i.disponivelProntaEntrega ? '✅ Em Estoque' : '⏳ Sob Encomenda') : '🔧 Mão de Obra';
     const precoUnitStr = i.precoUnitarioOrcado ? ` (R$ ${i.precoUnitarioOrcado.toFixed(2)}/un)` : '';

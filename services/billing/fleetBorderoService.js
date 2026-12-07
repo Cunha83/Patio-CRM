@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Serviço de Gestão e Fechamento em Lote de Frotas (Borderô)
+ * TorqOS — Serviço de Gestão e Fechamento em Lote de Frotas (Borderô)
  * Arquitetura Modular (< 250 linhas).
  */
 

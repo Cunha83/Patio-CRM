@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada de Navegação: navigation.js
- * Pátio-CRM — Casca Executiva Enxuta (Sidebar Industrial, Topbar Unificada & Breadcrumb)
+ * TorqOS — Casca Executiva Enxuta (Sidebar Industrial, Topbar Unificada & Breadcrumb)
  * Arquitetura Modular (< 350 linhas).
  *
  * Submódulos especializados em js/modules/:
@@ -122,7 +122,7 @@ function renderNav() {
   </div>
 
   <div class="nav-rodape">
-    <div class="mini nav-versao">Pátio CRM v2.5</div>
+    <div class="mini nav-versao">TorqOS v2.5</div>
     <div id="status-salvo" class="nav-status-salvo">● Salvo localmente</div>
   </div>`;
 
@@ -212,7 +212,7 @@ function renderTopo(roleOverride) {
     configuracoes: { grupo: 'Configurações', tit: 'Configurações da Oficina', icone: 'cfg', novo: 'salvar-cfg', novoLabel: 'Salvar Configurações' }
   };
 
-  const infoAtual = titulos[v] || { grupo: 'Sistema', tit: 'Pátio CRM', icone: 'patio', novo: 'nova-os', novoLabel: '+ Nova OS' };
+  const infoAtual = titulos[v] || { grupo: 'Sistema', tit: 'TorqOS', icone: 'patio', novo: 'nova-os', novoLabel: '+ Nova OS' };
   const cfg = S.cfg || {};
   const logoSrc = (cfg.identidadeVisual && (cfg.identidadeVisual.logoUrl || cfg.identidadeVisual.logo)) || cfg.logoEmpresa;
   const empresaNome = cfg.empresa || 'PÁTIO DIESEL';

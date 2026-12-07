@@ -1,6 +1,6 @@
 /**
  * Módulo: events_sistema_config.js
- * Pátio-CRM — Handlers de Eventos: Sistema, Onboarding, Configurações, Logos, Backups e Migração
+ * TorqOS — Handlers de Eventos: Sistema, Onboarding, Configurações, Logos, Backups e Migração
  * Arquitetura Modular (< 350 linhas).
  */
 

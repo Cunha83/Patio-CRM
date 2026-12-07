@@ -1,5 +1,5 @@
 /* Submódulo de Identidade Visual, Motor Camaleão e Integrações API: agent_config_brand.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
 
 /* =====================================================================
    PÁTIO CRM — SUPER-MENU DE CONFIGURAÇÕES ENTERPRISE (12 ABAS)
@@ -89,7 +89,7 @@ function restaurarCoresPadrao() {
   }
   if (typeof salvar === 'function') salvar(); else if (typeof salvarLocal === 'function') salvarLocal();
   render();
-  torrar('Paleta restaurada para o padrão Pátio CRM!', 'sucesso');
+  torrar('Paleta restaurada para o padrão TorqOS!', 'sucesso');
 }
 
 function salvarConfigGeralForm() {

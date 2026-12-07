@@ -14,7 +14,7 @@ const financialEngine = require('../services/financialEngine');
 const { notificarEventoCaixaWhatsApp } = require('../services/reportGenerationService');
 
 /**
- * Pátio CRM — Rotas de Checklist de Veículos em OS
+ * TorqOS — Rotas de Checklist de Veículos em OS
  * Sub-router extraído de routes/financial.routes.js (< 350 linhas)
  */
 

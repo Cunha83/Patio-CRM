@@ -1,6 +1,6 @@
 /**
  * Módulo: events_estoque_compras.js
- * Pátio-CRM — Handlers de Eventos: Peças, Almoxarifado, Entrada de Notas XML e OCR
+ * TorqOS — Handlers de Eventos: Peças, Almoxarifado, Entrada de Notas XML e OCR
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -257,7 +257,7 @@ const PatioVoz = (function () {
       const genero = voiceGender || assCfg.voiceGender || 'female';
       const artigo = genero === 'male' ? 'o' : 'a';
       const pronto = genero === 'male' ? 'pronto' : 'pronta';
-      const frase = text || `Olá! Eu sou ${artigo} ${nome}, seu assistente inteligente no Pátio CRM. A voz foi configurada com sucesso e estou ${pronto} para ajudar a sua oficina!`;
+      const frase = text || `Olá! Eu sou ${artigo} ${nome}, seu assistente inteligente no TorqOS. A voz foi configurada com sucesso e estou ${pronto} para ajudar a sua oficina!`;
       return this.speak({
         text: frase,
         gender: genero,

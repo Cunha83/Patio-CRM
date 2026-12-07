@@ -1,6 +1,6 @@
 /**
  * services/financialAnalystService.js
- * Fachada principal (Facade / Re-export) do subsistema financeiro e analítico do Pátio-CRM.
+ * Fachada principal (Facade / Re-export) do subsistema financeiro e analítico do TorqOS.
  * Garante compatibilidade retroativa total (Zero Breaking Changes) com os contratos públicos.
  * Todas as implementações de domínio residem em submódulos coesos em ./financial/ (< 350 linhas).
  */

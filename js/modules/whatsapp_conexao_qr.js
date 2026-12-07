@@ -85,7 +85,7 @@ function folhaConectarWpp() {
     <div class="entre" style="border-bottom:1px solid var(--aco-150);padding-bottom:10px;margin-bottom:14px">
       <div>
         <h3 style="font-size:17px;font-weight:700">📱 WhatsApp Web & Agente IA</h3>
-        <div class="mini">Servidor Central Pátio CRM</div>
+        <div class="mini">Servidor Central TorqOS</div>
       </div>
       <button class="btn-fechar" data-act="fechar">${ico('x', 18)}</button>
     </div>

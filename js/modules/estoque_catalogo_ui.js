@@ -1,6 +1,6 @@
 /**
  * Módulo: estoque_catalogo_ui.js
- * Pátio-CRM — Catálogo, Filtros, Indicadores e Tabela do Almoxarifado
+ * TorqOS — Catálogo, Filtros, Indicadores e Tabela do Almoxarifado
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -2,7 +2,7 @@
 
 /**
  * routes/fiscal_distribuicao_nfe.routes.js
- * Pátio-CRM — Endpoints REST para Distribuição DF-e e Importação de XMLs contra CNPJ Ativo
+ * TorqOS — Endpoints REST para Distribuição DF-e e Importação de XMLs contra CNPJ Ativo
  * Arquitetura Modular (< 150 linhas).
  */
 

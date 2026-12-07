@@ -124,7 +124,7 @@ class AsaasProviderAdapter extends PaymentProviderAdapter {
       value: Number(price),
       nextDueDate,
       cycle: billingCycle === 'anual' ? 'ANNUALLY' : 'MONTHLY',
-      description: `Assinatura Pátio CRM — Plano ${String(plan).toUpperCase()}`,
+      description: `Assinatura TorqOS — Plano ${String(plan).toUpperCase()}`,
       externalReference: customerId
     };
 
@@ -165,7 +165,7 @@ class AsaasProviderAdapter extends PaymentProviderAdapter {
       billingType: paymentMethod === 'boleto' ? 'BOLETO' : (paymentMethod === 'pix' ? 'PIX' : 'CREDIT_CARD'),
       value: totalAmount,
       dueDate,
-      description: `Ativação Pátio CRM — Plano ${String(plan).toUpperCase()} (${tenantId})`,
+      description: `Ativação TorqOS — Plano ${String(plan).toUpperCase()} (${tenantId})`,
       externalReference: tenantId
     };
 
@@ -229,7 +229,7 @@ class AsaasProviderAdapter extends PaymentProviderAdapter {
       method: 'PUT',
       body: {
         value: Number(price),
-        description: `Assinatura Pátio CRM — Plano ${String(newPlan).toUpperCase()}`
+        description: `Assinatura TorqOS — Plano ${String(newPlan).toUpperCase()}`
       }
     });
     return {

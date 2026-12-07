@@ -1,6 +1,6 @@
 /**
  * Módulo: cadastros_formas_pgto.js
- * Pátio-CRM — Gestão de Formas de Pagamento Aceitas (PDV, OS e Financeiro)
+ * TorqOS — Gestão de Formas de Pagamento Aceitas (PDV, OS e Financeiro)
  * Arquitetura Modular (< 350 linhas).
  */
 

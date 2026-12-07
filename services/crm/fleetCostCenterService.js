@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Gestão de Centros de Custo B2B e Hierarquia Corporativa de Frotas
+ * TorqOS — Gestão de Centros de Custo B2B e Hierarquia Corporativa de Frotas
  * Arquitetura Modular (< 280 linhas).
  */
 

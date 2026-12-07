@@ -94,7 +94,7 @@ async function tratarMensagemWhatsApp(msg, wppClient) {
     }
     if (responderApenasGrupos) return;
     if (!isSenderAdmin) {
-      await responderMensagem(msg, 'Olá! Sou o assistente do Pátio CRM. No momento, o atendimento automatizado está disponível apenas para motoristas e clientes com veículos em serviço ou administradores autorizados. Para mais informações, entre em contato diretamente com a nossa recepção.', wppClient, targetChatId);
+      await responderMensagem(msg, 'Olá! Sou o assistente do TorqOS. No momento, o atendimento automatizado está disponível apenas para motoristas e clientes com veículos em serviço ou administradores autorizados. Para mais informações, entre em contato diretamente com a nossa recepção.', wppClient, targetChatId);
       await auditarComandoWhatsApp({ tenantId: tenantKey, numero: normalizePhone(fromNumber) || fromNumber, comando: msg.body || (msg.hasMedia ? '[midia]' : ''), resultado: 'recusado_nao_autorizado', detalhes: { motivo: 'numero_desconhecido' } });
       return;
     }
@@ -142,11 +142,11 @@ async function tratarMensagemWhatsApp(msg, wppClient) {
         state: tenantState,
         aiClient: ai
       });
-      await responderMensagem(msg, resVoz.resposta || 'Áudio processado pelo Pátio CRM.', wppClient, targetChatId);
+      await responderMensagem(msg, resVoz.resposta || 'Áudio processado pelo TorqOS.', wppClient, targetChatId);
       await registrarIdempotencia(msgId);
       return;
     } catch (_) {
-      await responderMensagem(msg, '🎙️ *Áudio recebido no Pátio CRM!*\n\nNão consegui transcrever a gravação de voz com clareza no momento. Você pode repetir ou enviar o comando por texto (ex: *Abrir OS placa ABC1234*)?', wppClient, targetChatId);
+      await responderMensagem(msg, '🎙️ *Áudio recebido no TorqOS!*\n\nNão consegui transcrever a gravação de voz com clareza no momento. Você pode repetir ou enviar o comando por texto (ex: *Abrir OS placa ABC1234*)?', wppClient, targetChatId);
       return;
     }
   }
@@ -271,21 +271,21 @@ async function tratarMensagemWhatsApp(msg, wppClient) {
     }
 
     if (base64Image) {
-      const resposta = `📸 *Foto recebida no Pátio CRM!*\n\nNão consegui identificar o documento ou a placa do caminhão com nitidez.\n\nVocê pode enviar:\n• 📋 *Foto de Pedido de Compra / Orçamento*\n• 🧾 *Foto ou DANFE de Nota Fiscal (NF-e)*\n• 💸 *Comprovante de Pagamento (Pix / Boleto / TED)*\n• 🚛 *Foto da Placa do Caminhão (Ex: ABC1D23)*`;
+      const resposta = `📸 *Foto recebida no TorqOS!*\n\nNão consegui identificar o documento ou a placa do caminhão com nitidez.\n\nVocê pode enviar:\n• 📋 *Foto de Pedido de Compra / Orçamento*\n• 🧾 *Foto ou DANFE de Nota Fiscal (NF-e)*\n• 💸 *Comprovante de Pagamento (Pix / Boleto / TED)*\n• 🚛 *Foto da Placa do Caminhão (Ex: ABC1D23)*`;
       await responderMensagem(msg, resposta, wppClient, targetChatId);
       await registrarIdempotencia(msgId);
       return;
     }
 
     if (isSaudacao) {
-      const saudacao = `Olá! Sou o assistente virtual do *Pátio CRM* 🚛⚙️\n\nComo posso ajudar você hoje?\n1️⃣ *Para abrir uma OS:* Digite *Abrir OS placa ABC1234* ou envie a foto da placa.\n2️⃣ *Para consultar status:* Digite *Status placa ABC1234*.\n3️⃣ *Para incluir serviços:* Digite *Inclua [serviço]*.\n4️⃣ *Para ver a ocupação:* Digite *!patio*`;
+      const saudacao = `Olá! Sou o assistente virtual do *TorqOS* 🚛⚙️\n\nComo posso ajudar você hoje?\n1️⃣ *Para abrir uma OS:* Digite *Abrir OS placa ABC1234* ou envie a foto da placa.\n2️⃣ *Para consultar status:* Digite *Status placa ABC1234*.\n3️⃣ *Para incluir serviços:* Digite *Inclua [serviço]*.\n4️⃣ *Para ver a ocupação:* Digite *!patio*`;
       await responderMensagem(msg, saudacao, wppClient, targetChatId);
       await registrarIdempotencia(msgId);
       return;
     }
 
     if (!isGroup && !responderApenasGrupos) {
-      await responderMensagem(msg, `Mensagem recebida no *Pátio CRM*! 🚛\n\n• Digite *!ajuda* para ver todos os comandos disponíveis.\n• Digite *!relatorio* para o relatório executivo matinal.\n• Digite *!caixa* para a posição financeira.`, wppClient, targetChatId);
+      await responderMensagem(msg, `Mensagem recebida no *TorqOS*! 🚛\n\n• Digite *!ajuda* para ver todos os comandos disponíveis.\n• Digite *!relatorio* para o relatório executivo matinal.\n• Digite *!caixa* para a posição financeira.`, wppClient, targetChatId);
       await registrarIdempotencia(msgId);
     }
   } catch (localErr) {

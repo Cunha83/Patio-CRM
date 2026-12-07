@@ -1,5 +1,5 @@
 /* Submódulo de Parsing e Validação de CSV Universal: migracao_parser_csv.js */
-/* Pátio-CRM — Submódulo extraído de js/relatorios.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/relatorios.js (< 350 linhas) */
 
    /* Central de Migração e Importação de Sistemas */
 window._dadosMigracao = null;

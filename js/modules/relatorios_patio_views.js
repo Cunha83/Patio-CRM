@@ -1,6 +1,6 @@
 /**
  * Módulo: relatorios_patio_views.js
- * Pátio-CRM — Views Dinâmicas dos Relatórios Operacionais e de Pátio
+ * TorqOS — Views Dinâmicas dos Relatórios Operacionais e de Pátio
  * Arquitetura Modular (< 300 linhas).
  */
 

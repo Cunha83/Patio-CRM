@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada de Configurações: agent_config.js
- * Pátio-CRM — Configurações Gerais da Oficina, Assistente IA e Usuários
+ * TorqOS — Configurações Gerais da Oficina, Assistente IA e Usuários
  * Arquitetura Modular (< 350 linhas).
  *
  * Submódulos especializados em js/modules/:

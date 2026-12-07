@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Cálculo Analítico de Borderô de Frotas
+ * TorqOS — Motor de Cálculo Analítico de Borderô de Frotas
  * Arquitetura Modular (< 250 linhas).
  */
 

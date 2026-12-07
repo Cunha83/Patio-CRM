@@ -1,6 +1,6 @@
 /**
  * Módulo: events_financeiro_caixa.js
- * Pátio-CRM — Handlers de Eventos: Gestão Financeira, Títulos, Tesouraria, Caixa e Extratos
+ * TorqOS — Handlers de Eventos: Gestão Financeira, Títulos, Tesouraria, Caixa e Extratos
  * Arquitetura Modular (< 350 lines).
  */
 

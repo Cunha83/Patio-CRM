@@ -101,7 +101,7 @@ volumes:
   redis_data:
 `;
 
-  const envExample = `# Configurações de Produção Pátio-CRM
+  const envExample = `# Configurações de Produção TorqOS
 PORT=3000
 NODE_ENV=production
 EVOLUTION_API_URL=http://localhost:${portaEvolution}

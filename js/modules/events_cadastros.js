@@ -1,6 +1,6 @@
 /**
  * Módulo: events_cadastros.js
- * Pátio-CRM — Handlers de Eventos: Cadastros de Clientes, Fornecedores, Mecânicos, Serviços e Matriz Fiscal
+ * TorqOS — Handlers de Eventos: Cadastros de Clientes, Fornecedores, Mecânicos, Serviços e Matriz Fiscal
  * Arquitetura Modular (< 350 linhas).
  */
 

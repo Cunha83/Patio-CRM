@@ -164,7 +164,7 @@ function gerarHTMLPainelIndicadores(state, options = {}) {
   </div>
 
   <div class="footer">
-    <div>Pátio CRM • Módulo de Gestão Especializado para Oficinas Pesadas & Diesel</div>
+    <div>TorqOS • Módulo de Gestão Especializado para Oficinas Pesadas & Diesel</div>
     <div>Relatório Gerencial Confidencial • Emitido via Servidor WhatsApp Web</div>
   </div>
 </body>

@@ -1,6 +1,6 @@
 /**
  * Módulo: events_financeiro_bordero.js
- * Pátio-CRM — Handlers de Eventos: Faturamento de Frotas (Borderô), Comissões e Espelho
+ * TorqOS — Handlers de Eventos: Faturamento de Frotas (Borderô), Comissões e Espelho
  * Arquitetura Modular (< 350 linhas).
  */
 

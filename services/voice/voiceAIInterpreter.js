@@ -4,7 +4,7 @@ const { safeJsonParse } = require('./voiceSecurity');
 const { interpretarPorRegras } = require('./voiceRulesInterpreter');
 
 function construirPromptIA(contextoInfo, catalogoServicos = [], catalogoPecas = []) {
-  return `Você é o Motor de Inteligência Operacional do Pátio CRM (gestão para oficinas mecânicas pesadas diesel e leves).
+  return `Você é o Motor de Inteligência Operacional do TorqOS (gestão para oficinas mecânicas pesadas diesel e leves).
 Sua missão é interpretar a fala natural de mecânicos, gerentes de pátio e proprietários da oficina (que muitas vezes falam informalmente, com gírias e as mãos na graxa) e transformá-la em uma AÇÃO ESTRUTURADA DE NEGÓCIO.
 
 CONTEXTO ATUAL DO OPERADOR:
@@ -136,7 +136,7 @@ async function interpretarComando({ input, context = {}, state = {}, aiClient = 
     return {
       intencao: 'falha_transcricao_audio',
       risco: 'baixo',
-      resposta_falada: '🎙️ *Áudio recebido no Pátio CRM!*\n\nNão foi possível transcrever a gravação de voz no momento. Por favor, envie o comando em texto (ex: *Abrir OS placa ABC1234*) ou envie a foto da placa do caminhão.'
+      resposta_falada: '🎙️ *Áudio recebido no TorqOS!*\n\nNão foi possível transcrever a gravação de voz no momento. Por favor, envie o comando em texto (ex: *Abrir OS placa ABC1234*) ou envie a foto da placa do caminhão.'
     };
   }
 

@@ -1,6 +1,6 @@
 /**
  * Módulo: cadastros_config_integracoes.js
- * Pátio-CRM — Configurações Gerais: Boletos, Réguas de Cobrança, Contas Caixa, Usuários e APIs
+ * TorqOS — Configurações Gerais: Boletos, Réguas de Cobrança, Contas Caixa, Usuários e APIs
  * Arquitetura Modular (< 350 linhas).
  */
 
@@ -28,7 +28,7 @@ function _garantirBoletosCfg() {
     bancoCodigo: '001', agencia: '', conta: '', carteira: '17', convenio: '',
     nossoNumeroInicial: 1, especie: 'DM', padraoCnab: 'CNAB 240',
     multaPct: 2, jurosMesPct: 1, diasProtesto: 0, hibridoPix: true,
-    instrucoes: 'Não receber após o vencimento sem atualização de encargos. Contato financeiro Pátio-CRM.'
+    instrucoes: 'Não receber após o vencimento sem atualização de encargos. Contato financeiro TorqOS.'
   }, S.cfg.boletos || {});
   return S.cfg.boletos;
 }

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Apontamento de Horas por Mecânico & Box
+ * TorqOS — Motor de Apontamento de Horas por Mecânico & Box
  * Módulo de rastreamento de execução real, pausas auditadas e índice de eficiência (< 300 linhas).
  */
 

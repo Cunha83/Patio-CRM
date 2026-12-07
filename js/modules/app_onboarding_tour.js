@@ -1,6 +1,6 @@
 /**
  * Módulo: app_onboarding_tour.js
- * Pátio-CRM — Configurações da Oficina, Guia de Implantação e Gráficos do Painel
+ * TorqOS — Configurações da Oficina, Guia de Implantação e Gráficos do Painel
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — UI de Produtividade de Pátio, Apontamento de Horas e Comissões
+ * TorqOS — UI de Produtividade de Pátio, Apontamento de Horas e Comissões
  * Módulo de templates visuais (< 250 linhas) para gestão de boxes, mecânicos e cronômetros.
  */
 

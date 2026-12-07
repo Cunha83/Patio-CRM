@@ -110,7 +110,7 @@ async function finalizarAberturaOS({
       state: targetState
     });
   } catch (err) {
-    console.error('[Pátio CRM] Erro na triagem inteligente de Pré-OS:', err);
+    console.error('[TorqOS] Erro na triagem inteligente de Pré-OS:', err);
   }
 
   const requerConfirmacao = triagemPreOS?.preOS?.status === 'aguardando_confirmacao' ||
@@ -287,7 +287,7 @@ ${blocoAlertaTecnico}
 📋 *Situação da OS:* ${boxLivre ? 'Em Execução no Box' : 'Na Fila de Espera'}${isSemPlaca ? ' (Pendência Cadastral: Sem Placa)' : ''}
 📅 *Entrada:* ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
 
-_Pátio CRM — Gestão de Oficina Pesada_`;
+_TorqOS — Gestão de Oficina Pesada_`;
 
   return { novaOS, veiculo, boxLivre, respostaWhatsApp };
 }

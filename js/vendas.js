@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada: vendas.js
- * Pátio-CRM — Módulo de Vendas (Produtos, Serviços Diretos & Devoluções de Balcão)
+ * TorqOS — Módulo de Vendas (Produtos, Serviços Diretos & Devoluções de Balcão)
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Fila Ativa de Follow-up de Demanda Reprimida e Histórico
+ * TorqOS — Fila Ativa de Follow-up de Demanda Reprimida e Histórico
  * Arquitetura Modular (< 200 linhas).
  */
 

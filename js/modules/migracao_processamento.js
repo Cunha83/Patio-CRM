@@ -62,7 +62,7 @@ function baixarArquivo(conteudo, nome, tipoMime) {
 }
 
 /* Submódulo de Processamento de Arquivos e Templates: migracao_processamento.js */
-/* Pátio-CRM — Submódulo extraído de js/relatorios.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/relatorios.js (< 350 linhas) */
 
 function baixarTemplateCSV(tipo) {
   let csv = '', nome = '';

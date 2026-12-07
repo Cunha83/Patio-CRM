@@ -115,7 +115,7 @@ class SupportRepository {
       const id = crypto.randomUUID();
       const now = new Date().toISOString();
       await this.run('INSERT INTO support_tickets(id,tenant_id,requester_id,create_key,ai_consent,created_at,updated_at) VALUES(?,?,?,?,?,?,?)', [id, owner.tenantId, owner.actorId, key, aiConsent ? 1 : 0, now, now]);
-      await this.append(id, 'assistant', 'Olá! Sou o assistente virtual de suporte do Pátio CRM. Posso orientar sobre o sistema ou abrir um atendimento humano. Conte em qual tela precisa de ajuda. Não envie senhas, documentos, dados bancários ou dados de terceiros.', { mode: 'welcome' });
+      await this.append(id, 'assistant', 'Olá! Sou o assistente virtual de suporte do TorqOS. Posso orientar sobre o sistema ou abrir um atendimento humano. Conte em qual tela precisa de ajuda. Não envie senhas, documentos, dados bancários ou dados de terceiros.', { mode: 'welcome' });
       return this.snapshot(await this.find(id, owner));
     });
   }

@@ -1,6 +1,6 @@
 /**
  * Submódulo: cadastros_colaboradores_form.js
- * Pátio-CRM — Formulário Cadastral Completo de Colaboradores e Mecânicos
+ * TorqOS — Formulário Cadastral Completo de Colaboradores e Mecânicos
  * Dossiê: Dados Pessoais, Endereço com CEP Automático e Documentação Profissional (CNH/CTPS)
  * Arquitetura Modular (< 350 linhas).
  */

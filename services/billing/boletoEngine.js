@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Boletos Bancários e Títulos Febraban & Pix Híbrido
+ * TorqOS — Motor de Boletos Bancários e Títulos Febraban & Pix Híbrido
  * Arquitetura Modular (< 260 linhas).
  */
 

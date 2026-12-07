@@ -1,5 +1,5 @@
 /* Submódulo de Ações Rápidas do Topo e Modais: navigation_actions.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/navigation.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/navigation.js (< 350 linhas) */
 
 function toggleDropdownNovo() {
   const el = document.getElementById('dropdown-novo-menu');
@@ -108,7 +108,7 @@ function abrirTutorialModulo(view) {
     fiscal: 'Dica Fiscal: Emita NF-e de peças ou NFS-e de mão de obra a partir de qualquer Ordem de Serviço concluída com um clique.',
     cadastros: 'Dica de Cadastros: Cadastre transportadores e fornecedores vinculando tags de segmento para acelerar emissões e orçamentos.'
   };
-  const msg = dicas[view] || 'Pátio CRM: Tecnologia inovadora para gestão completa e alta lucratividade em oficinas mecânicas pesadas.';
+  const msg = dicas[view] || 'TorqOS: Tecnologia inovadora para gestão completa e alta lucratividade em oficinas mecânicas pesadas.';
   if (typeof torrar === 'function') torrar(msg);
   else alert(msg);
 }

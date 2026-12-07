@@ -1,7 +1,7 @@
 /**
  * Módulo: analista_controles.js
  * Auditoria Gerencial e Controles Internos da Verônica.
- * Arquitetura Modular Pátio-CRM (< 350 linhas).
+ * Arquitetura Modular TorqOS (< 350 linhas).
  */
 
 function renderCardControlesVeronica(anomalias) {

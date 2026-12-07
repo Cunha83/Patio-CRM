@@ -103,14 +103,14 @@ async function processarMensagemTexto(msg, {
   // Fail-closed para JID @lid não resolvível ou número desconhecido tentando comando restrito
   if (!isGroupMsg && (isComandoEscrita || isComandoLeituraFinanceira)) {
     if (!rawSender) {
-      await msg.reply('Olá! Sou o assistente do Pátio CRM. No momento, o atendimento automatizado está disponível apenas para motoristas e clientes com veículos em serviço ou administradores autorizados. Para mais informações, entre em contato diretamente com a nossa recepção.');
+      await msg.reply('Olá! Sou o assistente do TorqOS. No momento, o atendimento automatizado está disponível apenas para motoristas e clientes com veículos em serviço ou administradores autorizados. Para mais informações, entre em contato diretamente com a nossa recepção.');
       await auditarComandoWhatsApp({ tenantId: tenantKey, numero: 'desconhecido', comando: textoMensagem, resultado: 'recusado_nao_autorizado', detalhes: { motivo: 'lid_nao_resolvivel' } });
       return true;
     }
     if (!remetenteEAdmin) {
       const perfilRemetente = await obterPerfilNumeroWhatsApp({ tenantKey, numero: senderNorm, tenantState });
       if (isComandoLeituraFinanceira || perfilRemetente.role === 'desconhecido') {
-        await msg.reply('Olá! Sou o assistente do Pátio CRM. No momento, o atendimento automatizado está disponível apenas para motoristas e clientes com veículos em serviço ou administradores autorizados. Para mais informações, entre em contato diretamente com a nossa recepção.');
+        await msg.reply('Olá! Sou o assistente do TorqOS. No momento, o atendimento automatizado está disponível apenas para motoristas e clientes com veículos em serviço ou administradores autorizados. Para mais informações, entre em contato diretamente com a nossa recepção.');
         await auditarComandoWhatsApp({ tenantId: tenantKey, numero: senderNorm, comando: textoMensagem, resultado: 'recusado_nao_autorizado', detalhes: { motivo: 'numero_desconhecido' } });
         return true;
       }

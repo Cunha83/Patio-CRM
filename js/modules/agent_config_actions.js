@@ -1,5 +1,5 @@
 /* Submódulo de Ações, Persistência e Briefing do Assistente: agent_config_actions.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
 
 
 async function salvarConfigAssistenteModal() {

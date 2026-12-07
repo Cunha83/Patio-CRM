@@ -1,5 +1,5 @@
 /* Submódulo de Interface da Folha de Importação de Sistemas: migracao_importador_ui.js */
-/* Pátio-CRM — Submódulo extraído de js/relatorios.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/relatorios.js (< 350 linhas) */
 
   function abrirImportadorSistemas() {
   window._dadosMigracao = null;

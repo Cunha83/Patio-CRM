@@ -32,7 +32,7 @@ router.get('/orcamento/:token', async (req, res) => {
 
     const cfg = state.cfg || {};
     const paleta = cfg.identidadeVisual?.paleta || { primary: '#2563eb', accent: '#f59e0b' };
-    const empresaNome = cfg.empresa || 'Pátio CRM - Oficina Especializada';
+    const empresaNome = cfg.empresa || 'TorqOS - Oficina Especializada';
     const logoUrl = cfg.identidadeVisual?.logo;
     const jaAprovado = os.aprovacaoDigital?.aprovado || os.st === 'executando' || os.st === 'finalizada';
 

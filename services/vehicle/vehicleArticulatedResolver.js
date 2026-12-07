@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Resolução e Segregação de Conjuntos Articulados (Cavalo + Carreta)
+ * TorqOS — Resolução e Segregação de Conjuntos Articulados (Cavalo + Carreta)
  * Submódulo de Linha Pesada (< 200 linhas).
  */
 

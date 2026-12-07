@@ -1,6 +1,6 @@
 /**
  * Módulo: app_modals_sheets.js
- * Pátio-CRM — Gerenciador de Modais, Folhas Laterais, Pilha de Retorno, Focus Trap e Toasts
+ * TorqOS — Gerenciador de Modais, Folhas Laterais, Pilha de Retorno, Focus Trap e Toasts
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -1,5 +1,5 @@
 /* Submódulo de Listagem de Funcionários, RBAC e Trilha de Auditoria: agent_config_usuarios.js */
-/* Pátio-CRM — Extraído de js/modules/agent_config.js (< 240 linhas) */
+/* TorqOS — Extraído de js/modules/agent_config.js (< 240 linhas) */
 
 const ROLE_BADGES_MAP = {
   admin: { label: '👑 Gerente Geral', bg: '#dbeafe', color: '#1e40af' },

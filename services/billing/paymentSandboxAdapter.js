@@ -176,7 +176,7 @@ class SandboxProviderAdapter extends PaymentProviderAdapter {
     };
   }
 
-  async createPix({ customerId, amount, description = 'Mensalidade Pátio CRM' }) {
+  async createPix({ customerId, amount, description = 'Mensalidade TorqOS' }) {
     this.assertNotProduction();
     const pixId = `pix_sbx_${crypto.randomBytes(4).toString('hex')}`;
     return {
@@ -189,7 +189,7 @@ class SandboxProviderAdapter extends PaymentProviderAdapter {
     };
   }
 
-  async createBoleto({ customerId, amount, dueDate, description = 'Mensalidade Pátio CRM' }) {
+  async createBoleto({ customerId, amount, dueDate, description = 'Mensalidade TorqOS' }) {
     this.assertNotProduction();
     const boletoId = `bol_sbx_${crypto.randomBytes(4).toString('hex')}`;
     return {

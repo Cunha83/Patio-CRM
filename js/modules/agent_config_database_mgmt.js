@@ -1,6 +1,6 @@
 /**
  * Submódulo: agent_config_database_mgmt.js
- * Pátio-CRM — Painel Permanente de Gestão da Base de Dados (Limpar Base / Restaurar Demo / Manter)
+ * TorqOS — Painel Permanente de Gestão da Base de Dados (Limpar Base / Restaurar Demo / Manter)
  * Arquitetura Modular (< 350 linhas).
  */
 

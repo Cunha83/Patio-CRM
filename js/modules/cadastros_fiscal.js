@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada: cadastros_fiscal.js
- * Pátio-CRM — Configurações Fiscais, Cadastrais, Integrações e Plano de Contas
+ * TorqOS — Configurações Fiscais, Cadastrais, Integrações e Plano de Contas
  * Arquitetura Modular (< 100 linhas).
  *
  * Delegações para submódulos especializados:

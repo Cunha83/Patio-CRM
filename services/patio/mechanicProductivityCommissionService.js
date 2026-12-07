@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Produtividade e Comissionamento Técnico de Mecânicos
+ * TorqOS — Motor de Produtividade e Comissionamento Técnico de Mecânicos
  * Módulo de apuração de eficiência, bônus de produtividade e comissões liberadas/retidas (< 300 linhas).
  */
 

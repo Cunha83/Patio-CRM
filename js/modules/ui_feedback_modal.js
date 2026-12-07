@@ -1,6 +1,6 @@
 /**
  * Módulo: ui_feedback_modal.js
- * Pátio-CRM — Telas de Retorno Diagnóstico, Navegador de Período e Ações de Toolbar
+ * TorqOS — Telas de Retorno Diagnóstico, Navegador de Período e Ações de Toolbar
  * Arquitetura Modular (< 350 linhas).
  */
 

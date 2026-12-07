@@ -1,6 +1,6 @@
 /**
  * Módulo: estoque_movimentacoes.js
- * Pátio-CRM — Movimentações, Compras, Ajustes e Fichas de Peças
+ * TorqOS — Movimentações, Compras, Ajustes e Fichas de Peças
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -8,8 +8,8 @@
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `
     <button class="launcher" aria-expanded="false">Ajuda e suporte</button>
-    <section class="panel" aria-label="Suporte Pátio CRM" hidden>
-      <header class="support-header"><div><h2>Como podemos ajudar?</h2><p>Assistente virtual · Pátio CRM</p></div><button class="icon-button" aria-label="Fechar suporte">×</button></header>
+    <section class="panel" aria-label="Suporte TorqOS" hidden>
+      <header class="support-header"><div><h2>Como podemos ajudar?</h2><p>Assistente virtual · TorqOS</p></div><button class="icon-button" aria-label="Fechar suporte">×</button></header>
       <div class="notice" role="status" hidden></div>
       <div class="intro"><h3>Suporte para sua operação</h3><p class="privacy"></p><label class="consent" hidden><input type="checkbox">Autorizo o envio da minha dúvida ao Google Gemini para identificar o assunto. É opcional.</label><button class="primary start">Iniciar atendimento</button><div class="history" aria-label="Seus atendimentos"></div></div>
       <div class="ticket-strip" hidden></div><div class="messages" role="log" aria-label="Conversa" aria-live="polite" hidden></div>

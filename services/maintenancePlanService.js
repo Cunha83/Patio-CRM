@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Serviço de Planos de Manutenção Preventiva
+ * TorqOS — Serviço de Planos de Manutenção Preventiva
  * Fachada Modular (< 180 linhas).
  *
  * Submódulo:

@@ -1,5 +1,5 @@
 /* Submódulo de Views e Tabelas de Relatórios: relatorios_conteudo_views.js */
-/* Pátio-CRM — Submódulo extraído de js/relatorios.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/relatorios.js (< 350 linhas) */
 
 function renderConteudoRelatorio(id) {
   const rel = CATALOGO_RELATORIOS.find(r => r.id === id) || CATALOGO_RELATORIOS[0];

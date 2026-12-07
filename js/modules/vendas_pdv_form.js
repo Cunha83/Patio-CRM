@@ -1,6 +1,6 @@
 /**
  * Módulo: vendas_pdv_form.js
- * Pátio-CRM — PDV Balcão, Carrinho de Peças/Serviços e Conclusão de Vendas
+ * TorqOS — PDV Balcão, Carrinho de Peças/Serviços e Conclusão de Vendas
  * Arquitetura Modular (< 350 linhas).
  */
 

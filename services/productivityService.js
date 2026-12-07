@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Serviço de Produtividade, Capacidade e Eficiência Operacional
+ * TorqOS — Serviço de Produtividade, Capacidade e Eficiência Operacional
  * Fachada Modular (< 120 linhas).
  *
  * Submódulo:

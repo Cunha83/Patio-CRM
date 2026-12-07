@@ -263,6 +263,55 @@ function viewEmpresa() {
         </select>
       </div>
     </div>
+
+    <!-- 5. E-MAIL DA EMPRESA, SERVIDOR SMTP & RECUPERAÇÃO DE SENHA -->
+    <div style="margin-bottom:12px;border-top:1px solid var(--aco-150);padding-top:16px">
+      <h4 style="font-weight:700;font-size:14px;margin:0;color:var(--aco-800)">E-mail da Empresa, Servidor SMTP &amp; Recuperação de Senha</h4>
+      <div class="mini" style="color:var(--aco-500)">Configure o e-mail institucional, e-mail de recuperação e servidor SMTP para envio de redefinição de senha.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+      <div>
+        <label class="mini" style="font-weight:700">E-mail Utilizado pela Empresa</label>
+        <input type="email" class="campo-texto" placeholder="contato@suaoficina.com.br" value="${esc(c.emailEmpresa || '')}" oninput="S.cfg.emailEmpresa=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+      </div>
+      <div>
+        <label class="mini" style="font-weight:700">E-mail de Recuperação</label>
+        <input type="email" class="campo-texto" placeholder="recuperacao@suaoficina.com.br" value="${esc(c.emailRecuperacao || '')}" oninput="S.cfg.emailRecuperacao=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+      </div>
+      <div>
+        <label class="mini" style="font-weight:700">Recuperação de Senha por E-mail</label>
+        <select class="campo-texto" onchange="S.cfg.recuperacaoSenhaAtiva=this.value==='true';salvar()" style="width:100%;height:36px;font-size:13px">
+          <option value="true" ${c.recuperacaoSenhaAtiva !== false ? 'selected' : ''}>Ativada</option>
+          <option value="false" ${c.recuperacaoSenhaAtiva === false ? 'selected' : ''}>Desativada</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.5fr 0.6fr 1fr 1fr 0.9fr;gap:12px;margin-bottom:12px">
+      <div>
+        <label class="mini" style="font-weight:700">Servidor de E-mail (SMTP Host)</label>
+        <input type="text" class="campo-texto mono" placeholder="smtp.gmail.com" value="${esc((c.smtp && c.smtp.host) || '')}" oninput="if(!S.cfg.smtp)S.cfg.smtp={};S.cfg.smtp.host=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+      </div>
+      <div>
+        <label class="mini" style="font-weight:700">Porta</label>
+        <input type="number" class="campo-texto mono" placeholder="587" value="${esc((c.smtp && c.smtp.port) || '587')}" oninput="if(!S.cfg.smtp)S.cfg.smtp={};S.cfg.smtp.port=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+      </div>
+      <div>
+        <label class="mini" style="font-weight:700">Usuário SMTP</label>
+        <input type="text" class="campo-texto" placeholder="usuario@suaoficina.com.br" value="${esc((c.smtp && c.smtp.user) || '')}" oninput="if(!S.cfg.smtp)S.cfg.smtp={};S.cfg.smtp.user=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+      </div>
+      <div>
+        <label class="mini" style="font-weight:700">Senha SMTP</label>
+        <input type="password" class="campo-texto" placeholder="••••••••" value="${esc((c.smtp && c.smtp.pass) || '')}" oninput="if(!S.cfg.smtp)S.cfg.smtp={};S.cfg.smtp.pass=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+      </div>
+      <div>
+        <label class="mini" style="font-weight:700">Segurança</label>
+        <select class="campo-texto" onchange="if(!S.cfg.smtp)S.cfg.smtp={};S.cfg.smtp.secure=this.value;salvar()" style="width:100%;height:36px;font-size:13px">
+          <option value="tls" ${(!c.smtp || !c.smtp.secure || c.smtp.secure === 'tls') ? 'selected' : ''}>TLS (STARTTLS)</option>
+          <option value="ssl" ${(c.smtp && c.smtp.secure === 'ssl') ? 'selected' : ''}>SSL</option>
+          <option value="none" ${(c.smtp && c.smtp.secure === 'none') ? 'selected' : ''}>Nenhuma</option>
+        </select>
+      </div>
+    </div>
   </div>`;
 }
 

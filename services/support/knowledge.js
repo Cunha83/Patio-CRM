@@ -60,7 +60,7 @@ const articles = [
   {
     id: 'erp', title: 'Emissão fiscal e integração com ERP',
     keywords: ['erp', 'fiscal', 'nota fiscal', 'nfe', 'nfse', 'tributo', 'imposto', 'ncm', 'omie', 'totvs'],
-    answer: 'O Pátio CRM oferece rotinas operacionais e uma API de integração. A existência da API não comprova uma integração ativa com um ERP específico. Emissão de notas e escrituração devem ser verificadas com o ERP e o responsável fiscal. Não atribuo NCM, alíquotas ou validade fiscal por conversa.',
+    answer: 'O TorqOS oferece rotinas operacionais e uma API de integração. A existência da API não comprova uma integração ativa com um ERP específico. Emissão de notas e escrituração devem ser verificadas com o ERP e o responsável fiscal. Não atribuo NCM, alíquotas ou validade fiscal por conversa.',
     sources: ['services/erpIntegrationService.js'],
   },
   {

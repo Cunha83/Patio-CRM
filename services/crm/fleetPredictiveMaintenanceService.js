@@ -200,7 +200,7 @@ function dispararReguaPreventivaWhatsApp(state, { alertaIds = [], incluirStatus 
 
   for (const alerta of alertasAlvo) {
     const statusTxt = alerta.statusPreventivo === 'vencida' ? 'VENCIDA' : 'CRÍTICA';
-    const msg = `🔧 *Pátio CRM — Alerta Preventivo de Frota:*\nOlá, ${alerta.clienteNome}! O veículo ${alerta.modeloVeiculo} (${alerta.placa}) atingiu o ponto de revisão do sistema de *${alerta.sistemaTecnico}*.\n• KM Estimado: ${alerta.kmEstimadoAtual} km (${alerta.kmRestante <= 0 ? 'REVISÃO VENCIDA' : `Restam ${alerta.kmRestante} km`})\n• Status: *${statusTxt}*\nEvite paradas na rodovia. Deseja agendar um box exclusivo?`;
+    const msg = `🔧 *TorqOS — Alerta Preventivo de Frota:*\nOlá, ${alerta.clienteNome}! O veículo ${alerta.modeloVeiculo} (${alerta.placa}) atingiu o ponto de revisão do sistema de *${alerta.sistemaTecnico}*.\n• KM Estimado: ${alerta.kmEstimadoAtual} km (${alerta.kmRestante <= 0 ? 'REVISÃO VENCIDA' : `Restam ${alerta.kmRestante} km`})\n• Status: *${statusTxt}*\nEvite paradas na rodovia. Deseja agendar um box exclusivo?`;
 
     state.whatsappAgentLogs.push({ id: gerarId('log_wpp_prev'), tenantId: alerta.tenantId || state.tenantId || 'default', tipo: 'regua_preventiva_preditiva', alertaId: alerta.id, placa: alerta.placa, clienteId: alerta.clienteId, mensagem: msg, responsavel, timestamp: agora });
     alerta.ultimoDisparoWhatsAppEm = agora;

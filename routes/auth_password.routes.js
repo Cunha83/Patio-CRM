@@ -117,7 +117,7 @@ router.post('/api/auth/recuperar-senha', passwordResetLimiter, async (req, res) 
       return res.status(200).json({
         success: false,
         status: 'delivery_channel_not_configured',
-        message: 'Nenhum provedor de e-mail (SMTP) ou mensageria está configurado nesta instância do Pátio CRM. Para recuperação de acesso, solicite a redefinição diretamente a um Administrador da Oficina no painel administrativo.',
+        message: 'Nenhum provedor de e-mail (SMTP) ou mensageria está configurado nesta instância do TorqOS. Para recuperação de acesso, solicite a redefinição diretamente a um Administrador da Oficina no painel administrativo.',
         procedure: 'administrative_reset_required'
       });
     }

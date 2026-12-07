@@ -189,7 +189,7 @@ Olá, equipe de pátio e compras! Comandos e ações disponíveis:
 • ➕ *Abrir OS [placa]* ➔ Nova OS por texto (ex: *Abrir OS ABC1234*)
 • 📝 *Inclua [serviço]* ➔ Adicionar item à OS (ex: *Inclua troca de mola*)
 
-_Pátio CRM — Operação de Pátio e Oficina_`;
+_TorqOS — Operação de Pátio e Oficina_`;
       await msg.reply(menuOp);
       return true;
     } else {
@@ -211,7 +211,7 @@ Olá! Você tem acesso aos comandos executivos do sistema:
 ➕ *Abrir OS [placa]* — Abrir nova OS com placa ou foto do caminhão
 📝 *Inclua [serviço]* — Adicionar item à OS em andamento
 
-_Pátio CRM — Gestão de Oficina Pesada_`;
+_TorqOS — Gestão de Oficina Pesada_`;
       await msg.reply(menuAdmin);
       return true;
     }

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Roteador Principal do Módulo Financeiro
+ * TorqOS — Roteador Principal do Módulo Financeiro
  * Arquitetura Modular (< 40 linhas).
  *
  * Sub-roteadores especializados em routes/:

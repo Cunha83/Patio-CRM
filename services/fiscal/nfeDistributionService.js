@@ -2,7 +2,7 @@
 
 /**
  * services/fiscal/nfeDistributionService.js
- * Pátio-CRM — Módulo Fiscal: Distribuição DF-e & Busca de XMLs contra CNPJ Ativo
+ * TorqOS — Módulo Fiscal: Distribuição DF-e & Busca de XMLs contra CNPJ Ativo
  * Multi-empresa comercializável (sem CNPJ hardcoded), recálculo CMP e Contas a Pagar.
  * Teto Modular: <= 250 linhas.
  */

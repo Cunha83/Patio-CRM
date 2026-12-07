@@ -14,7 +14,7 @@ const financialEngine = require('../services/financialEngine');
 const { notificarEventoCaixaWhatsApp } = require('../services/reportGenerationService');
 
 /**
- * Pátio CRM — Rotas de Caixa Diário e Saldo Operacional
+ * TorqOS — Rotas de Caixa Diário e Saldo Operacional
  * Sub-router extraído de routes/financial.routes.js (< 350 linhas)
  */
 

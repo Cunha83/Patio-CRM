@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Rotas Especializadas de Faturamento de Frotas e Borderô
+ * TorqOS — Rotas Especializadas de Faturamento de Frotas e Borderô
  * Sub-roteador financeiro modular (< 200 linhas).
  */
 

@@ -11,7 +11,7 @@ const {
 } = require('./whatsappLocalLlmNluService');
 
 function _montarSystemPromptOllama() {
-  return `Você é o roteador NLU do Pátio-CRM (oficina mecânica linha pesada).
+  return `Você é o roteador NLU do TorqOS (oficina mecânica linha pesada).
 Classifique a mensagem do usuário em EXATAMENTE uma skill e acaoEspecifica do catálogo abaixo e retorne apenas JSON válido no formato:
 {"skillAlvo":"...","acaoEspecifica":"...","confianca":0.95,"entidadesExtraidas":{"placa":"","kmEntrada":0,"valorMonetario":0}}
 Catálogo permitido: ${JSON.stringify(TOOLS_CATALOGO_PATIO_CRM)}`;

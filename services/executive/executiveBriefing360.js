@@ -146,7 +146,7 @@ function gerarRelatorioGerencial360(state = {}, options = {}) {
   } else {
     textoWhatsApp += `• ✅ Clientes e frotas principais com preventivas em dia e cobranças alinhadas.\n`;
   }
-  textoWhatsApp += `\n_Pátio CRM — Inteligência Gerencial Integrada_`;
+  textoWhatsApp += `\n_TorqOS — Inteligência Gerencial Integrada_`;
 
   let textoVoz = `Raio-X Gerencial 360 da oficina. `;
   textoVoz += `No pátio, temos ${diagnosticoEstruturado.patio.boxesOcupados} de ${diagnosticoEstruturado.patio.totalBoxes} boxes ocupados. `;

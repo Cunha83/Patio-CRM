@@ -1,6 +1,6 @@
 /**
  * Módulo: events_patio_boxes.js
- * Pátio-CRM — Handlers de Eventos: Boxes Físicos, Alocação, Gargalos, Apontamento e Vistoria
+ * TorqOS — Handlers de Eventos: Boxes Físicos, Alocação, Gargalos, Apontamento e Vistoria
  * Arquitetura Modular (< 350 linhas).
  */
 

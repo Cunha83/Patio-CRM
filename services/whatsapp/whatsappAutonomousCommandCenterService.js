@@ -22,7 +22,7 @@ function executarCicloAutonomoDiarioAgenteWhatsApp(state, options = {}) {
   const {
     dataReferencia,
     competencia,
-    responsavel = 'Autopilot-Patio-CRM',
+    responsavel = 'Autopilot-TorqOS',
     timestamp
   } = options;
 

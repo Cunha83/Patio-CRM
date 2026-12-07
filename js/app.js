@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Controller Principal: app.js
- * Pátio-CRM — Controller Principal da Aplicação SPA
+ * TorqOS — Controller Principal da Aplicação SPA
  * Arquitetura Modular (< 220 linhas).
  *
  * Submódulos especializados em js/modules/:

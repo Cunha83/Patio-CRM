@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Roteador DOM: events.js
- * Pátio-CRM — Roteamento Centralizado de Eventos (Click, Input, Change, Keydown)
+ * TorqOS — Roteamento Centralizado de Eventos (Click, Input, Change, Keydown)
  * Arquitetura Modular (< 350 linhas).
  */
 

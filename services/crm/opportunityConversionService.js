@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Conversão de Demanda Reprimida em Nova OS (Facade & Conversor)
+ * TorqOS — Motor de Conversão de Demanda Reprimida em Nova OS (Facade & Conversor)
  * Arquitetura Modular (< 250 linhas).
  */
 

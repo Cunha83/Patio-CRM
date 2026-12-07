@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Serviço Central de Comissionamento de Mecânicos
+ * TorqOS — Serviço Central de Comissionamento de Mecânicos
  * Fachada Modular (< 60 linhas).
  *
  * Submódulos:

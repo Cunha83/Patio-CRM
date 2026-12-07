@@ -1,6 +1,6 @@
 /**
  * Módulo Orquestrador e Fachada: estoque.js
- * Pátio-CRM — Módulo de Estoque, Almoxarifado & Entrada de Notas
+ * TorqOS — Módulo de Estoque, Almoxarifado & Entrada de Notas
  * Arquitetura Modular (< 100 linhas).
  *
  * Submódulos especializados em js/modules/:

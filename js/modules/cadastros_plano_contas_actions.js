@@ -1,6 +1,6 @@
 /**
  * Módulo: cadastros_plano_contas_actions.js
- * Pátio-CRM — Operações de CRUD, Validação Contábil e Restauração de Padrões do Plano de Contas
+ * TorqOS — Operações de CRUD, Validação Contábil e Restauração de Padrões do Plano de Contas
  * Arquitetura Modular (< 350 linhas).
  */
 

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Relatório e Fechamento de Comissões por Período
+ * TorqOS — Relatório e Fechamento de Comissões por Período
  * Submódulo (< 250 linhas).
  */
 

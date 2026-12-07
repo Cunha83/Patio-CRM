@@ -1,6 +1,6 @@
 /**
  * Módulo: events_patio_os.js
- * Pátio-CRM — Handlers de Eventos: Ordens de Serviço (OS), Itens, Faturamento e Veículos
+ * TorqOS — Handlers de Eventos: Ordens de Serviço (OS), Itens, Faturamento e Veículos
  * Arquitetura Modular (< 250 linhas).
  */
 

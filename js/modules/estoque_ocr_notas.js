@@ -1,6 +1,6 @@
 /**
  * Módulo: estoque_ocr_notas.js
- * Pátio-CRM — Importação de NF-e XML e OCR de Danfe Inteligente
+ * TorqOS — Importação de NF-e XML e OCR de Danfe Inteligente
  * Arquitetura Modular (< 350 linhas).
  */
 

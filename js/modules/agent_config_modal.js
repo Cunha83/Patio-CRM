@@ -1,5 +1,5 @@
 /* Submódulo de Drawer e Modal de Configuração do Assistente: agent_config_modal.js */
-/* Pátio-CRM — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
+/* TorqOS — Submódulo extraído de js/modules/agent_config.js (< 350 linhas) */
 
 function folhaConfigAssistente() {
   const cfg = (typeof S !== 'undefined' && S.cfg) || {};
@@ -79,7 +79,7 @@ function folhaConfigAssistente() {
           <option value="">Carregando vozes disponíveis...</option>
         </select>
         <div class="mini" style="color:#94a3b8;margin-top:4px">
-          💡 O Pátio CRM sincroniza com as vozes de alta resolução do seu Windows, Edge ou Chrome.
+          💡 O TorqOS sincroniza com as vozes de alta resolução do seu Windows, Edge ou Chrome.
         </div>
       </div>
 

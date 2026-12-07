@@ -31,11 +31,11 @@ function isBotPrefix(texto) {
     t.startsWith('⚠️ *Atenção') ||
     t.startsWith('⚠️ Muitas mensagens') ||
     t.startsWith('🔒 *Acesso Restrito') ||
-    t.startsWith('Olá! Sou o assistente virtual do *Pátio CRM*') ||
+    t.startsWith('Olá! Sou o assistente virtual do *TorqOS*') ||
     t.startsWith('Não localizei nenhuma OS') ||
     t.startsWith('Nenhuma Ordem de Serviço ativa') ||
     t.startsWith('Para abrir a Ordem de Serviço') ||
-    t.startsWith('Áudio processado pelo Pátio CRM') ||
+    t.startsWith('Áudio processado pelo TorqOS') ||
     t.startsWith('*Relatório Executivo*') ||
     t.startsWith('*Resumo de Caixa*') ||
     t.startsWith('*Ocupação do Pátio*') ||

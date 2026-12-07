@@ -24,7 +24,7 @@ function validarValorComando(resValor, limiteMax, acao) {
     return {
       ok: false,
       motivo: 'negado_limite',
-      msg: `🚫 *Limite Excedido:* O valor informado (${financialEngine.formatarMoeda(resValor.valor)}) excede o limite máximo permitido via WhatsApp (${financialEngine.formatarMoeda(limiteMax)}). Realize pelo Pátio CRM Web.`
+      msg: `🚫 *Limite Excedido:* O valor informado (${financialEngine.formatarMoeda(resValor.valor)}) excede o limite máximo permitido via WhatsApp (${financialEngine.formatarMoeda(limiteMax)}). Realize pelo TorqOS Web.`
     };
   }
   return { ok: true, valor: resValor.valor };

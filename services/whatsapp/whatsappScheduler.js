@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Agendador de Relatório Matinal do WhatsApp e Alertas Proativos
+ * TorqOS — Agendador de Relatório Matinal do WhatsApp e Alertas Proativos
  * Fachada Modular (< 120 linhas).
  *
  * Submódulo:

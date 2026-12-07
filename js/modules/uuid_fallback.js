@@ -1,6 +1,6 @@
 /**
  * Módulo: uuid_fallback.js
- * Pátio-CRM — Fallback Criptográfico Universal para UUID RFC-4122 v4
+ * TorqOS — Fallback Criptográfico Universal para UUID RFC-4122 v4
  * Suporte a ambientes HTTP, LAN (rede local) e navegadores legados.
  * Arquitetura Modular (< 100 linhas).
  */

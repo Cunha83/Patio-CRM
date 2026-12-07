@@ -42,7 +42,7 @@ function validarValorComando(resValor, limiteMax, acao) {
     return {
       ok: false,
       motivo: 'negado_limite',
-      msg: `🚫 *Limite Excedido:* O valor informado (${financialEngine.formatarMoeda(resValor.valor)}) excede o limite máximo via WhatsApp (${financialEngine.formatarMoeda(limiteMax)}). Realize pelo Pátio CRM Web.`
+      msg: `🚫 *Limite Excedido:* O valor informado (${financialEngine.formatarMoeda(resValor.valor)}) excede o limite máximo via WhatsApp (${financialEngine.formatarMoeda(limiteMax)}). Realize pelo TorqOS Web.`
     };
   }
   return { ok: true, valor: resValor.valor };
@@ -62,7 +62,7 @@ async function processarComandosCaixa(msg, ctx) {
   if (!isComandoAbrir && !isComandoFechar && !isComandoEntrada && !isComandoSaida) return false;
 
   if (!tenantState?.cfg?.comandosFinanceirosEscrita) {
-    await msg.reply('🔒 *Operações Financeiras Desativadas:* Os comandos de movimentação e escrita financeira via WhatsApp estão desativados nas configurações. Para ativá-los, acesse as Configurações do WhatsApp no Pátio CRM Web.');
+    await msg.reply('🔒 *Operações Financeiras Desativadas:* Os comandos de movimentação e escrita financeira via WhatsApp estão desativados nas configurações. Para ativá-los, acesse as Configurações do WhatsApp no TorqOS Web.');
     await auditarComandoWhatsApp({ tenantId: tenantKey, numero: senderNorm, comando: textoMensagem, resultado: 'desativado_configuracao', detalhes: { flag: 'comandosFinanceirosEscrita', ativo: false } });
     return true;
   }

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pátio CRM — Motor de Cálculo de Comissões de Mecânicos
+ * TorqOS — Motor de Cálculo de Comissões de Mecânicos
  * Submódulo (< 250 linhas).
  */
 

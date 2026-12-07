@@ -1,6 +1,6 @@
 /**
  * Módulo: events_whatsapp_voz.js
- * Pátio-CRM — Handlers de Eventos: WhatsApp Webhook, Campanhas, Relatórios Executivos e Assistente de Voz
+ * TorqOS — Handlers de Eventos: WhatsApp Webhook, Campanhas, Relatórios Executivos e Assistente de Voz
  * Arquitetura Modular (< 350 linhas).
  */
 

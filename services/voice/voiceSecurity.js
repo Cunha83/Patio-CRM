@@ -20,7 +20,7 @@ const BASE_CONHECIMENTO_SISTEMA = {
   financeiro: 'O módulo Financeiro gerencia contas a pagar, contas a receber, saldo consolidado de caixa, fluxo de caixa previsto para 7 e 30 dias e DRE gerencial. Você pode acompanhar vencimentos diários e lançar novos títulos pelo botão Lançar Título.',
   regras_tributarias: 'Em Cadastros > Regras Tributárias, você cadastra as alíquotas fiscais da oficina por CFOP, configurando a tributação tradicional e os novos campos da Reforma Tributária (CBS, IBS estadual/municipal e cClassTrib).',
   whatsapp: 'O módulo WhatsApp & CRM permite conectar o número da oficina para automação de mensagens: aviso de OS aprovada, veículo pronto para retirada e réguas de cobrança preventiva com faturas e relatórios em PDF.',
-  geral: 'O Pátio CRM é a plataforma de gestão operacional para oficinas pesadas diesel e mecânicas, unificando pátio, almoxarifado de peças, financeiro, regras tributárias e CRM de pós-venda.'
+  geral: 'O TorqOS é a plataforma de gestão operacional para oficinas pesadas diesel e mecânicas, unificando pátio, almoxarifado de peças, financeiro, regras tributárias e CRM de pós-venda.'
 };
 
 const acoesPendentes = new Map();

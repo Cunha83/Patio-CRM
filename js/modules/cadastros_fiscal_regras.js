@@ -1,6 +1,6 @@
 /**
  * Módulo: cadastros_fiscal_regras.js
- * Pátio-CRM — Configurações Tributárias, Regras Fiscais e Simulador IVA Dual (EC 132/2023)
+ * TorqOS — Configurações Tributárias, Regras Fiscais e Simulador IVA Dual (EC 132/2023)
  * Arquitetura Modular (< 350 linhas).
  */
 
