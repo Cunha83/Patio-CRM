@@ -120,13 +120,13 @@ test('3. Middleware de Contexto: Identidade A é impedida de acessar Tenant B vi
   assert.equal(allowed, false);
   assert.equal(resB_A.code, 403);
 
-  // 3.4 Tenant ausente sem default configurado
+  // 3.4 Tenant ausente resolve apenas para o tenant autorizado do próprio usuário (tenant_b)
   allowed = false;
   const resSemTenant = mockRes();
   const reqSemTenant = { headers: { authorization: basicB }, method: 'GET' };
   middleware(reqSemTenant, resSemTenant, () => { allowed = true; });
-  assert.equal(allowed, false);
-  assert.equal(resSemTenant.code, 403);
+  assert.equal(allowed, true);
+  assert.equal(reqSemTenant.securityContext.tenantId, 'tenant_b');
 });
 
 /* ── 4. TESTE: TOKENS CRIPTOGRÁFICOS DE AÇÃO, ATOR E REPLAY ─── */

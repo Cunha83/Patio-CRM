@@ -25,7 +25,7 @@ function renderOnboardingBanner() {
       <div style="flex:1;min-width:280px">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
           <span style="background:var(--azul, #2563eb);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:10px">Guia de Implantação</span>
-          <strong style="color:#fff;font-size:14px">Bem-vindo ao Pátio CRM!</strong>
+          <strong style="color:#fff;font-size:14px">Bem-vindo ao TorqOS!</strong>
         </div>
         <div class="mini" style="color:var(--aco-300);margin-bottom:10px">
           Complete os passos essenciais para ativar sua oficina ou explore o sistema com dados de teste.
@@ -106,7 +106,7 @@ function _sanitizarLogoUrlLogin(url) {
 }
 
 function abrirModalLogin() {
-  const empresa = (S && S.cfg && S.cfg.empresa) || 'PÁTIO CRM';
+  const empresa = (S && S.cfg && S.cfg.empresa) || 'TorqOS';
   const rawLogo = (S && S.cfg && S.cfg.identidadeVisual && (S.cfg.identidadeVisual.logoUrl || S.cfg.identidadeVisual.logo)) || '';
   const logoSrc = _sanitizarLogoUrlLogin(rawLogo);
 
@@ -117,7 +117,7 @@ function abrirModalLogin() {
       <!-- Topo com Identidade White-Label -->
       <div style="background:linear-gradient(135deg, var(--brand-primary, #0f766e), #042f2e);padding:24px;text-align:center;color:#ffffff">
         <div style="width:56px;height:56px;border-radius:12px;background:#ffffff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,0.15);overflow:hidden">
-          ${logoSrc ? `<img src="${esc(logoSrc)}" alt="${esc(empresa)}" style="max-width:85%;max-height:85%;object-fit:contain">` : '<span style="font-size:28px" aria-hidden="true">🚛</span>'}
+          ${logoSrc ? `<img src="${esc(logoSrc)}" alt="${esc(empresa)}" style="max-width:85%;max-height:85%;object-fit:contain">` : '<img src="/brand/logos/torqos-icon.svg" alt="TorqOS" style="width:38px;height:38px;object-fit:contain">'}
         </div>
         <h2 id="login-modal-titulo" style="margin:0 0 4px 0;font-size:19px;font-weight:800;letter-spacing:-0.02em">${esc(empresa)}</h2>
         <div style="font-size:12px;color:rgba(255,255,255,0.85);font-weight:500">Gestão de Oficina Pesada · Acesso Protegido</div>

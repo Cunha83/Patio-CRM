@@ -158,19 +158,9 @@ function selecionarCertificadoA1(input) {
 
 function abrirModalNovaNFe() {
   const proximoNumero = (S.cfg && S.cfg.numeroNfe) || 1;
-  const vendasOpts = (Array.isArray(S.vendas) ? S.vendas : []).slice(0, 30).map(v => `<option value="${esc(v.id)}">Venda #${esc(v.codigo || v.num || v.id)}</option>`).join('');
+  const vendasOpts = (Array.isArray(S.vendas) ? S.vendas : []).slice(0, 30).map(v => `<option value="venda:${esc(v.id)}">Venda #${esc(v.codigo || v.num || v.id)}</option>`).join('');
   const osOpts = (Array.isArray(S.os) ? S.os : []).slice(0, 30).map(o => `<option value="${esc(o.id)}">OS #${esc(o.num || o.id)} (${esc(o.placa || 'Sem placa')})</option>`).join('');
-  abrirModalGenerico(`<div style="padding:20px;max-width:540px;width:100%;background:#ffffff;border-radius:10px">
-    <h3 style="margin:0 0 12px 0;font-size:16px">Emissão de NF-e (Modelo 55) — Rascunho</h3>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div><label class="rotulo">Origem da Nota Fiscal:</label><select id="nfe_origem" class="campo">${vendasOpts}${osOpts}<option value="avulsa">Emissão Avulsa</option></select></div>
-      <div class="grid-2">
-        <div><label class="rotulo">Série:</label><input type="text" class="campo-texto" value="${esc((S.cfg && S.cfg.serieNfe) || '1')}" readonly style="width:100%"></div>
-        <div><label class="rotulo">Número NF-e:</label><input type="text" class="campo-texto" value="${proximoNumero}" readonly style="width:100%"></div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn btn-neutro" onclick="fecharModalGenerico()">Cancelar</button><button class="btn btn-primario" onclick="transmitirNFe(${proximoNumero})">Gerar Rascunho & Verificar SEFAZ</button></div>
-    </div>
-  </div>`);
+  abrirModalGenerico(`<div style="padding:20px;max-width:540px;width:100%;background:#fff;border-radius:10px"><h3 style="margin:0 0 12px 0;font-size:16px">Emissão Fiscal (NF-e 55 / NFC-e 65) — Rascunho</h3><div style="display:flex;flex-direction:column;gap:12px"><div><label class="rotulo">Modelo Fiscal:</label><select id="nfe_modelo" class="campo"><option value="55">55 — NF-e (Peças / Frotista)</option><option value="65">65 — NFC-e (Balcão / PDV)</option></select></div><div><label class="rotulo">Origem da Nota Fiscal:</label><select id="nfe_origem" class="campo">${vendasOpts}${osOpts}<option value="avulsa">Emissão Avulsa</option></select></div><div class="grid-2"><div><label class="rotulo">Série:</label><input type="text" class="campo-texto" value="${esc((S.cfg && S.cfg.serieNfe) || '1')}" readonly style="width:100%"></div><div><label class="rotulo">Próximo Nº:</label><input type="text" class="campo-texto" value="${proximoNumero}" readonly style="width:100%"></div></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn btn-neutro" onclick="fecharModalGenerico()">Cancelar</button><button class="btn btn-primario" onclick="transmitirNFe(${proximoNumero})">Gerar Rascunho & Verificar SEFAZ</button></div></div></div>`);
 }
 
 async function sincronizarDocumentosFiscaisServidor() {
@@ -196,6 +186,10 @@ async function sincronizarDocumentosFiscaisServidor() {
 
 async function transmitirNFe(num) {
   const origem = typeof document !== 'undefined' ? (document.getElementById('nfe_origem')?.value || 'avulsa') : 'avulsa';
+  const modelo = typeof document !== 'undefined' ? (document.getElementById('nfe_modelo')?.value || '55') : '55';
+  if (String(origem).startsWith('venda:') && typeof gerarNotaDeVendaPdv === 'function') {
+    return gerarNotaDeVendaPdv(String(origem).slice(6), modelo);
+  }
   const ehOs = Array.isArray(S.os) && S.os.some(o => String(o.id) === String(origem));
   const headers = typeof obterHeadersRequisicao === 'function' ? obterHeadersRequisicao({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' };
   if (ehOs && typeof fetch === 'function') {
@@ -235,6 +229,7 @@ async function transmitirNFe(num) {
 }
 
 async function acaoFiscal(acao) {
+  if (acao === 'inutilizar' && typeof abrirModalInutilizacaoFiscal === 'function') { abrirModalInutilizacaoFiscal(); return; }
   const selecionados = Array.from(document.querySelectorAll('.chk-fiscal:checked'));
   if (!selecionados.length) { torrar('Selecione uma nota fiscal na tabela para executar a ação.', 'alerta'); return; }
   if (acao === 'whatsapp') { enviarNfeWhatsApp(selecionados[0].dataset.num || '101', selecionados[0].dataset.fone || '', selecionados[0].dataset.dest || 'Cliente'); return; }
@@ -264,14 +259,7 @@ async function acaoFiscal(acao) {
 async function acaoFiscalUtilitario(val) {
   if (!val) return;
   if (val === 'sefaz') { window.open('https://www.nfe.fazenda.gov.br/portal/consultaRecaptcha.aspx', '_blank'); return; }
-  if (val === 'zip' || val === 'contador') {
-    const blob = new Blob([JSON.stringify(S.documentosFiscais || [], null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `lote-fiscal-${hoje()}.json`; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    if (typeof abrirTelaRetornoOperacao === 'function') abrirTelaRetornoOperacao({ titulo: 'Exportação Fiscal Gerada', status: 'sucesso', mensagem: `Lote com ${(S.documentosFiscais || []).length} documento(s) baixado para conferência contábil.` });
-    return;
-  }
+  if (val === 'zip' || val === 'contador') { if (typeof baixarPacoteContadorZip === 'function') return baixarPacoteContadorZip(); return; }
   const sel = document.querySelector('.chk-fiscal:checked');
   const docObj = sel && (S.documentosFiscais || []).find(d => String(d.id || d.numero) === String(sel.value));
   if (val === 'cce' && docObj && docObj._backend && typeof fetch === 'function') {

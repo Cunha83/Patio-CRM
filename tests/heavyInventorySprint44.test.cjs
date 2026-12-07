@@ -322,7 +322,7 @@ test('P0: Almoxarifado Pesado - Rastreabilidade de Lotes, Fornecedores e Recall'
           id: 'os_301',
           tenantId: 'tenant_teste',
           st: 'finalizada',
-          finalizadoEm: '2026-11-01T10:00:00.000Z',
+          finalizadoEm: new Date(Date.now() - 5 * 86400000).toISOString(),
           pecas: [
             // Consumo: 8 feixes de molas x R$ 1000 = R$ 8.000
             { partId: 'p_feixe_mola', qtd: 8, valor: 1000, status: 'baixada' },

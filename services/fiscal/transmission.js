@@ -33,14 +33,14 @@ async function persistResult(row,result,adapter,actorId) {
   if (!['autorizado','cancelado','rejeitado','processando'].includes(status)) status='processando';
   if (status==='autorizado' && !xml) status='processando';
   let protocol=result.protocolo || null;
-  if (xml && row.modelo==='55') {
+  if (xml && ['55', '65'].includes(row.modelo)) {
     if (!xml.includes(result.chaveAcesso || '__missing__') || /<!ENTITY|<!DOCTYPE/i.test(xml)) throw new Error('XML não corresponde ao documento consultado.');
     const conf=await configuration(row);
     if(!testFixture(conf)) {
       const key=String(result.chaveAcesso||'');
       const tpAmbExpected = row.ambiente === 'producao' ? '1' : '2';
       const tpAmbRegex = new RegExp('<(?:\\w+:)?tpAmb>' + tpAmbExpected + '<\\/');
-      if(key.slice(6,20)!==conf.cnpj || key.slice(20,22)!=='55' || Number(key.slice(22,25))!==Number(row.serie) || Number(key.slice(25,34))!==Number(row.numero) || !tpAmbRegex.test(xml) || !/<(?:\w+:)?cStat>100<\//.test(xml)) throw new Error('XML não corresponde ao emitente, modelo, série, número ou ambiente esperado.');
+      if(key.slice(6,20)!==conf.cnpj || key.slice(20,22)!==row.modelo || Number(key.slice(22,25))!==Number(row.serie) || Number(key.slice(25,34))!==Number(row.numero) || !tpAmbRegex.test(xml) || !/<(?:\w+:)?cStat>100<\//.test(xml)) throw new Error('XML não corresponde ao emitente, modelo, série, número ou ambiente esperado.');
     }
     protocol=protocol || xml.match(/<(?:\w+:)?nProt>(\d+)<\//)?.[1] || null;
     if (!protocol) status='processando';

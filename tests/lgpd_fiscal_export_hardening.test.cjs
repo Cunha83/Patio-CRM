@@ -70,12 +70,12 @@ test('Bateria Completa de Exportação LGPD com Documentos Fiscais Reais e Valid
   await userRepository.createUser({
     username: testUser,
     password: testPass,
-    role: 'attendant',
+    role: 'atendente',
     tenantId: tenantA,
     memberships: [
       {
         tenantId: tenantA,
-        role: 'attendant',
+        role: 'atendente',
         permissions: ['crm:read', 'crm:write']
       }
     ],

@@ -1,0 +1,306 @@
+/* =====================================================================
+   TorqOS — Sistema Operacional para Oficinas de Linha Pesada
+   Tokens Oficiais de Marca, Tipografia Self-Hosted e 4 Temas
+   Estética: Precision Industrial (base DESIGN.md + Motor Camaleão)
+   ===================================================================== */
+
+@font-face {
+  font-family: 'Saira';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/brand/fonts/saira-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Saira';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/brand/fonts/saira-800.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/brand/fonts/barlow-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/brand/fonts/barlow-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/brand/fonts/barlow-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/brand/fonts/barlow-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/brand/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/brand/fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+
+:root {
+  /* Núcleo Precision Industrial TorqOS */
+  --torq-chrome: #0b1220;
+  --torq-steel-900: #0f172a;
+  --torq-steel-800: #1e293b;
+  --torq-steel-700: #334155;
+  --torq-steel-600: #475569;
+  --torq-steel-500: #64748b;
+  --torq-steel-400: #94a3b8;
+  --torq-steel-300: #cbd5e1;
+  --torq-steel-200: #e2e8f0;
+  --torq-canvas: #f4f6f9;
+
+  --torq-cobalt: #2563eb;
+  --torq-cobalt-hover: #1d4ed8;
+  --torq-cobalt-bright: #3b82f6;
+  --torq-cobalt-tint: #eff6ff;
+
+  --torq-amber: #f59e0b;
+  --torq-amber-dark: #92400e;
+  --torq-amber-tint: #fffbeb;
+
+  --torq-emerald: #10b981;
+  --torq-emerald-dark: #047857;
+  --torq-emerald-tint: #ecfdf5;
+
+  --torq-red: #ef4444;
+  --torq-red-dark: #b91c1c;
+  --torq-red-tint: #fef2f2;
+
+  --torq-violet: #8b5cf6;
+  --torq-violet-dark: #6d28d9;
+  --torq-violet-tint: #f5f3ff;
+
+  /* Pilha Tipográfica Oficial */
+  --torq-font-display: 'Saira', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --torq-font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --torq-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  /* Geometria & Elevação */
+  --torq-radius-control: 6px;
+  --torq-radius-card: 10px;
+  --torq-radius-panel: 14px;
+  --torq-radius-pill: 999px;
+
+  --torq-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --torq-shadow-card: 0 4px 12px -2px rgba(11, 18, 32, 0.14);
+  --torq-shadow-elevated: 0 18px 40px -12px rgba(2, 6, 23, 0.48);
+
+  /* Tema Padrão Comercial: Dark Industrial */
+  color-scheme: dark;
+  --bg-page: #0b1220;
+  --bg-surface: #0f172a;
+  --bg-surface-2: #162033;
+  --bg-elevated: #1e293b;
+  --bg-plate: #ffffff;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-accent: #ffffff;
+  --text-plate: #0f172a;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-link: #7dd3fc;
+  --accent-signal: #f59e0b;
+  --accent-signal-text: #fde68a;
+  --accent-ok: #10b981;
+  --accent-ok-text: #6ee7b7;
+  --accent-danger: #ef4444;
+  --focus-ring: #60a5fa;
+  --surface-tint: rgba(37, 99, 235, 0.14);
+  --grid-line: rgba(148, 163, 184, 0.08);
+}
+
+[data-theme='dark-industrial'] {
+  color-scheme: dark;
+  --bg-page: #0b1220;
+  --bg-surface: #0f172a;
+  --bg-surface-2: #162033;
+  --bg-elevated: #1e293b;
+  --bg-plate: #ffffff;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-accent: #ffffff;
+  --text-plate: #0f172a;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-link: #7dd3fc;
+  --accent-signal: #f59e0b;
+  --accent-signal-text: #fde68a;
+  --accent-ok: #10b981;
+  --accent-ok-text: #6ee7b7;
+  --accent-danger: #ef4444;
+  --focus-ring: #60a5fa;
+  --surface-tint: rgba(37, 99, 235, 0.14);
+  --grid-line: rgba(148, 163, 184, 0.08);
+}
+
+[data-theme='light-patio'] {
+  color-scheme: light;
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f8fafc;
+  --bg-elevated: #f1f5f9;
+  --bg-plate: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-accent: #ffffff;
+  --text-plate: #0f172a;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-link: #1d4ed8;
+  --accent-signal: #f59e0b;
+  --accent-signal-text: #92400e;
+  --accent-ok: #10b981;
+  --accent-ok-text: #047857;
+  --accent-danger: #ef4444;
+  --focus-ring: #2563eb;
+  --surface-tint: #eff6ff;
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --torq-shadow-card: 0 2px 8px rgba(15, 23, 42, 0.07);
+  --torq-shadow-elevated: 0 18px 38px -12px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme='modo-tv'] {
+  color-scheme: dark;
+  --bg-page: #070b14;
+  --bg-surface: #0b1220;
+  --bg-surface-2: #111c33;
+  --bg-elevated: #192744;
+  --bg-plate: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-on-accent: #ffffff;
+  --text-plate: #0f172a;
+  --border-subtle: #1e293b;
+  --border-strong: #3b82f6;
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-link: #93c5fd;
+  --accent-signal: #fbbf24;
+  --accent-signal-text: #fef3c7;
+  --accent-ok: #34d399;
+  --accent-ok-text: #a7f3d0;
+  --accent-danger: #f87171;
+  --focus-ring: #93c5fd;
+  --surface-tint: rgba(59, 130, 246, 0.2);
+  --grid-line: rgba(59, 130, 246, 0.11);
+}
+
+[data-theme='high-contrast'] {
+  color-scheme: dark;
+  --bg-page: #000000;
+  --bg-surface: #0a0f18;
+  --bg-surface-2: #111827;
+  --bg-elevated: #1f2937;
+  --bg-plate: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #f8fafc;
+  --text-muted: #e2e8f0;
+  --text-on-accent: #ffffff;
+  --text-plate: #000000;
+  --border-subtle: #64748b;
+  --border-strong: #ffffff;
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-link: #93c5fd;
+  --accent-signal: #f59e0b;
+  --accent-signal-text: #fef08a;
+  --accent-ok: #10b981;
+  --accent-ok-text: #6ee7b7;
+  --accent-danger: #ef4444;
+  --focus-ring: #fbbf24;
+  --surface-tint: rgba(29, 78, 216, 0.28);
+  --grid-line: rgba(255, 255, 255, 0.09);
+}
+
+/* Superfícies de navegador tematizadas */
+::selection {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+input, textarea, select {
+  caret-color: var(--accent-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.torq-mono,
+.torq-num {
+  font-family: var(--torq-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.torq-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  border: 1.5px solid #94a3b8;
+  border-top: 4px solid #1d4ed8;
+  background: var(--bg-plate);
+  color: var(--text-plate);
+  font-family: var(--torq-font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

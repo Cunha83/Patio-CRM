@@ -1,0 +1,318 @@
+/* TorqOS — Brand Book Interativo (/marca) */
+
+.brand-hero {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 2.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.brand-emblem-card {
+  background: #0b1220;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-panel);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.brand-emblem-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: var(--torq-radius-card);
+}
+
+.brand-theme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.brand-pill-btn {
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--torq-radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--torq-font-body);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.brand-pill-btn[aria-pressed='true'] {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Galeria de Logos */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.logo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-stage {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.logo-stage.is-dark {
+  background: #0b1220;
+}
+
+.logo-stage.is-light {
+  background: #f4f6f9;
+}
+
+.logo-stage img {
+  max-height: 58px;
+  width: auto;
+}
+
+.logo-meta {
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.logo-meta strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.logo-meta span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Paleta de Cores */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.swatch-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  overflow: hidden;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.swatch-chip {
+  height: 92px;
+  width: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.swatch-info {
+  padding: 0.85rem 1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.swatch-info strong {
+  font-size: 0.95rem;
+}
+
+.swatch-code {
+  font-family: var(--torq-font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-link);
+}
+
+/* Tipografia */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.type-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  padding: 1.35rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.type-sample-display {
+  font-family: var(--torq-font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.08;
+}
+
+.type-sample-body {
+  font-family: var(--torq-font-body);
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+
+.type-sample-mono {
+  font-family: var(--torq-font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Galeria de Imagens & Prévias Sociais */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.media-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.media-card-body {
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.social-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.social-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.social-cover {
+  height: 96px;
+  background: url('/brand/images/social-banner-wide.png') center / cover no-repeat;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.social-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem 0.6rem;
+}
+
+.social-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-primary);
+  object-fit: cover;
+}
+
+.social-bio {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  flex: 1;
+}
+
+.social-actions {
+  padding: 0.85rem 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toast-brand {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 200;
+  background: var(--torq-chrome);
+  color: #ffffff;
+  border: 1px solid var(--accent-primary);
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--torq-radius-control);
+  box-shadow: var(--torq-shadow-elevated);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.toast-brand.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .brand-hero-grid,
+  .logo-grid,
+  .type-grid,
+  .social-kit-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .swatch-grid,
+  .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .brand-hero-grid,
+  .logo-grid,
+  .swatch-grid,
+  .type-grid,
+  .media-grid,
+  .social-kit-grid {
+    grid-template-columns: 1fr;
+  }
+}

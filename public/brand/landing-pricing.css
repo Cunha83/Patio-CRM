@@ -1,0 +1,149 @@
+/* TorqOS Landing Page — Planos, FAQ e Chamada Final */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.plan-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-panel);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.plan-card.is-featured {
+  border: 2px solid var(--accent-primary);
+  box-shadow: var(--torq-shadow-elevated);
+}
+
+.plan-tag {
+  position: absolute;
+  top: -0.8rem;
+  right: 1.5rem;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-family: var(--torq-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--torq-radius-pill);
+}
+
+.plan-name {
+  margin: 0 0 0.4rem;
+  font-family: var(--torq-font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.plan-desc {
+  margin: 0 0 1.25rem;
+  color: var(--text-secondary);
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.plan-amount {
+  font-family: var(--torq-font-display);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.plan-period {
+  color: var(--text-muted);
+}
+
+.plan-list {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  flex: 1;
+}
+
+.plan-list li {
+  padding: 0.58rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.plan-list li:last-child {
+  border-bottom: 0;
+}
+
+.setup-banner {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  background: var(--bg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* FAQ & Banner Final */
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 78ch;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  padding: 0.25rem 1.25rem;
+}
+
+.faq-item summary {
+  padding: 1rem 0;
+  font-family: var(--torq-font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.faq-item p {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+}
+
+.final-cta {
+  padding: clamp(2.8rem, 5vw, 4rem) 0;
+}
+
+.final-cta-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-panel);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+@media (max-width: 940px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}

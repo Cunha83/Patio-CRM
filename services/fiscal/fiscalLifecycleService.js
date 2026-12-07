@@ -26,7 +26,7 @@ async function criarRascunhoDocumentoFiscal({
     throw new Error('O documento fiscal deve conter pelo menos um item.');
   }
 
-  if (!['55', 'NFS-e'].includes(modelo)) throw new Error('Modelo fiscal não suportado.');
+  if (!['55', '65', 'NFS-e'].includes(modelo)) throw new Error('Modelo fiscal não suportado.');
   for (const item of itens) {
     if (!(Number(item.quantidade ?? 1) > 0) || !(Number(item.valorUnitario ?? item.valor) > 0)) throw new Error('Quantidade e valor devem ser positivos.');
     if (Number(item.desconto || 0) > Number(item.quantidade ?? 1) * Number(item.valorUnitario ?? item.valor)) throw new Error('Desconto superior ao item.');
@@ -53,7 +53,7 @@ async function criarRascunhoDocumentoFiscal({
     return formatarDocumento(existente);
   }
 
-  const serie = modelo === 'NFS-e' ? String(config.nfseSerie || '1') : String(config.nfeSerie ?? '1');
+  const serie = modelo === '65' ? String(config.nfceSerie ?? '1') : (modelo === 'NFS-e' ? String(config.nfseSerie || '1') : String(config.nfeSerie ?? '1'));
 
   await run(
     `INSERT INTO fiscal_documents (
@@ -179,6 +179,54 @@ async function gerarDocumentosFiscaisDeOS({ tenantId, os, cliente = {} }) {
 }
 
 /**
+ * Gera documento fiscal (NFC-e 65 ou NF-e 55) a partir de uma Venda de Balcão/PDV
+ */
+async function gerarDocumentoFiscalDeVenda({ tenantId, venda, cliente = {}, modelo = '65' }) {
+  if (!tenantId || !venda) throw new Error('TenantId e venda são obrigatórios.');
+  const mod = String(modelo || '65');
+  if (!['55', '65'].includes(mod)) throw new Error('Modelo fiscal para venda deve ser 55 (NF-e) ou 65 (NFC-e).');
+
+  const itensOrigem = Array.isArray(venda.itens) && venda.itens.length > 0 ? venda.itens : (Array.isArray(venda.pecas) ? venda.pecas : []);
+  if (itensOrigem.length === 0) throw new Error('A venda selecionada não possui itens para emissão fiscal.');
+
+  const idempKey = `venda_fisc_${mod}_${venda.id}_${tenantId}`;
+  const existente = await get('SELECT * FROM fiscal_documents WHERE idempotency_key = ? AND tenant_id = ?', [idempKey, tenantId]);
+  if (existente) return formatarDocumento(existente);
+
+  const destinatario = {
+    nome: cliente.nome || cliente.razaoSocial || venda.cliNome || venda.clienteNome || 'Consumidor Final',
+    documento: cliente.doc || cliente.cnpj || cliente.cpf || venda.cliDoc || '',
+    endereco: cliente.endereco || '',
+    cidade: cliente.cidade || '',
+    uf: cliente.uf || '',
+    cep: cliente.cep || ''
+  };
+
+  const itens = itensOrigem.map((p, idx) => ({
+    numeroItem: idx + 1,
+    codigoInterno: p.cod || p.codigo || p.id || `PDV-${idx + 1}`,
+    descricao: p.nome || p.descricao || 'Peça / Produto Automotivo',
+    quantidade: Number(p.qtd || p.quantidade || 1),
+    valorUnitario: Number(p.preco || p.valorUnitario || p.unitario || 0),
+    desconto: Number(p.desconto || 0),
+    ncm: p.ncm || '',
+    cfop: p.cfop || (mod === '65' ? '5102' : ''),
+    unidade: p.unidade || 'UN'
+  }));
+
+  return criarRascunhoDocumentoFiscal({
+    tenantId,
+    modelo: mod,
+    tipoOperacao: 'saida',
+    origemTipo: 'venda',
+    origemId: String(venda.id),
+    destinatario,
+    itens,
+    idempotencyKey: idempKey
+  });
+}
+
+/**
  * Transmite um documento fiscal ao autorizador / provedor
  */
 const { transmitirDocumentoFiscal, consultarSituacaoDocumentoFiscal } = require('./transmission');
@@ -281,6 +329,7 @@ function formatarDocumento(row) {
 module.exports = {
   criarRascunhoDocumentoFiscal,
   gerarDocumentosFiscaisDeOS,
+  gerarDocumentoFiscalDeVenda,
   transmitirDocumentoFiscal,
   consultarSituacaoDocumentoFiscal,
   listarDocumentosFiscais,

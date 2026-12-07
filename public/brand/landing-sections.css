@@ -1,0 +1,246 @@
+/* TorqOS Landing Page — Pilares, Vitrine Operacional e Temas */
+
+.section {
+  padding: clamp(3rem, 6vw, 4.8rem) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin-bottom: 2.25rem;
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--torq-font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.06rem;
+}
+
+/* Faixa de Dores Reais & Solução em 4 Colunas Estruturais */
+.pillars-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-card);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.pillar-cell {
+  padding: 1.4rem 1.25rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.pillar-cell:last-child {
+  border-right: 0;
+}
+
+.pillar-icon {
+  color: var(--accent-signal);
+  margin-bottom: 0.85rem;
+}
+
+.pillar-cell h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--torq-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pillar-cell p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Vitrine Operacional em Abas */
+.ops-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.ops-tab-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ops-tab {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.15rem;
+  border-radius: var(--torq-radius-card);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.ops-tab:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-2);
+}
+
+.ops-tab[aria-selected='true'] {
+  border-color: var(--accent-primary);
+  background: var(--surface-tint);
+  color: var(--text-primary);
+}
+
+.ops-tab-title {
+  display: block;
+  font-family: var(--torq-font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.ops-tab-desc {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.ops-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-panel);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--torq-shadow-card);
+}
+
+.ops-panel-media {
+  position: relative;
+  background: var(--torq-chrome);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ops-panel-media img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+}
+
+.ops-panel-body {
+  padding: 1.45rem 1.5rem;
+}
+
+.ops-panel-body h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--torq-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.ops-panel-body p {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+.ops-bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+/* Seção Temas & Motor Camaleão */
+.theme-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.theme-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.theme-btn {
+  padding: 0.9rem 1rem;
+  border-radius: var(--torq-radius-card);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--torq-font-body);
+  font-weight: 700;
+}
+
+.theme-btn[aria-pressed='true'] {
+  border-color: var(--accent-primary);
+  background: var(--surface-tint);
+}
+
+.theme-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.camaleao-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--torq-radius-panel);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.camaleao-panel img {
+  border-radius: var(--torq-radius-card);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 940px) {
+  .pillars-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ops-showcase,
+  .theme-studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pillars-strip,
+  .theme-buttons {
+    grid-template-columns: 1fr;
+  }
+  .pillar-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .pillar-cell:last-child {
+    border-bottom: 0;
+  }
+}

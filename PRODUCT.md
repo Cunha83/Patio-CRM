@@ -19,7 +19,7 @@ O Pátio-CRM elimina gargalos físicos de baias paradas, perdas financeiras por 
 
 ## Positioning
 
-Plataforma operacional híbrida (**Web SPA + Bot Autônomo WhatsApp + Motor de Voz Verônica**) desenhada especificamente para a realidade da mecânica pesada — com controle físico de colisão de boxes, entrada de veículos articulados por eixo, checklist técnico bloqueante de suspensão/freios, rastreio automático de garantia de 90 dias expurgado de comissões e tesouraria operacional auditada. **Não é um escritor contábil oficial nem substitui o ERP contábil**, operando de forma integrada aos ERPs do mercado (Totvs, Omie, Sankhya, ContaAzul, Bling).
+**TorqOS** (base técnica Pátio-CRM) é um **ERP Operacional e Fiscal Especialista completo** (**Web SPA + Bot Autônomo WhatsApp + Motor de Voz Verônica**) construído especificamente para a realidade da mecânica pesada — dispensando ERPs genéricos paralelos (Bling, Omie, ContaAzul) com controle físico de colisão de boxes, entrada de veículos articulados por eixo, checklist técnico bloqueante de suspensão/freios, rastreio automático de garantia de 90 dias expurgado de comissões, emissor fiscal completo (NF-e 55, NFC-e 65 PDV, NFS-e, devolução, inutilização, manifestação DF-e e pacote `.zip` mensal para o contador) e tesouraria operacional auditada. Para grandes grupos corporativos, mantém camada opcional de exportação e API/Webhooks para integração com Totvs, Sankhya ou sistemas contábeis externos.
 
 ## Operating Context
 

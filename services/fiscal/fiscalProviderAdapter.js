@@ -1,6 +1,6 @@
 'use strict';
 const { sanitize } = require('../support/privacy');
-const endpoints = { '55': 'nfe', 'NFS-e': 'nfse' };
+const endpoints = { '55': 'nfe', '65': 'nfce', 'NFS-e': 'nfse' };
 function fault(message, code = 'FISCAL_CONFIG') { return Object.assign(new Error(message), { code }); }
 async function boundedBody(response,limit) {
   const chunks=[];let size=0;
@@ -38,7 +38,7 @@ class FocusNFeAdapter {
     const states = { autorizado: 'autorizado', cancelado: 'cancelado', erro_autorizacao: 'rejeitado', processando_autorizacao: 'processando', cancelamento_solicitado: 'processando' };
     let status = states[data.status] || 'processando';
     const key = data.chave_nfe ? String(data.chave_nfe).replace(/^NFe/,'') : data.codigo_verificacao || null;
-    if (status === 'autorizado' && !(doc.modelo === '55' ? /^\d{44}$/.test(key || '') : data.numero && key)) status = 'processando';
+    if (status === 'autorizado' && !(['55', '65'].includes(doc.modelo) ? /^\d{44}$/.test(key || '') : data.numero && key)) status = 'processando';
     return { ok: ['autorizado', 'cancelado'].includes(status), status,
       chaveAcesso: key, protocolo: data.protocolo || data.protocolo_autorizacao || null,
       codigoStatus: data.status_sefaz ? String(data.status_sefaz) : null,
@@ -49,9 +49,36 @@ class FocusNFeAdapter {
   async emitirDocumento({ doc, config }) {
     if (!doc.providerPayload || !doc.reviewedAt) throw fault('Documento exige composição e revisão fiscal antes da transmissão.');
     const payload = structuredClone(doc.providerPayload);
-    if (doc.modelo === '55') { payload.numero = doc.numero; payload.serie = doc.serie; payload.cnpj_emitente = config.cnpj; }
+    if (['55', '65'].includes(doc.modelo)) { payload.numero = doc.numero; payload.serie = doc.serie; payload.cnpj_emitente = config.cnpj; }
     else { payload.numero_rps=doc.numero; payload.serie_rps=doc.serie; payload.prestador = { ...payload.prestador, cnpj: config.cnpj, inscricao_municipal: config.inscricaoMunicipal }; }
     return this.normalize(await this.request(`${this.endpoint(doc)}?ref=${this.reference(doc)}`, 'POST', payload), doc);
+  }
+  async inutilizarNumeracao({ modelo = '55', serie = '1', numeroInicial, numeroFinal, justificativa, config }) {
+    if (!['55', '65'].includes(String(modelo))) throw fault('Inutilização disponível apenas para NF-e (55) e NFC-e (65).');
+    const ni = Number(numeroInicial), nf = Number(numeroFinal);
+    if (!Number.isSafeInteger(ni) || !Number.isSafeInteger(nf) || ni < 1 || ni > nf) throw fault('Faixa numérica para inutilização inválida.');
+    if (typeof justificativa !== 'string' || justificativa.trim().length < 15 || justificativa.trim().length > 255) throw fault('Justificativa deve ter de 15 a 255 caracteres.');
+    const ep = modelo === '65' ? '/v2/nfce/inutilizacao' : '/v2/nfe/inutilizacao';
+    const data = await this.request(ep, 'POST', { cnpj: config.cnpj, serie: String(serie), numero_inicial: ni, numero_final: nf, justificativa: justificativa.trim() });
+    const xml = data.caminho_xml_inutilizacao ? await this.downloadXml(data.caminho_xml_inutilizacao) : null;
+    const ok = ['autorizado', 'inutilizado'].includes(String(data.status || '').toLowerCase());
+    return { ok, status: ok ? 'autorizado' : 'rejeitado', protocolo: data.protocolo || null, codigoStatus: data.status_sefaz ? String(data.status_sefaz) : null,
+      motivoStatus: sanitize(String(data.mensagem_sefaz || data.mensagem || data.status || 'Solicitação de inutilização enviada.')).slice(0, 1000),
+      xmlPath: data.caminho_xml_inutilizacao || null, xml, xmlSha256: xml ? require('crypto').createHash('sha256').update(xml).digest('hex') : null };
+  }
+  async manifestarDestinatario({ chaveAcesso, tipo = 'ciencia', justificativa = '' }) {
+    const chave = String(chaveAcesso || '').replace(/\D/g, '');
+    if (!/^\d{44}$/.test(chave)) throw fault('Chave de acesso de 44 dígitos inválida.');
+    if (!['ciencia', 'confirmacao', 'desconhecimento', 'nao_realizada'].includes(tipo)) throw fault('Tipo de manifestação inválido.');
+    if (tipo === 'nao_realizada' && (typeof justificativa !== 'string' || justificativa.trim().length < 15 || justificativa.trim().length > 255)) {
+      throw fault('Operação não realizada exige justificativa de 15 a 255 caracteres.');
+    }
+    const data = await this.request(`/v2/nfe/${chave}/manifesto`, 'POST', { tipo, ...(justificativa ? { justificativa: justificativa.trim() } : {}) });
+    const xml = data.caminho_xml ? await this.downloadXml(data.caminho_xml) : null;
+    const ok = ['autorizado', 'registrado', 'ciencia', 'confirmada'].includes(String(data.status || '').toLowerCase()) || String(data.status_sefaz || '') === '135';
+    return { ok, status: ok ? 'autorizado' : 'processando', protocolo: data.protocolo || null, codigoStatus: data.status_sefaz ? String(data.status_sefaz) : null,
+      motivoStatus: sanitize(String(data.mensagem_sefaz || data.mensagem || data.status || 'Manifestação registrada.')).slice(0, 1000),
+      xmlPath: data.caminho_xml || null, xml, xmlSha256: xml ? require('crypto').createHash('sha256').update(xml).digest('hex') : null };
   }
   async consultarSituacao({ doc }) { return this.normalize(await this.request(`${this.endpoint(doc)}/${this.reference(doc)}?completa=1`), doc); }
   async cancelarDocumento({ doc, justificativa }) {
@@ -89,7 +116,7 @@ class FocusNFeAdapter {
     const response = await this.transport(url.href, { redirect: 'error', signal: AbortSignal.timeout(15000), headers: { Authorization: 'Basic ' + Buffer.from(this.token + ':').toString('base64') } });
     if (!response.ok) throw fault('Documento XML indisponível no provedor.');
     const text = await response.text();
-    if (Buffer.byteLength(text) > 5000000 || /<!DOCTYPE|<!ENTITY/i.test(text) || !/<(?:\w+:)?(?:nfeProc|Nfse|CompNfse|NFSe|procEventoNFe)/i.test(text)) throw fault('XML recusado por formato ou segurança.');
+    if (Buffer.byteLength(text) > 5000000 || /<!DOCTYPE|<!ENTITY/i.test(text) || !/<(?:\w+:)?(?:nfeProc|Nfse|CompNfse|NFSe|procEventoNFe|procInutNFe|retInutNFe)/i.test(text)) throw fault('XML recusado por formato ou segurança.');
     return text;
   }
 }

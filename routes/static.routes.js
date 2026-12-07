@@ -6,6 +6,13 @@ const { UPLOADS_BASE } = require('../lib/file-storage');
 
 const ROOT_DIR = path.resolve(__dirname, '../');
 
+router.get(['/site', '/site.html', '/landing', '/landing.html'], (req, res) => res.sendFile('landing.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get(['/marca', '/marca.html'], (req, res) => res.sendFile('marca.html', { root: path.join(ROOT_DIR, 'public') }));
+router.get('/favicon.ico', (req, res) => {
+  res.type('image/svg+xml');
+  res.sendFile('favicon.svg', { root: path.join(ROOT_DIR, 'public', 'brand', 'logos') });
+});
+router.use('/brand', express.static(path.join(ROOT_DIR, 'public', 'brand'), { dotfiles: 'deny', maxAge: '7d' }));
 router.get(['/precos', '/precos.html'], (req, res) => res.sendFile('precos.html', { root: path.join(ROOT_DIR, 'public') }));
 router.get(['/cadastro', '/cadastro.html'], (req, res) => res.sendFile('cadastro.html', { root: path.join(ROOT_DIR, 'public') }));
 router.get(['/checkout', '/checkout.html'], (req, res) => res.sendFile('checkout.html', { root: path.join(ROOT_DIR, 'public') }));

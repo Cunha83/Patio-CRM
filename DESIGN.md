@@ -1,6 +1,11 @@
 ---
-name: Pátio-CRM Precision Industrial
-description: Sistema visual tático e instrumental para gestão de pátio, boxes pesados, almoxarifado e tesouraria híbrida.
+name: TorqOS — Precision Industrial
+brand:
+  commercialName: TorqOS
+  tagline: "Força de pátio. Precisão de sistema."
+  secondaryTagline: "Do box ao caixa, sem colisão."
+  description: Sistema operacional visual, tático e comercial para gestão de oficinas mecânicas de linha pesada (caminhões, carretas, cavalos mecânicos, ônibus e frotas).
+description: Identidade visual unificada entre aplicativo operacional, landing page comercial, Brand Book interativo (/marca) e comunicação em redes sociais.
 colors:
   cobalto-operacional: "#2563eb"
   cobalto-hover: "#1d4ed8"
@@ -35,36 +40,36 @@ colors:
   cromo-noturno: "#0b1220"
 typography:
   display:
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "'Saira', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "26px"
     fontWeight: 800
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "'Saira', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "20px"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "15px"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "11px"
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: "0.04em"
   mono:
-    fontFamily: "ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace"
     fontSize: "13px"
     fontWeight: 700
     lineHeight: 1.3
@@ -119,13 +124,28 @@ components:
     padding: "15px 15px 13px 18px"
 ---
 
-# Design System: Pátio-CRM Precision Industrial
+# Design System: TorqOS — Precision Industrial
+
+## Brand Identity & Assets
+
+- **Nome Comercial:** **TorqOS** (une *Torque* — força mecânica pesada — com *OS*, Ordem de Serviço e Sistema Operacional).
+- **Taglines:** *"Força de pátio. Precisão de sistema."* · *"Do box ao caixa, sem colisão."*
+- **Logotipos Vetoriais (`public/brand/logos/`):**
+  - `torqos-icon.svg` (emblema hexagonal chanfrado com barra em T e entalhe de calibração âmbar)
+  - `favicon.svg` (ícone otimizado sobre placa `#0B1220`)
+  - `torqos-logo-dark.svg` / `torqos-logo-light.svg` (assinaturas horizontais sem dependência de fonte externa)
+  - `torqos-logo-mono-white.svg` / `torqos-logo-mono-dark.svg` (versões monocromáticas para uniforme, adesivo e impressão térmica)
+- **Tipografia Self-Hosted (`public/brand/fonts/*.woff2`, OFL, 100% compatível com CSP `font-src 'self'`):**
+  - Display: **Saira** (700, 800) · Corpo/UI: **Barlow** (400–700) · Dados/Placas/OS: **JetBrains Mono** (500, 700)
+- **Temas Oficiais (`public/brand/brand-tokens.css`):** `dark-industrial`, `light-patio`, `modo-tv`, `high-contrast`, coexistindo com o **Motor Camaleão White-Label** dentro da oficina cliente.
+- **Pacote de Imagens (`public/brand/images/`):** `hero-oficina-torqos.png`, `logo-emblem-3d.png`, `social-avatar.png`, `social-banner-wide.png`, `og-cover-torqos.png`, `social-post-patio.png`, `social-post-veronica.png`, `social-post-frotas.png`.
+- **Superfícies Públicas:** `/site` (e `/landing`) para Landing Page comercial, `/marca` para Brand Book interativo, e [docs/marca/PERFIL_REDES_SOCIAIS.md](docs/marca/PERFIL_REDES_SOCIAIS.md) para perfis e campanhas.
 
 ## Overview
 
 **Creative North Star: "O Painel Tático de Pátio"**
 
-O sistema visual do Pátio-CRM opera como o console tático de uma oficina de linha pesada: cada superfície existe para informar instantaneamente onde está cada caminhão, qual baia está travada por peça, quanto entrou no caixa e o que aguarda liberação na portaria. A estética é instrumental, densa na medida certa e sóbria — priorizando contraste nítido entre cromo escuro de navegação e bancada clara de trabalho, leitura numérica tabular imediata e sinalização semântica sem ambiguidade.
+O sistema visual do **TorqOS** (base técnica do Pátio-CRM) opera como o console tático de uma oficina de linha pesada: cada superfície existe para informar instantaneamente onde está cada caminhão, qual baia está travada por peça, quanto entrou no caixa e o que aguarda liberação na portaria. A estética é instrumental, densa na medida certa e sóbria — priorizando contraste nítido entre cromo escuro de navegação e bancada clara de trabalho, leitura numérica tabular imediata e sinalização semântica sem ambiguidade.
 
 A linguagem rejeita explicitamente clichês visuais de templates SaaS gerados por IA: gradientes roxo-azul decorativos, brilhos cromáticos difusos (`dark glow` de offset zero), pílulas decorativas de *eyebrow* acima de títulos gigantes, cartões aninhados dentro de cartões sem função estrutural e textos secundários em cinza lavado ilegível sob luz de galpão. Quando uma cor saturada aparece na tela, ela carrega significado operacional real — ação primária da marca, execução liberada, gargalo de peça, aguardo de aprovação ou bloqueio de segurança.
 

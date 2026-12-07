@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="TorqOS Emblema">
+  <path d="M32 4L56.5 18V46L32 60L7.5 46V18L32 4Z" fill="#2563EB"/>
+  <path d="M32 9.5L51.5 20.7V43.3L32 54.5L12.5 43.3V20.7L32 9.5Z" fill="#0B1220"/>
+  <path d="M19 20H40V27H35.5V46H28.5V27H19V20Z" fill="#F8FAFC"/>
+  <path d="M42.5 20H47V26.5L42.5 29.5V20Z" fill="#F59E0B"/>
+  <rect x="28.5" y="48.5" width="7" height="3" rx="1" fill="#F59E0B"/>
+</svg>

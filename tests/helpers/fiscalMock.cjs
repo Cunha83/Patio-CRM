@@ -242,6 +242,39 @@ class MockHomologacaoAdapter {
       motivoStatus: 'Evento registrado e vinculado a NF-e'
     };
   }
+
+  async inutilizarNumeracao({ modelo = '55', serie = '1', numeroInicial, numeroFinal, justificativa, config }) {
+    if (!justificativa || justificativa.trim().length < 15) {
+      throw new Error('Justificativa deve possuir no mínimo 15 caracteres.');
+    }
+    const protocolo = `1352600777${Math.floor(1000 + Math.random() * 9000)}`;
+    const xml = `<procInutNFe versao="4.00"><inutNFe><infInut><tpAmb>${config?.ambiente === 'producao' ? '1' : '2'}</tpAmb><mod>${modelo}</mod><serie>${serie}</serie><nNFIni>${numeroInicial}</nNFIni><nNFFin>${numeroFinal}</nNFFin></infInut></inutNFe><retInutNFe><infRet><cStat>102</cStat><nProt>${protocolo}</nProt></infRet></retInutNFe></procInutNFe>`;
+    return {
+      ok: true,
+      status: 'autorizado',
+      protocolo,
+      codigoStatus: '102',
+      motivoStatus: 'Inutilização de número homologado',
+      xml,
+      xmlSha256: crypto.createHash('sha256').update(xml).digest('hex')
+    };
+  }
+
+  async manifestarDestinatario({ chaveAcesso, tipo = 'ciencia', justificativa = '' }) {
+    const chave = String(chaveAcesso || '').replace(/\D/g, '');
+    if (!/^\d{44}$/.test(chave)) throw new Error('Chave de acesso de 44 dígitos inválida.');
+    const protocolo = `1352600666${Math.floor(1000 + Math.random() * 9000)}`;
+    const xml = `<procEventoNFe><evento><chNFe>${chave}</chNFe><descEvento>${tipo}</descEvento>${justificativa ? `<xJust>${justificativa}</xJust>` : ''}</evento><retEvento><cStat>135</cStat><nProt>${protocolo}</nProt></retEvento></procEventoNFe>`;
+    return {
+      ok: true,
+      status: 'autorizado',
+      protocolo,
+      codigoStatus: '135',
+      motivoStatus: 'Evento de manifestação registrado com sucesso',
+      xml,
+      xmlSha256: crypto.createHash('sha256').update(xml).digest('hex')
+    };
+  }
 }
 
 

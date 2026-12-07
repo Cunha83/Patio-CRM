@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark-industrial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>TorqOS — Sistema Operacional para Oficinas de Linha Pesada</title>
+  <meta name="description" content="Força de pátio. Precisão de sistema. Controle de boxes sem colisão, OS para caminhões e carretas, WhatsApp autônomo, voz Verônica, almoxarifado e proteção de margem.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TorqOS — Força de pátio. Precisão de sistema.">
+  <meta property="og:description" content="Gestão especializada para oficinas de linha pesada: controle de pátio, boxes, portal frotista, voz Verônica e caixa diário integrado ao seu ERP.">
+  <meta property="og:image" content="/brand/images/og-cover-torqos.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/brand/logos/favicon.svg">
+  <link rel="preload" href="/brand/fonts/saira-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/brand/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/brand/images/hero-oficina-torqos.png" fetchpriority="high">
+  <link rel="stylesheet" href="/brand/brand-tokens.css">
+  <link rel="stylesheet" href="/brand/landing-base.css">
+  <link rel="stylesheet" href="/brand/landing-hero.css">
+  <link rel="stylesheet" href="/brand/landing-sections.css">
+  <link rel="stylesheet" href="/brand/landing-pricing.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a class="site-logo" href="/site" aria-label="TorqOS Página Inicial">
+        <img src="/brand/logos/torqos-logo-dark.svg" data-theme-logo alt="TorqOS" width="165" height="40">
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <button id="menu-toggle" class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu">
+          <li><a href="/site" aria-current="page">Visão Geral</a></li>
+          <li><a href="#operacao">Operação Pesada</a></li>
+          <li><a href="#temas">Temas &amp; Marca</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="/marca">Brand Book</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="/index.html">Entrar</a>
+        <a class="btn btn-primary" href="/cadastro?plano=pro">Testar 14 dias</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="torq-container hero-grid">
+        <div>
+          <h1 class="hero-title">O ERP completo da oficina pesada. Do box ao fiscal, em um só sistema.</h1>
+          <p class="hero-lead">
+            O <strong>TorqOS</strong> elimina planilhas e ERPs genéricos em paralelo: controle visual de baias, aprovação digital para frotistas, emissor fiscal completo (NF-e, NFC-e PDV, NFS-e e pacote .zip do contador), voz Verônica no pátio e tesouraria diária.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="/cadastro?plano=pro">Começar 14 dias grátis</a>
+            <a class="btn btn-secondary" href="#planos">Ver planos transparentes</a>
+            <a class="btn btn-ghost" href="/index.html">Já tenho conta</a>
+          </div>
+          <div class="hero-proof-line">
+            <span class="hero-proof-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Sem cartão no período de teste
+            </span>
+            <span class="hero-proof-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Pronto para uso em tablet, celular e Modo TV
+            </span>
+            <span class="hero-proof-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              White-label automático com sua logomarca
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-frame">
+            <img src="/brand/images/hero-oficina-torqos.png" alt="Oficina mecânica pesada TorqOS com caminhão em baia demarcada e gestor utilizando tablet industrial" width="1280" height="714" fetchpriority="high" loading="eager">
+          </div>
+
+          <div class="bay-sim" aria-label="Simulador de cartão de baia TorqOS">
+            <div class="bay-sim-head">
+              <div class="bay-tabs" role="tablist" aria-label="Selecionar box de oficina">
+                <button type="button" class="bay-tab" role="tab" aria-selected="true" data-bay-tab="b1">BOX-01</button>
+                <button type="button" class="bay-tab" role="tab" aria-selected="false" data-bay-tab="b2">BOX-02</button>
+                <button type="button" class="bay-tab" role="tab" aria-selected="false" data-bay-tab="b3">BOX-03</button>
+              </div>
+              <span class="torq-plate" id="bay-plate">RTA4E21</span>
+            </div>
+            <div class="bay-sim-body">
+              <div>
+                <strong id="bay-vehicle">Scania R450 Highline 6x2</strong>
+                <div id="bay-os" class="torq-mono" style="font-size:0.86rem;color:var(--text-secondary)">OS #4821 · Suspensão &amp; Feixe de Molas</div>
+                <div id="bay-detail" style="font-size:0.86rem;color:var(--text-muted);margin-top:0.2rem">Mecânico: João Carlos · 2h14 apontadas · Custo real atualizado</div>
+              </div>
+              <span id="bay-status" class="bay-status-pill is-exec">Em Execução · Box Livre de Colisão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="torq-container">
+        <div class="pillars-strip">
+          <article class="pillar-cell">
+            <svg class="pillar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <h3>Zero colisão de baia</h3>
+            <p>Trava física por box para impedir dois veículos no mesmo espaço e leitura rápida no Modo TV do pátio.</p>
+          </article>
+          <article class="pillar-cell">
+            <svg class="pillar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <h3>Voz Verônica no box</h3>
+            <p>Aponte horas, abra OS ou cheque gargalos falando perto do celular, mesmo com a equipe em atendimento.</p>
+          </article>
+          <article class="pillar-cell">
+            <svg class="pillar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <h3>Margem blindada</h3>
+            <p>Custo médio ponderado das peças somado ao custo/hora real para alertar ou bloquear desconto abaixo do piso.</p>
+          </article>
+          <article class="pillar-cell">
+            <svg class="pillar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <h3>Aprovação sem ruído</h3>
+            <p>Link frotista com fotos e status automático por WhatsApp, sem perda de orçamento no meio de áudios soltos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="operacao">
+      <div class="torq-container">
+        <div class="section-header">
+          <h2 class="section-title">Projetado para a rotina real de caminhão, carreta e frota</h2>
+          <p class="section-subtitle">Cada módulo nasceu dentro da operação pesada: recepção por eixos, checklist que trava entrega insegura, controle de garantia de 90 dias e tesouraria diária.</p>
+        </div>
+
+        <div class="ops-showcase">
+          <div class="ops-tab-list" role="tablist" aria-label="Módulos operacionais do TorqOS">
+            <button type="button" class="ops-tab" role="tab" aria-selected="true" data-ops-tab="patio">
+              <span class="ops-tab-title">1. Pátio, Boxes e Portaria</span>
+              <span class="ops-tab-desc">Visão ao vivo das baias, checklist técnico bloqueante e Modo TV.</span>
+            </button>
+            <button type="button" class="ops-tab" role="tab" aria-selected="false" data-ops-tab="veronica">
+              <span class="ops-tab-title">2. Assistente Verônica &amp; WhatsApp</span>
+              <span class="ops-tab-desc">Operação por voz no chão da oficina e bot autônomo com confirmação em 2 etapas.</span>
+            </button>
+            <button type="button" class="ops-tab" role="tab" aria-selected="false" data-ops-tab="estoque">
+              <span class="ops-tab-title">3. Almoxarifado, XML e Precificação</span>
+              <span class="ops-tab-desc">Entrada por XML NF-e, reserva física por OS e proteção contra venda no prejuízo.</span>
+            </button>
+            <button type="button" class="ops-tab" role="tab" aria-selected="false" data-ops-tab="frotas">
+              <span class="ops-tab-title">4. Portal do Frotista B2B</span>
+              <span class="ops-tab-desc">Aprovação digital auditável com fotos, preventiva por km e histórico por placa.</span>
+            </button>
+            <button type="button" class="ops-tab" role="tab" aria-selected="false" data-ops-tab="financeiro">
+              <span class="ops-tab-title">5. Emissor Fiscal, Caixa e Contador</span>
+              <span class="ops-tab-desc">NF-e 55, NFC-e 65 PDV, NFS-e, boletos/Pix/OFX e pacote .zip do contador.</span>
+            </button>
+          </div>
+
+          <div class="ops-panel" role="tabpanel">
+            <div class="ops-panel-media">
+              <img id="ops-img" src="/brand/images/social-post-patio.png" alt="Baias numeradas de oficina pesada organizadas com caminhões alinhados" width="960" height="1286" loading="lazy">
+            </div>
+            <div class="ops-panel-body">
+              <h3 id="ops-title">Pátio e Boxes Físicos com Bloqueio Real de Colisão</h3>
+              <p id="ops-desc">Gerencie baias numeradas por comprimento e tipo de conjunto (cavalo + carreta). O sistema impede dupla alocação no mesmo box e exibe tempo de permanência e gargalos de peça no Modo TV.</p>
+              <ul class="ops-bullets" id="ops-bullets">
+                <li>Recepção articulada por placa do cavalo e carretas acopladas</li>
+                <li>Checklist técnico de freios, direção e suspensão com trava de segurança</li>
+                <li>Controle de retornos em garantia de 90 dias expurgados da comissão</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="temas">
+      <div class="torq-container theme-studio">
+        <div>
+          <h2 class="section-title">Legibilidade de galpão e identidade com a sua marca</h2>
+          <p class="section-subtitle">
+            O TorqOS traz quatro temas calibrados para cada ambiente da oficina e conta com o <strong>Motor Camaleão White-Label</strong>: suba o logotipo da sua oficina e o sistema adapta automaticamente os botões e menus preservando as cores semânticas de segurança.
+          </p>
+
+          <div class="theme-buttons" aria-label="Testar temas do TorqOS ao vivo">
+            <button type="button" class="theme-btn" data-set-theme="dark-industrial" aria-pressed="true">
+              <span>Escuro Industrial</span>
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#0b1220 55%,#2563eb 55%)"></span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="light-patio" aria-pressed="false">
+              <span>Bancada Clara</span>
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#f4f6f9 55%,#2563eb 55%)"></span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="modo-tv" aria-pressed="false">
+              <span>Modo TV Pátio</span>
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#070b14 55%,#fbbf24 55%)"></span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="high-contrast" aria-pressed="false">
+              <span>Alto Contraste Sol</span>
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#000000 55%,#ffffff 55%)"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="camaleao-panel">
+          <img src="/brand/images/logo-emblem-3d.png" alt="Emblema metálico TorqOS Precision Industrial" width="1024" height="1024" loading="lazy">
+          <div>
+            <strong style="font-family:var(--torq-font-display);font-size:1.12rem">Manual da Marca e Kit Completo Disponíveis</strong>
+            <p style="margin:0.35rem 0 0.9rem;color:var(--text-secondary);font-size:0.95rem">Acesse a galeria oficial de logotipos vetoriais, fontes Saira/Barlow/JetBrains Mono, imagens e modelos prontos para redes sociais.</p>
+            <a class="btn btn-secondary" href="/marca">Abrir Brand Book TorqOS</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <div class="torq-container">
+        <div class="section-header">
+          <h2 class="section-title">Planos transparentes, sem taxa oculta por placa ou usuário</h2>
+          <p class="section-subtitle">Comece com 14 dias grátis no plano completo e escolha o ritmo ideal para o tamanho do seu pátio.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <h3 class="plan-name">ESSENCIAL</h3>
+            <p class="plan-desc">Operação completa do pátio ao fiscal e caixa em um só sistema, sem taxas ocultas.</p>
+            <div class="plan-price">
+              <span class="plan-amount torq-num">R$ 179</span>
+              <span class="plan-period">/mês</span>
+            </div>
+            <ul class="plan-list">
+              <li>Controle visual de Pátio, Pré-OS e Boxes sem colisão</li>
+              <li>Cadastro de frotas, placas e histórico técnico completo</li>
+              <li>Orçamento com aprovação digital via link / WhatsApp</li>
+              <li>Emissor Fiscal completo: NF-e 55, NFC-e 65 PDV, NFS-e e pacote .zip</li>
+              <li>Estoque de peças pesadas com Custo Médio e XML automático</li>
+              <li>Caixa diário, contas a pagar/receber e conciliação OFX/CNAB</li>
+            </ul>
+            <a class="btn btn-secondary" href="/cadastro?plano=essencial">Iniciar Teste de 14 Dias</a>
+          </article>
+
+          <article class="plan-card is-featured">
+            <span class="plan-tag">Mais Escolhido</span>
+            <h3 class="plan-name">PRO</h3>
+            <p class="plan-desc">ERP completo com proteção de margem, frotistas B2B, voz Verônica e pós-venda ativo.</p>
+            <div class="plan-price">
+              <span class="plan-amount torq-num">R$ 299</span>
+              <span class="plan-period">/mês</span>
+            </div>
+            <ul class="plan-list">
+              <li><strong>Tudo do Plano Essencial, mais:</strong></li>
+              <li>Precificação assistida com piso e trava de margem mínima</li>
+              <li>Módulo frotistas B2B com borderô e tabela diferenciada</li>
+              <li>Assistente de Voz Verônica para comandos direto do pátio</li>
+              <li>Régua ativa de pós-venda D+2, D+7 e D+30 no WhatsApp</li>
+              <li>API e webhooks opcionais para grandes grupos (outbox)</li>
+            </ul>
+            <a class="btn btn-primary" href="/cadastro?plano=pro">Testar Grátis por 14 Dias (PRO)</a>
+          </article>
+        </div>
+
+        <div class="setup-banner">
+          <div>
+            <strong>Implantação Assistida Opcional: <span class="torq-num">R$ 390</span></strong>
+            <div style="color:var(--text-secondary);font-size:0.94rem">Migração inicial de catálogo de peças, parametrização de custo/hora da equipe e sessão de treinamento guiado.</div>
+          </div>
+          <a class="btn btn-secondary" href="/precos">Comparativo completo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="torq-container">
+        <div class="section-header">
+          <h2 class="section-title">Perguntas técnicas de quem toca oficina pesada</h2>
+          <p class="section-subtitle">Respostas diretas sobre implantação, fiscal e operação no chão de fábrica.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Preciso pagar outro ERP (como Bling, Omie ou ContaAzul) junto com o TorqOS?</summary>
+            <p>Não. O TorqOS é o ERP operacional e fiscal completo da oficina: controla pátio, boxes, OS pesada, estoque com Custo Médio, PDV, contas/boletos/Pix, NF-e (55), NFC-e (65), NFS-e, devolução, inutilização e manifestação DF-e — além de gerar o pacote mensal .zip pronto para o seu contador cuidar do SPED e eSocial. Para grandes grupos, a API/Webhooks segue disponível de forma opcional.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Funciona com conjuntos articulados (cavalo mecânico + carreta)?</summary>
+            <p>Sim. A triagem e a OS aceitam vínculo de placas articuladas, vistoria por eixos e ocupação real das baias para evitar agendamento ou alocação em colisão física.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso instalar aplicativo nas estações da oficina?</summary>
+            <p>Não. Todo o sistema roda direto no navegador em desktop, tablet ou celular com acesso por perfil (Recepção, Mecânico, Caixa, Administrador) e sessão segura.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Consigo usar as cores e a logo da minha oficina no login e nos orçamentos?</summary>
+            <p>Sim. Pelo Motor Camaleão White-Label, basta cadastrar o logotipo da oficina que o sistema calibra a cor primária com contraste acessível WCAG AA e exibe sua marca no painel e no portal do frotista.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="torq-container">
+        <div class="final-cta-box">
+          <div>
+            <h2 class="section-title" style="margin-bottom:0.35rem">Coloque seu pátio para rodar com precisão hoje</h2>
+            <p class="section-subtitle">Crie sua conta em menos de dois minutos com 14 dias gratuitos do plano Pro.</p>
+          </div>
+          <div class="hero-cta-row" style="margin-bottom:0">
+            <a class="btn btn-primary" href="/cadastro?plano=pro">Criar Conta Grátis</a>
+            <a class="btn btn-secondary" href="/marca">Explorar Brand Book</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="torq-container">
+      <div class="footer-grid">
+        <div>
+          <img src="/brand/logos/torqos-logo-dark.svg" data-theme-logo alt="TorqOS" width="148" height="36">
+          <p style="color:var(--text-muted);font-size:0.94rem;max-width:34ch;margin-top:0.75rem">
+            TorqOS — Força de pátio. Precisão de sistema. Tecnologia para oficinas mecânicas pesadas e frotas comerciais.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Produto</h3>
+          <ul class="footer-links">
+            <li><a href="#operacao">Operação Pesada</a></li>
+            <li><a href="/precos">Planos e Preços</a></li>
+            <li><a href="/cadastro?plano=pro">Teste Grátis 14 Dias</a></li>
+            <li><a href="/index.html">Acessar Sistema</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Marca &amp; Mídia</h3>
+          <ul class="footer-links">
+            <li><a href="/marca">Manual da Marca (/marca)</a></li>
+            <li><a href="/brand/logos/torqos-logo-dark.svg" download>Baixar Logo Dark SVG</a></li>
+            <li><a href="/brand/logos/torqos-logo-light.svg" download>Baixar Logo Light SVG</a></li>
+            <li><a href="/brand/images/social-avatar.png" download>Avatar Redes Sociais</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Conformidade</h3>
+          <ul class="footer-links">
+            <li><a href="/termos">Termos de Uso</a></li>
+            <li><a href="/privacidade">Privacidade &amp; LGPD</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>TorqOS · Sistema Operacional para Oficinas de Linha Pesada</span>
+        <span>Base Pátio-CRM · Precision Industrial</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/js/brand/landing.js"></script>
+</body>
+</html>

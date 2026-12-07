@@ -6,13 +6,14 @@ const lifecycle=require('./fiscalLifecycleService');
 const {reviewDocument}=require('./review');
 const events=require('./fiscalEventService');
 const {getState}=require('../../lib/repository/stateRepository');
+const {mountErpFiscalExtras}=require('./erpRouterExtras');
 const wrap=fn=>(req,res,next)=>Promise.resolve().then(()=>fn(req,res)).catch(next);
 function createFiscalRouter(){
   const router=express.Router();
   router.use((req,res,next)=>{
     const c=req.securityContext;
     if(!c||c.actorType!=='user'||c.supportSession||['platform_support','service_admin'].includes(c.role)||c.tenantId==='_platform_')return res.status(403).json({error:'Acesso fiscal exige usuário da oficina.'});
-    const permission=req.path.endsWith('/transmitir')?'fiscal:emit':req.path.endsWith('/cancelar')?'fiscal:cancel':req.path.endsWith('/cce')?'fiscal:correct':/\/(xml|pdf|exportar)$/.test(req.path)?'fiscal:export':req.method==='GET'?'fiscal:read':'fiscal:manage';
+    const permission=req.path.endsWith('/transmitir')?'fiscal:emit':req.path.endsWith('/cancelar')?'fiscal:cancel':req.path.endsWith('/cce')?'fiscal:correct':/\/(xml|pdf|exportar|pacote-contador)$/.test(req.path)?'fiscal:export':req.method==='GET'?'fiscal:read':'fiscal:manage';
     if(!['admin','tenant_admin'].includes(c.role)&&!c.permissions?.includes(permission))return res.status(403).json({error:'Permissão fiscal insuficiente.'});
     if(req.method!=='GET'&&(req.headers['sec-fetch-site']==='cross-site'||req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host))return res.status(403).json({error:'Origem não permitida.'});
     res.setHeader('Cache-Control','no-store');next();
@@ -89,6 +90,7 @@ function createFiscalRouter(){
     if(hash!==doc.xmlSha256)return res.status(409).json({error:'Integridade do XML não confirmada.'});
     res.setHeader('Content-Disposition',`attachment; filename="fiscal-${doc.id.replace(/[^a-zA-Z0-9_-]/g,'')}.xml"`);res.type('application/xml').send(doc.xmlOficial);
   }));
+  mountErpFiscalExtras(router, wrap);
   router.use((error,req,res,next)=>{if(res.headersSent)return next(error);res.status(422).json({error:error.code?.startsWith('SQLITE')?'Falha de persistência fiscal. Nenhuma autorização foi presumida.':error.message});});
   return router;
 }
