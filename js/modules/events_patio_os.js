@@ -127,7 +127,9 @@
         const r = S.ui.rascVeiculo;
         if (!r || !r.placa) { torrar('Digite a placa do caminhão'); return true; }
         const novoId = uid('v');
-        S.veiculos.push({ id: novoId, cli: r.cli || S.clientes[0].id, placa: r.placa.toUpperCase(), marca: r.marca || '', modelo: r.modelo || '', ano: r.ano || '', km: +r.km || 0, tipo: r.tipo || 'Cavalo Mecânico' });
+        S.veiculos = S.veiculos || [];
+        const cliFallback = (S.clientes && S.clientes[0]) ? S.clientes[0].id : '';
+        S.veiculos.push({ id: novoId, cli: r.cli || cliFallback, placa: r.placa.toUpperCase().trim(), marca: r.marca || '', modelo: r.modelo || '', ano: r.ano || '', cor: r.cor || '', km: +r.km || 0, tipo: r.tipo || 'Cavalo Mecânico' });
         salvar(); torrar('Veículo cadastrado!');
         S.ui.rascunho = S.ui.rascunho || {}; S.ui.rascunho.vei = novoId; S.ui.rascVeiculo = null; abrirFolha(novaOSFolha); return true;
       }

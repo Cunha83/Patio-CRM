@@ -171,7 +171,7 @@ document.addEventListener('input', e => {
   if (a === 'busca-historico') { deb(() => { S.ui.buscaHistorico = el.value; render(); }); }
   if (a === 'busca-vendas') { deb(() => { S.ui.buscaVendas = el.value; render(); }); }
   if (a === 'rasc') { S.ui.rascunho = S.ui.rascunho || {}; S.ui.rascunho[el.dataset.c] = el.value; }
-  if (a === 'rasc-v') { S.ui.rascVeiculo = S.ui.rascVeiculo || {}; S.ui.rascVeiculo[el.dataset.c] = el.value; }
+  if (a === 'rasc-v' || a === 'rasc-vei') { S.ui.rascVeiculo = S.ui.rascVeiculo || {}; S.ui.rascVeiculo[el.dataset.c] = el.value; }
   if (a === 'rasc-p') { S.ui.rascPeca = S.ui.rascPeca || {}; S.ui.rascPeca[el.dataset.c] = el.value; }
   if (a === 'rasc-c') { S.ui.rascCad = S.ui.rascCad || {}; S.ui.rascCad[el.dataset.c] = el.value; }
   if (a === 'camp-txt') { S.ui.camp = S.ui.camp || {}; S.ui.camp.texto = el.value; render(); }

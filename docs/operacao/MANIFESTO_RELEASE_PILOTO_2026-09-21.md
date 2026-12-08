@@ -1,10 +1,10 @@
 # Manifesto Oficial de Release do Piloto Controlado
 
 **Projeto:** Pátio CRM  
-**Versão:** `2.1.0`  
+**Versão:** `2.1.1`  
 **Fase:** Piloto Controlado em Ambiente Operacional (1 Oficina)  
-**Data de Congelamento:** 2026-12-07T19:29:05.709Z  
-**Commit Git:** `3fa358d7e720bea5e036a6a16e77b121bb1b0960` (`branch: main`)  
+**Data de Congelamento:** 2026-12-08T16:59:10.182Z  
+**Commit Git:** `6439f002873d979fbd37246c67373f1f015441aa` (`branch: main`)  
 **Ambiente:** Node.js `v24.19.0` em `win32-x64`  
 **Total de Arquivos Auditados:** 630  
 
@@ -33,7 +33,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `lib/repository/stateRepository.js` | `0ea764c9ec63120c2633f8cca6ea9211cbeaf67d8afbff67997949aae5a627ca` |
 | `services/voiceActionEngine.js` | `217cb71d7042987afaf13d87eca5c4f110f14b8396fafcf038fc7ec01ec7f80f` |
 | `services/backupService.js` | `8ce2f7725dfc49e830148980b20fcd23b7efa7257ad945777c8e94766bb40031` |
-| `package.json` | `cfc02ea875750e70b58723f2fbaa83cfa4d92d00296a005b4264b691d3521bc0` |
+| `package.json` | `52bf4ed738ea484f62677470ef6cec09950c443f8e9e04c5498bd15821a99cac` |
 | `package-lock.json` | `e1f95d3e0d8a87d84a67d546f47a29f02efa45ac1e3b12c00f1bb7fc9206418d` |
 
 ---
@@ -104,7 +104,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/cadastros_fiscal_nfe.js` | `65767990bab11af053a19315380962f3d5f23f375f94bc6bf735ecf04c108696` |
 | `js/modules/cadastros_fiscal_regras.js` | `b6b16276298362b447329d65ecbd14b2ea0f3ff3c56023b094fc0f267edb07e1` |
 | `js/modules/cadastros_formas_pgto.js` | `5213c329141d8124bd863d1bd0c688a19da921ba754c75eea89435ccefcb32df` |
-| `js/modules/cadastros_forms.js` | `3f0fe5d88ba557aa9ffede4aefa05ff4fbe7ebce88789874ae37e835ebe46129` |
+| `js/modules/cadastros_forms.js` | `54b7bce7771ccd0891cd2744342bf9b7f0df2cc363b742fea4e1db2f573c34e0` |
 | `js/modules/cadastros_forms_fiscais.js` | `aa2687d8b6e1f4a5194cdabdbce78b7053353b48a81df289a4722fa95512d69b` |
 | `js/modules/cadastros_itens_tabelas.js` | `5ad1979e987d7e98acb1a808b4e7c5fcfff4d68d11e89bb2c5bd719bf62e909a` |
 | `js/modules/cadastros_plano_contas.js` | `0b63923df41accaa80fb7cbf9fdc089262c31f3c2eb8421386b785527140dcc5` |
@@ -125,13 +125,13 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `js/modules/estoque_movimentacoes.js` | `625eeca648dc013a46b37338131e6df4662f2fbe69c78ff2c7e40ebc7ca3ce02` |
 | `js/modules/estoque_ocr_notas.js` | `13e6c3cdf942deb96b6057df482cb0953c610787c09cb95acfca8b9bb47c2d19` |
 | `js/modules/estoque_pesado_ui.js` | `8a3bcef9dd6d9dd3a1faf4d1ff04d58f44f987d59a561c416ab99b499137e4dd` |
-| `js/modules/events.js` | `bf5b40eaa73541b987ccad7707ba1431fbee0e5d25989439afba6bf9829e9f1b` |
+| `js/modules/events.js` | `fe1c240df3692a50681fe139857b3a6295fc5eb5d310d15ef2c9b576344774e7` |
 | `js/modules/events_cadastros.js` | `c790f27cc23b387b6d3d10c7297e0e96671c3e19f6d5b1b2a923a7799132d668` |
 | `js/modules/events_estoque_compras.js` | `0237ea004f170d89209bf7b1019163443b979fe784b0b15678f96e7c6970a354` |
 | `js/modules/events_financeiro_bordero.js` | `e895a6cab0d8d34a697fa29839831a10c6ed8e1d48e1979d0560911160c4d38b` |
 | `js/modules/events_financeiro_caixa.js` | `80efd8738905bc96349d17af5efa217b1ab2fd674e8dda0e79ea3b89272b382b` |
 | `js/modules/events_patio_boxes.js` | `967c33fb3798e3f6095b0802ae60c4bb28b633ff627a42aef929aa2549b2db89` |
-| `js/modules/events_patio_os.js` | `7894a3e71593cb5403b170a7cd6e8ebda2052da05114588cb968980bc2d8cf27` |
+| `js/modules/events_patio_os.js` | `ed67c86b8db82814953e7206045f6b57ea9f9a49d5263df02b81c052fe29d54b` |
 | `js/modules/events_patio_os_crm_delegate.js` | `e6ae2293ac754b7e26c7323cf4220bd1ff528d2dec3b88230902a8ed23acfbc2` |
 | `js/modules/events_sistema_config.js` | `b3e9f51c9ff9cc8ed704cf5f1f49e07332924e0f88ba0fd083d53d2eb7c7b0aa` |
 | `js/modules/events_whatsapp_voz.js` | `547c0a67cdc60a5cda9b859d7725b956206b8ed6470ae67fd2d5b759c1bf4327` |
@@ -258,7 +258,7 @@ Nenhum dado real, banco de dados de produção (`patio.db`), arquivo de backup, 
 | `lib/state-route.js` | `21a993009643dced5583850518c0d7ac5cc075a985b99624e568d88fd1c043c6` |
 | `lib/tokens/securityToken.js` | `84ba877e14395e86d09df98c4edc7f27d7ebc20c4f9ac2b6b46950bac17d0f93` |
 | `package-lock.json` | `e1f95d3e0d8a87d84a67d546f47a29f02efa45ac1e3b12c00f1bb7fc9206418d` |
-| `package.json` | `cfc02ea875750e70b58723f2fbaa83cfa4d92d00296a005b4264b691d3521bc0` |
+| `package.json` | `52bf4ed738ea484f62677470ef6cec09950c443f8e9e04c5498bd15821a99cac` |
 | `public/aprovacao.html` | `2cc8c5d1448ef454bcabe0d9641502f41693b21f5863f9aa9e4b186fb27dd3b6` |
 | `public/assinatura.html` | `63b084ea53490a9f52fa715d6973cd57de715a8eeb8bba38c8ec9a95c8ee2df7` |
 | `public/brand/brand-tokens.css` | `1f67217ffa848d4e37a025737c3fd9ea204b0e053e8009b5be98da792febd61c` |

@@ -184,7 +184,7 @@ test('WhatsApp Agente Financeiro - Suíte Completa de Leitura e Escrita Controla
       await tratarMensagemWhatsApp(msgLegado, null);
 
       assert.equal(repliesLegado.length, 1);
-      assert.match(repliesLegado[0], /Olá! Sou o assistente do Pátio CRM/i);
+      assert.match(repliesLegado[0], /Olá! Sou o assistente do (?:Pátio CRM|TorqOS)/i);
       assert.doesNotMatch(repliesLegado[0], /saldo|caixa|1\.500|5\.000/i);
 
       // Consulta tanto no banco persistente de auditoria quanto na memória
@@ -654,7 +654,7 @@ test('WhatsApp Agente Financeiro - Suíte Completa de Leitura e Escrita Controla
 
     assert.equal(repliesAcima.length, 1);
     assert.match(repliesAcima[0], /Limite Excedido/i);
-    assert.match(repliesAcima[0], /Pátio CRM Web/i);
+    assert.match(repliesAcima[0], /(?:Pátio CRM|TorqOS) Web/i);
     assert.equal(confirmacoesPendentes.size, 0, 'Não deve gerar pendência quando exceder o limite');
 
     // 13.3 Abertura de caixa acima do limite -> também recusa
@@ -1367,7 +1367,7 @@ test('WhatsApp Agente Financeiro - Suíte Completa de Leitura e Escrita Controla
     }, { tenantKey: 'default', tenantState: mockState, fromNumber: mecNum, isContextAdmin: false });
 
     assert.equal(repliesMec.length, 1);
-    assert.match(repliesMec[0], /Acesso Restrito|Olá! Sou o assistente do Pátio CRM/i);
+    assert.match(repliesMec[0], /Acesso Restrito|Olá! Sou o assistente do (?:Pátio CRM|TorqOS)/i);
 
     // 23.3 Consulta de OS inexistente sem movimentações
     const repliesInexistente = [];
